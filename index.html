@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dawit Gebreselasie — Digital Creator & Social Media Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1A1A2E;
+      --teal:   #16613E;
+      --teal-l: #1e8a56;
+      --mint:   #A8D5C2;
+      --light:  #F4F7F5;
+      --white:  #FFFFFF;
+      --grey:   #666;
+      --border: #e0e7e4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light);
+      color: #222;
+      line-height: 1.65;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(26,26,46,0.97);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 60px;
+    }
+    .nav-logo {
+      font-weight: 700; font-size: 1.1rem; color: var(--mint);
+      letter-spacing: 0.03em; text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 0.88rem; font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--mint); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, #0f3d2a 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 2rem 60px;
+    }
+    .hero-inner { max-width: 720px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(168,213,194,0.15);
+      border: 1px solid rgba(168,213,194,0.35);
+      color: var(--mint);
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem; border-radius: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-name {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800; color: var(--white);
+      line-height: 1.1; margin-bottom: 1rem;
+    }
+    .hero-name span { color: var(--mint); }
+    .hero-tagline {
+      font-size: 1.1rem; color: rgba(255,255,255,0.7);
+      margin-bottom: 0.6rem;
+    }
+    .hero-location {
+      font-size: 0.9rem; color: rgba(255,255,255,0.45);
+      margin-bottom: 2.2rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.75rem 1.6rem; border-radius: 0.5rem;
+      font-size: 0.9rem; font-weight: 600; text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-outline { background: transparent; color: var(--mint); border: 1.5px solid var(--mint); }
+    .hero-scroll {
+      margin-top: 3.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: rgba(255,255,255,0.3); font-size: 0.78rem; letter-spacing: 0.08em;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(168,213,194,0.5), transparent);
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 2rem; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--teal);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800; color: var(--navy);
+      margin-bottom: 0.75rem; line-height: 1.2;
+    }
+    .section-sub {
+      font-size: 1rem; color: var(--grey);
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: start;
+    }
+    .about-text p { color: #444; margin-bottom: 1rem; font-size: 0.97rem; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .stat-card {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .stat-number { font-size: 1.9rem; font-weight: 800; color: var(--teal); }
+    .stat-label { font-size: 0.8rem; color: var(--grey); margin-top: 0.2rem; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--light); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+    .skill-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.4rem 1.2rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { box-shadow: 0 6px 24px rgba(22,97,62,0.1); transform: translateY(-3px); }
+    .skill-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+    .skill-name { font-weight: 700; font-size: 0.92rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .skill-desc { font-size: 0.82rem; color: var(--grey); }
+
+    /* ── WORK / PORTFOLIO ── */
+    #work { background: var(--white); }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+    .work-card {
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.2s, transform 0.2s;
+      background: var(--white);
+    }
+    .work-card:hover { box-shadow: 0 8px 30px rgba(26,26,46,0.12); transform: translateY(-4px); }
+    .work-thumb {
+      height: 170px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .work-body { padding: 1.25rem; }
+    .work-tag {
+      display: inline-block;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem; border-radius: 0.25rem;
+      margin-bottom: 0.6rem;
+    }
+    .tag-content  { background: #e6f4ef; color: var(--teal); }
+    .tag-design   { background: #eef1fb; color: #3a4faf; }
+    .tag-code     { background: #fef3e2; color: #c07000; }
+    .tag-brand    { background: #fce8e8; color: #c0392b; }
+    .work-title { font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .work-desc { font-size: 0.85rem; color: var(--grey); }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--light); }
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 0 2rem;
+      position: relative;
+      padding-bottom: 2.5rem;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-date {
+      text-align: right;
+      padding-top: 0.2rem;
+    }
+    .tl-date-text { font-size: 0.8rem; font-weight: 600; color: var(--teal); }
+    .tl-date-sub  { font-size: 0.75rem; color: var(--grey); }
+    .tl-line {
+      position: absolute;
+      left: 148px; top: 8px; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+    .tl-dot {
+      position: absolute;
+      left: 141px; top: 6px;
+      width: 16px; height: 16px;
+      background: var(--teal); border-radius: 50%;
+      border: 3px solid var(--light);
+    }
+    .tl-body {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.4rem;
+    }
+    .tl-title { font-weight: 700; font-size: 0.97rem; color: var(--navy); }
+    .tl-company { font-size: 0.85rem; color: var(--teal); font-weight: 500; margin-bottom: 0.6rem; }
+    .tl-body ul { padding-left: 1.1rem; }
+    .tl-body li { font-size: 0.85rem; color: #444; margin-bottom: 0.3rem; }
+
+    /* ── CERTIFICATIONS ── */
+    #certs { background: var(--white); }
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .cert-card {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.2rem 1.4rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .cert-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .cert-name { font-weight: 700; font-size: 0.88rem; color: var(--navy); margin-bottom: 0.2rem; }
+    .cert-org  { font-size: 0.78rem; color: var(--grey); }
+    .cert-year { font-size: 0.75rem; color: var(--teal); font-weight: 600; margin-top: 0.3rem; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: linear-gradient(135deg, var(--navy) 0%, #0f3d2a 100%);
+      text-align: center;
+    }
+    #contact .section-label { color: var(--mint); }
+    #contact .section-title { color: var(--white); }
+    #contact .section-sub   { color: rgba(255,255,255,0.6); margin: 0 auto 2.5rem; }
+    .contact-links {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .contact-chip {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.85);
+      padding: 0.6rem 1.2rem; border-radius: 2rem;
+      font-size: 0.88rem; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .contact-chip:hover { background: rgba(168,213,194,0.15); color: var(--mint); }
+    .contact-note { font-size: 0.82rem; color: rgba(255,255,255,0.35); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f0f1a;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── PLACEHOLDER THUMBS ── */
+    .thumb-green  { background: linear-gradient(135deg, #16613E, #1e8a56); }
+    .thumb-blue   { background: linear-gradient(135deg, #1a2e6e, #2e4fa3); }
+    .thumb-orange { background: linear-gradient(135deg, #7a3800, #c07000); }
+    .thumb-red    { background: linear-gradient(135deg, #6e1a1a, #c0392b); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .tl-item { grid-template-columns: 1fr; }
+      .tl-date { text-align: left; }
+      .tl-line, .tl-dot { display: none; }
+      nav { padding: 0 1.25rem; }
+      .nav-links { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">DG</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Open to Freelance &amp; Remote Work</div>
+    <h1 class="hero-name">Dawit <span>Gebreselasie</span></h1>
+    <p class="hero-tagline">Digital Content Creator · Social Media Manager · Junior Web Developer</p>
+    <p class="hero-location">📍 Bangkok, Thailand &nbsp;·&nbsp; Available Remotely Worldwide</p>
+    <div class="hero-btns">
+      <a href="#work" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      <a href="https://github.com/diavi787" target="_blank" class="btn btn-outline">💻 GitHub</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      SCROLL
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">Turning ideas into content that connects</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a self-driven digital creator and social media manager based in Bangkok, Thailand.
+           I specialise in short-form video content, social media growth, and branded graphic design —
+           helping digital brands show up consistently and look great while doing it.</p>
+        <p>I work fluently with AI tools like ChatGPT to speed up content workflows without losing
+           creativity. Alongside my content work, I'm actively building my programming skills in
+           HTML, CSS, and JavaScript to expand into web development.</p>
+        <p>I'm trilingual (English, Amharic, Tigrigna) and comfortable working across cultures and
+           time zones — making me a natural fit for remote-first teams.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Years creating content</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Organic followers grown</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Languages spoken</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Certified digital courses</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">What I Do</p>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+    <p class="section-sub">Everything I use to create, manage, and grow digital brands.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">📱</div>
+        <div class="skill-name">Social Media Management</div>
+        <div class="skill-desc">TikTok, Instagram, YouTube Shorts, Facebook — content calendars, scheduling &amp; growth.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎬</div>
+        <div class="skill-name">Short-Form Video Editing</div>
+        <div class="skill-desc">CapCut &amp; InShot — reels, TikToks, YouTube Shorts with captions &amp; audio sync.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">Canva Graphic Design</div>
+        <div class="skill-desc">Posts, stories, carousels, logos, brand kits — fast, on-brand, polished visuals.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-name">AI-Assisted Content</div>
+        <div class="skill-desc">ChatGPT for caption writing, content ideation, trend research &amp; strategy.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">✍️</div>
+        <div class="skill-name">Caption &amp; Copy Writing</div>
+        <div class="skill-desc">Engaging captions, hashtag strategy, and post scheduling for maximum reach.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <div class="skill-name">Web Development (Learning)</div>
+        <div class="skill-desc">HTML, CSS &amp; JavaScript — building my portfolio on GitHub Pages.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK / PORTFOLIO -->
+<section id="work">
+  <div class="container">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">Selected Projects</h2>
+    <p class="section-sub">A sample of brands and content I've built. Replace the cards below with screenshots of your actual work.</p>
+    <div class="work-grid">
+
+      <div class="work-card">
+        <div class="work-thumb thumb-orange">🛍️</div>
+        <div class="work-body">
+          <span class="work-tag tag-brand">Brand &amp; Content</span>
+          <div class="work-title">GoldNest — Mock E-Commerce Brand</div>
+          <div class="work-desc">Built full brand identity for a dropshipping concept store — logo, product visuals, TikTok &amp; Instagram carousel posts designed to drive traffic.</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-thumb thumb-green">✨</div>
+        <div class="work-body">
+          <span class="work-tag tag-content">Social Media</span>
+          <div class="work-title">MotivationVibe — Instagram Brand</div>
+          <div class="work-desc">Launched and grew a motivational content page to 500+ followers using daily custom visuals, voiceover reels, and data-driven posting strategy.</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-thumb thumb-blue">🌐</div>
+        <div class="work-body">
+          <span class="work-tag tag-code">Web Dev</span>
+          <div class="work-title">Personal Portfolio Website</div>
+          <div class="work-desc">This site — built with HTML, CSS &amp; JavaScript. Hosted on GitHub Pages. Ongoing project as I develop my coding skills.</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-thumb thumb-red">📦</div>
+        <div class="work-body">
+          <span class="work-tag tag-design">Design</span>
+          <div class="work-title">Canva Brand Designs</div>
+          <div class="work-desc">Collection of branded social posts, story templates, and promotional graphics created for personal and mock client projects.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">Work History</h2>
+    <p class="section-sub">Real work, real results — even when the brands were mine to build.</p>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <div class="tl-date-text">Jun 2023</div>
+          <div class="tl-date-sub">Present</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-line"></div>
+        <div class="tl-body">
+          <div class="tl-title">Freelance Social Media Manager &amp; Content Creator</div>
+          <div class="tl-company">Self-Employed · Remote</div>
+          <ul>
+            <li>Created and published short-form content across TikTok, Instagram, YouTube Shorts &amp; Facebook</li>
+            <li>Designed branded graphics and video edits using Canva, CapCut &amp; InShot</li>
+            <li>Managed content calendars, captions, hashtags &amp; audience engagement</li>
+            <li>Used ChatGPT to accelerate content ideation and caption optimisation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <div class="tl-date-text">Jan 2024</div>
+          <div class="tl-date-sub">Jun 2024</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-line"></div>
+        <div class="tl-body">
+          <div class="tl-title">Sales Support Assistant</div>
+          <div class="tl-company">Family Business · Bangkok, Thailand</div>
+          <ul>
+            <li>Managed customer communication and basic sales coordination</li>
+            <li>Supported online promotion and social media product listings</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <div class="tl-date-text">2020</div>
+          <div class="tl-date-sub">2022</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-title">Digital Marketing &amp; Online Reselling</div>
+          <div class="tl-company">Self-Employed · Online</div>
+          <ul>
+            <li>Sold products via Facebook Marketplace using digital marketing techniques</li>
+            <li>Created product listings with optimised descriptions and pricing</li>
+            <li>Managed end-to-end customer communication and delivery coordination</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="container">
+    <p class="section-label">Education &amp; Certifications</p>
+    <h2 class="section-title">Training &amp; Qualifications</h2>
+    <p class="section-sub"></p>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🎓</div>
+        <div>
+          <div class="cert-name">Digital Skills for Design</div>
+          <div class="cert-org">M.A.D. School — Jesuit Refugee Service Singapore</div>
+          <div class="cert-year">Oct – Dec 2025</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🎓</div>
+        <div>
+          <div class="cert-name">Digital Skills for Business</div>
+          <div class="cert-org">M.A.D. School — Jesuit Refugee Service Singapore</div>
+          <div class="cert-year">Sep – Oct 2025</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🌐</div>
+        <div>
+          <div class="cert-name">English Language Teaching Foundation Program</div>
+          <div class="cert-org">Regional English Language Office / UNHCR</div>
+          <div class="cert-year">2025</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">💻</div>
+        <div>
+          <div class="cert-name">Programming Foundations (HTML, CSS, JS)</div>
+          <div class="cert-org">freeCodeCamp / The Odin Project — Self-directed</div>
+          <div class="cert-year">2024 – Present</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📜</div>
+        <div>
+          <div class="cert-name">Ethiopian Secondary School Certificate (Grade 12)</div>
+          <div class="cert-org">Kidane Mehret School, Ethiopia</div>
+          <div class="cert-year">2015</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Let's Work Together</h2>
+    <p class="section-sub">
+      Available for freelance projects, remote roles, and collaboration.
+      I respond quickly — reach out any time.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:diavi787@gmail.com" class="contact-chip">✉️ diavi787@gmail.com</a>
+      <a href="tel:+66946196091" class="contact-chip">📞 +66 946 196 091</a>
+      <a href="https://github.com/diavi787" target="_blank" class="contact-chip">💻 github.com/diavi787</a>
+    </div>
+    <p class="contact-note">Based in Bangkok, Thailand · Open to worldwide remote work</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Dawit Gebreselasie · Built with HTML &amp; CSS
+</footer>
+
+</body>
+</html>
