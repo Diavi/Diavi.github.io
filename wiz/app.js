@@ -34,7 +34,7 @@ const T = {
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ እቃዎች፦ ${t.off}% ቅናሽ`).join(" · ") + (w?` · ሱቆችና ነጋዴዎች ${w}+ እቃ ሲያዙ ለጅምላ ዋጋ @WIZ_MARKET ያናግሩ።`:"")
  },
  en: {soon:"Coming soon", open:"Open now", light:"Light", lightD:"Clothes, makeup", med:"Medium", medD:"Shoes, heavy dress", heavy:"Heavy", heavyD:"Bag, boots",
-  remove:"Remove", item:"Item",
+  remove:"Remove", item:"Item", lShop:"Shop", lLink:"Product link", lPrice:"Price at the shop", lQty:"Quantity", lSize:"Size",
   bItem:"Items, bought for you", bServ:"WIZ service (once per order)", bDel:"Delivery to Addis (once per order)", bSize:"Size and weight", bOff:"Bigger order discount", bEach:"Average per item",
   needLink:"Add a link and a price for each item.", needPhone:"Add your full phone number.", soonMsg:"This market opens soon. Send the link to @WIZ_MARKET.",
   notFound:"No order found with that code. Check it and try again.", done:"Done", now:"Now", next:"Next", noPhoto:"Photo coming",
