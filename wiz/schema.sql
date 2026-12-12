@@ -89,3 +89,7 @@ create policy "admin uploads photos" on storage.objects for insert to authentica
   with check (bucket_id = 'photos' and public.is_admin());
 create policy "admin deletes photos" on storage.objects for delete to authenticated
   using (bucket_id = 'photos' and public.is_admin());
+
+-- Dec 12: payment QR picture on the desk, and tracking shows whether the deposit is paid.
+alter table settings add column if not exists pay_qr text not null default '';
+-- track() now also returns estimate and deposit_paid (see the live function).

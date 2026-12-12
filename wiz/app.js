@@ -5,7 +5,9 @@ const T = {
   demo:"የሙከራ ገጽ፦ ዳታቤዙ እስኪገናኝ ድረስ ትዕዛዞች በዚህ ብራውዘር ብቻ ይቀመጣሉ።",
   nOrder:"ይዘዙ", nShops:"ሱቆች", nGuide:"እንዴት እንደሚያረጋግጡ", nTrack:"ይከታተሉ",
   h1:"ዓለምን ይሸምቱ፣ በብር ይክፈሉ",
-  lead:"ከትላልቅና ከታመኑ ሱቆች እቃዎችዎን ይምረጡ፣ በአንድ ትዕዛዝ ያስገቡ፣ አዲስ አበባ ድረስ የሚደርስበትን ሙሉ ዋጋ በብር ይመልከቱ። ግማሹን ሲያዙ፣ ቀሪውን እቃው እጅዎ ሲገባ ይከፍላሉ።",
+  lead:"በLazada፣ Shopee፣ Shein እና Temu ላይ እቃዎችዎን ይምረጡ፣ ሊንኮቹን እዚህ ያስገቡ፣ አዲስ አበባ ድረስ የሚደርስበትን ሙሉ ዋጋ በብር ይመልከቱ። ግማሹን ሲያዙ፣ ቀሪውን እቃው እጅዎ ሲገባ ይከፍላሉ።",
+  storesT:"የምናዝዝባቸው የኦንላይን ሱቆች", storesD:"ሱቁን ይክፈቱ፣ እቃዎችዎን ይምረጡ፣ ሊንኮቹን ኮፒ አድርገው ከታች ያስገቡ። ትዕዛዝ፣ ክፍያና ክትትል በWIZ ላይ ነው።",
+  lPaste:"ሊንኮቹን እዚህ ያስገቡ", pasteD:"አንድ ወይም ብዙ ሊንክ። በሱቁ አፕ ላይ Share ተጭነው ሊንኩን ኮፒ ያድርጉ።", pasteB:"እቃዎቹን ይጨምሩ",
   s1:"1. እቃዎችዎን ያስገቡ", s1d:"ከሱቁ ሊንክና ዋጋ። ብዙ ሲያዙ የእያንዳንዱ ዋጋ ይቀንሳል።",
   s2:"2. ግማሹን ይክፈሉ", s2d:"እቃውንና የመጨረሻውን ዋጋ ካረጋገጥንልዎ በኋላ።",
   s3:"3. ይከታተሉ", s3d:"እጅዎ እስኪገባ ድረስ በየደረጃው እውነተኛ ፎቶ።",
@@ -29,7 +31,9 @@ const T = {
   needLink:"ለእያንዳንዱ እቃ ሊንክና ዋጋ ያስገቡ።", needPhone:"ሙሉ ስልክ ቁጥርዎን ያስገቡ።", soonMsg:"ይህ ገበያ በቅርቡ ይከፈታል። ሊንኩን ለ @WIZ_MARKET ይላኩ።",
   notFound:"በዚህ ኮድ ትዕዛዝ አልተገኘም። ኮዱን ደግመው ይመልከቱ።", done:"ተጠናቋል", now:"አሁን", next:"ቀጣይ", noPhoto:"ፎቶ በቅርቡ",
   price:"የመጨረሻ ዋጋ", copied:"ኮፒ ተደርጓል።", copyFail:"ጽሑፉን መርጠው ኮፒ ያድርጉ።", sending:"በመላክ ላይ…", fail:"አልተላከም። እንደገና ይሞክሩ።",
-  bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", payT:"ቅድመ ክፍያውን እንዴት እንደሚከፍሉ", items:"እቃዎች", item1:"እቃ",
+  openStore:s=>`${s} ይክፈቱ ↗`, soonList:"በቅርቡ፦", pasteOk:n=>`${n} እቃ ተጨምሯል። አሁን የእያንዳንዱን ዋጋ ያስገቡ።`, pasteNone:"ሊንክ አልተገኘም። በhttps:// የሚጀምር ሊንክ ያስገቡ።",
+  pasteSoon:l=>`ገና አልተከፈተም፦ ${l}።`, pasteOther:n=>`${n} ሊንክ ከሌላ ሱቅ ነው። ለ @WIZ_MARKET ይላኩ፤ ልናመጣው እንደምንችል እንነግርዎታለን።`,
+  bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", payT:"ቅድመ ክፍያውን እንዴት እንደሚከፍሉ", payWait:a=>`ቅድመ ክፍያ (50%)፦ ${a} ብር ገደማ። የመጨረሻውን ዋጋ በቴሌግራም እስክናረጋግጥልዎ ድረስ አይክፈሉ።`, payNow:a=>`አሁን የሚከፍሉት ቅድመ ክፍያ፦ ${a} ብር`, payProof:"ከከፈሉ በኋላ የክፍያውን ስክሪንሾት ከትዕዛዝ ኮድዎ ጋር ለ @WIZ_MARKET ይላኩ።", payNone:"የመክፈያ መንገዱን በቴሌግራም እንልክልዎታለን።", payDone:"ቅድመ ክፍያዎ ደርሶናል። እናመሰግናለን!", items:"እቃዎች", item1:"እቃ",
   nudgeMore:n=>`${n.need} ተጨማሪ እቃ ቢጨምሩ ${n.off}% ቅናሽ ያገኛሉ።`, nudgeEach:e=>`አሁን አንዱ እቃ በአማካይ ${e} ብር ነው።`,
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ እቃዎች፦ ${t.off}% ቅናሽ`).join(" · ") + (w?` · ሱቆችና ነጋዴዎች ${w}+ እቃ ሲያዙ ለጅምላ ዋጋ @WIZ_MARKET ያናግሩ።`:"")
  },
@@ -39,17 +43,35 @@ const T = {
   needLink:"Add a link and a price for each item.", needPhone:"Add your full phone number.", soonMsg:"This market opens soon. Send the link to @WIZ_MARKET.",
   notFound:"No order found with that code. Check it and try again.", done:"Done", now:"Now", next:"Next", noPhoto:"Photo coming",
   price:"Final price", copied:"Copied.", copyFail:"Select the text and copy it.", sending:"Sending…", fail:"Not sent. Please try again.",
-  bag:"Next bag to Addis: orders close", payT:"How to pay the deposit", items:"items", item1:"item",
+  openStore:s=>`Open ${s} ↗`, soonList:"Coming soon:", pasteOk:n=>`Added ${n} item${n>1?"s":""}. Now type the price of each.`, pasteNone:"No links found. Paste links that start with https://",
+  pasteSoon:l=>`Not open yet: ${l}.`, pasteOther:n=>`${n} link${n>1?"s are":" is"} from another shop. Send ${n>1?"them":"it"} to @WIZ_MARKET and we'll tell you if we can take ${n>1?"them":"it"}.`,
+  bag:"Next bag to Addis: orders close", payT:"How to pay the deposit", payWait:a=>`Deposit (50%): about ${a} birr. Please wait until we confirm the final price on Telegram before you pay.`, payNow:a=>`Deposit to pay now: ${a} birr`, payProof:"After you pay, send a screenshot of the payment with your order code to @WIZ_MARKET.", payNone:"We'll send you how to pay on Telegram.", payDone:"We received your deposit. Thank you!", items:"items", item1:"item",
   nudgeMore:n=>`Add ${n.need} more item${n.need>1?"s":""} and get ${n.off}% off.`, nudgeEach:e=>`Each item now costs about ${e} birr.`,
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ items: ${t.off}% off`).join(" · ") + (w?` · Shops and resellers ordering ${w}+ items: message @WIZ_MARKET for wholesale prices.`:"")}
 };
-const SHOPINFO = {
- "LazMall on Lazada":["Official brand stores with the LazMall badge. Real brands and returns.","ይፋዊ የብራንድ ሱቆች (LazMall ምልክት ያላቸው)። እውነተኛ ብራንድ፣ መመለስ ይቻላል።"],
- "Shopee Mall":["Official stores marked Mall on Shopee, brand-owned, with returns.","በShopee ላይ Mall የሚል ምልክት ያላቸው ይፋዊ ሱቆች።"],
- "Shein":["Fashion with clear size charts and many customer photos.","ግልጽ የሳይዝ ሰንጠረዥና ብዙ የገዢዎች ፎቶ ያለው ፋሽን።"]
+// The online stores. hosts = web addresses we recognise, so a pasted link finds its store.
+// Which stores are open comes from the desk (Prices and markets): a store is open when its market is open.
+const STORES = {
+ "Lazada":{url:"https://www.lazada.co.th/", hosts:["lazada.co.th","lzd.co"], en:"Pick items with the LazMall badge: official brand stores with returns.", am:"LazMall ምልክት ያላቸውን ይምረጡ፦ ይፋዊ የብራንድ ሱቆች፣ መመለስ ይቻላል።"},
+ "Shopee":{url:"https://shopee.co.th/", hosts:["shopee.co.th","shp.ee"], en:"Pick items from stores marked Mall: brand-owned, with returns.", am:"Mall የሚል ምልክት ካላቸው ሱቆች ይምረጡ፦ የብራንዱ ሱቆች፣ መመለስ ይቻላል።"},
+ "Shein":{url:"https://th.shein.com/", hosts:["shein.com"], en:"Fashion with clear size charts and many buyer photos.", am:"ግልጽ የሳይዝ ሰንጠረዥና ብዙ የገዢዎች ፎቶ ያለው ፋሽን።"},
+ "Temu":{url:"https://www.temu.com/th", hosts:["temu.com","temu.to"], en:"Very low prices. Check the reviews and buyer photos well.", am:"በጣም ርካሽ ዋጋ። አስተያየቶቹንና የገዢዎችን ፎቶ በደንብ ይመልከቱ።"},
+ "AliExpress":{hosts:["aliexpress.com"]}, "Taobao":{hosts:["taobao.com","tb.cn"]}, "1688":{hosts:["1688.com"]},
+ "Amazon":{hosts:["amazon.ae","amazon.com"]}, "Noon":{hosts:["noon.com"]}, "Namshi":{hosts:["namshi.com"]}
 };
+const ALIAS = {"LazMall on Lazada":"Lazada", "Shopee Mall":"Shopee", "Amazon.ae":"Amazon", "Tmall":"Taobao"};
+const sinfo = name => STORES[ALIAS[name] || name] || {};
+// Every store from every market, with open or coming soon.
+const allShops = () => S.markets.flatMap(m => m.shops.map(name => ({name, market:m.id, open:!!m.open})));
+// Which store a link belongs to, from its web address. null if we don't know the shop.
+function storeOf(link){
+  let h; try { h = new URL(String(link).trim()).hostname.toLowerCase(); } catch(e){ return null; }
+  const hit = Object.entries(STORES).find(([, x]) => (x.hosts||[]).some(d => h === d || h.endsWith("." + d)));
+  if (!hit) return null;
+  return allShops().find(x => (ALIAS[x.name] || x.name) === hit[0]) || {name:hit[0], open:false};
+}
 const CHECKS = [
- [["Official store","Pick items with the LazMall or Shopee Mall badge, or Shein's own listings. Avoid unknown small sellers."],["ይፋዊ ሱቅ","LazMall ወይም Shopee Mall ምልክት ያላቸውን፣ ወይም የShein የራሱን እቃዎች ይምረጡ። የማይታወቁ ትናንሽ ሻጮችን ያስወግዱ።"]],
+ [["Official store","Pick items with the LazMall or Shopee Mall badge. On Shein and Temu, pick items with many reviews. Avoid unknown small sellers."],["ይፋዊ ሱቅ","LazMall ወይም Shopee Mall ምልክት ያላቸውን ይምረጡ። በShein እና Temu ላይ ብዙ አስተያየት ያላቸውን ይምረጡ። የማይታወቁ ትናንሽ ሻጮችን ያስወግዱ።"]],
  [["Rating and reviews","Choose items rated 4.5 or more with at least 100 reviews. A few reviews can be fake."],["ደረጃና አስተያየት","ደረጃቸው 4.5 እና ከዚያ በላይ፣ ቢያንስ 100 አስተያየት ያላቸውን ይምረጡ። ጥቂት አስተያየቶች ሐሰት ሊሆኑ ይችላሉ።"]],
  [["Buyers' photos","Look at the photos other buyers posted. They show the real colour and quality."],["የገዢዎች ፎቶ","ሌሎች ገዢዎች የለጠፏቸውን ፎቶዎች ይመልከቱ። እውነተኛውን ቀለምና ጥራት ያሳያሉ።"]],
  [["Size chart","Measure yourself in centimetres and compare with the chart. Asian sizes often run small."],["የሳይዝ ሰንጠረዥ","ራስዎን በሴንቲሜትር ለክተው ከሰንጠረዡ ጋር ያነጻጽሩ። የእስያ ሳይዞች ብዙ ጊዜ ትንሽ ናቸው።"]],
@@ -73,12 +95,17 @@ function applyLang(){
 $("#lang").addEventListener("click", () => { lang = lang === "am" ? "en" : "am"; try { localStorage.setItem("wiz-lang", lang); } catch(e){} applyLang(); });
 
 function renderMarkets(){
+  // The hidden market box still tells the price which currency and rate to use.
   const ms = S.markets, cur = $("#market").value || ms.find(m=>m.open)?.id || ms[0].id;
-  $("#market").innerHTML = ms.map(m => `<option value="${esc(m.id)}">${esc(L(m.name, m.am||m.name))}${m.open ? "" : " · " + esc(t("soon"))}</option>`).join("");
+  $("#market").innerHTML = ms.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
   $("#market").value = cur;
-  $("#mchips").innerHTML = ms.map(m => `<span class="${m.open?"":"off"}">${esc(L(m.name, m.am||m.name))} · ${esc(m.open ? t("open") : t("soon"))}</span>`).join("");
-  $("#mlist").innerHTML = ms.map(m => `<h3 style="margin-top:22px">${esc(L(m.name, m.am||m.name))} <span class="tag ${m.open?"":"soft"}">${esc(m.open?t("open"):t("soon"))}</span></h3>
-    <div class="cols" style="margin-top:10px">${m.shops.map(s => `<div class="panel"><h3>${esc(s)}</h3>${SHOPINFO[s] ? `<p class="small" style="margin:0;font-size:15px">${esc(L(SHOPINFO[s][0], SHOPINFO[s][1]))}</p>` : ""}</div>`).join("")}</div>`).join("");
+  const all = allShops(), open = all.filter(x => x.open), soon = all.filter(x => !x.open);
+  const box = x => { const i = sinfo(x.name), nm = ALIAS[x.name] || x.name;
+    return `<div class="store${x.open?"":" off"}"><b>${esc(nm)}${x.open?"":` <span class="tag soft">${esc(t("soon"))}</span>`}</b>${i.en ? `<span class="small">${esc(L(i.en, i.am))}</span>` : ""}${x.open && i.url ? `<a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(T[lang==="am"?"am":"en"].openStore(nm))}</a>` : ""}</div>`; };
+  $("#stores").innerHTML = open.map(box).join("");
+  const sn = [...new Set(soon.map(x => ALIAS[x.name] || x.name))];
+  $("#soonline").textContent = sn.length ? `${t("soonList")} ${sn.join(", ")}` : "";
+  $("#mlist").innerHTML = `<div class="stores wide">${open.concat(soon.filter((x,i,a) => a.findIndex(y => (ALIAS[y.name]||y.name) === (ALIAS[x.name]||x.name)) === i)).map(box).join("")}</div>`;
 }
 function renderItems(){
   const m = W.market(S, $("#market").value);
@@ -86,7 +113,7 @@ function renderItems(){
   $("#items").innerHTML = items.map((it,i) => `<div class="panel" data-i="${i}" style="background:var(--bg);padding:14px;margin-bottom:12px">
     <div class="acts" style="justify-content:space-between;margin-bottom:8px"><b>${esc(t("item"))} ${i+1}</b>${items.length>1?`<button type="button" data-a="rm" style="min-height:36px;padding:4px 12px">${esc(t("remove"))}</button>`:""}</div>
     <div class="row" style="margin-bottom:10px">
-      <div><label>${esc(t("lShop"))}</label><select data-k="shop">${m.shops.map(s=>`<option ${s===it.shop?"selected":""}>${esc(s)}</option>`).join("")}</select></div>
+      <div><label>${esc(t("lShop"))}</label><select data-k="shop">${m.shops.map(s=>`<option value="${esc(s)}" ${s===it.shop?"selected":""}>${esc(ALIAS[s]||s)}</option>`).join("")}</select></div>
       <div><label>${esc(t("lPrice"))} (${esc(m.cur)})</label><input data-k="price" type="number" min="0" step="any" inputmode="decimal" value="${esc(it.price)}"></div>
       <div><label>${esc(t("lQty"))}</label><input data-k="qty" type="number" min="1" step="1" inputmode="numeric" value="${esc(it.qty)}"></div>
     </div>
@@ -95,7 +122,35 @@ function renderItems(){
     <div class="seg">${Z.map(z => `<button type="button" data-a="size" data-s="${z[0]}" aria-pressed="${z[0]===it.size}">${esc(t(z[1]))}<span class="small">${esc(t(z[2]))}</span></button>`).join("")}</div>
   </div>`).join("");
 }
-$("#items").addEventListener("input", e => { const f = e.target.closest("[data-k]"); if (!f) return; items[+f.closest("[data-i]").dataset.i][f.dataset.k] = f.value; calc(); });
+$("#items").addEventListener("input", e => {
+  const f = e.target.closest("[data-k]"); if (!f) return;
+  const box = f.closest("[data-i]"), it = items[+box.dataset.i];
+  it[f.dataset.k] = f.value;
+  if (f.dataset.k === "link") { const st = storeOf(f.value); if (st && st.open && st.market === $("#market").value) { it.shop = st.name; box.querySelector('[data-k="shop"]').value = st.name; } }
+  calc();
+});
+// Paste many links at once: each link becomes an item, with its store found from the address.
+$("#pasteB").addEventListener("click", () => {
+  const links = [...new Set(($("#paste").value.match(/https?:\/\/[^\s<>"']+/g) || []).map(u => u.replace(/[).,;!?]+$/, "")))];
+  const msg = [], D = T[lang==="am"?"am":"en"];
+  if (!links.length) { $("#pmsg").textContent = t("pasteNone"); return; }
+  const cur = $("#market").value, soon = new Set(); let other = 0, added = 0;
+  items = items.filter(it => it.link || it.price);
+  for (const u of links) {
+    const st = storeOf(u);
+    if (!st) { other++; continue; }
+    if (!st.open || st.market !== cur) { soon.add(ALIAS[st.name] || st.name); continue; }
+    if (items.length >= 30) break;
+    items.push({shop: st.name, link: u, price: "", qty: 1, size: "s"}); added++;
+  }
+  if (!items.length) items = [newItem()];
+  if (added) { msg.push(D.pasteOk(added)); $("#paste").value = ""; }
+  if (soon.size) msg.push(D.pasteSoon([...soon].join(", ")));
+  if (other) msg.push(D.pasteOther(other));
+  $("#pmsg").textContent = msg.join(" ");
+  renderItems(); calc();
+  if (added) $("#items").querySelector('[data-k="price"]:placeholder-shown, input[data-k="price"][value=""]')?.focus();
+});
 $("#items").addEventListener("change", e => { const f = e.target.closest("select[data-k]"); if (f) items[+f.closest("[data-i]").dataset.i].shop = f.value; });
 $("#items").addEventListener("click", e => {
   const b = e.target.closest("button[data-a]"); if (!b) return; const i = +b.closest("[data-i]").dataset.i;
@@ -155,11 +210,11 @@ $("#f").addEventListener("submit", async e => {
     const code = await W.createOrder(o);
     const site = location.href.split("#")[0].split("?")[0];
     $("#dcode").textContent = code;
-    const lines = clean.map((it,i) => `${i+1}. ${it.shop} · ${it.price} ${m.cur} × ${it.qty}\n   ${it.link}`).join("\n");
-    $("#dmsg").textContent = `WIZ order ${code} (${m.name}, ${r.n} ${t(r.n==1?"item1":"items")})\n${lines}\n${L("Estimate","ግምታዊ ዋጋ")}: ${fmt(r.total)} ${t("birr")} (50%: ${fmt(r.half)})\n${o.name || "-"} · ${phone}\n${L("Track","ይከታተሉ")}: ${site}#${code}`;
+    const lines = clean.map((it,i) => `${i+1}. ${ALIAS[it.shop]||it.shop} · ${it.price} ${m.cur} × ${it.qty}\n   ${it.link}`).join("\n");
+    $("#dmsg").textContent = `WIZ order ${code} (${[...new Set(clean.map(i => ALIAS[i.shop]||i.shop))].join(", ")}, ${r.n} ${t(r.n==1?"item1":"items")})\n${lines}\n${L("Estimate","ግምታዊ ዋጋ")}: ${fmt(r.total)} ${t("birr")} (50%: ${fmt(r.half)})\n${o.name || "-"} · ${phone}\n${L("Track","ይከታተሉ")}: ${site}#${code}`;
     $("#tglink").href = "https://t.me/" + encodeURIComponent(W.tg);
     $("#dtrack").href = "#" + code;
-    if (S.pay_info) { $("#payinfo").innerHTML = `<h3>${esc(t("payT"))}</h3><div style="white-space:pre-wrap">${esc(S.pay_info)}</div>`; $("#payinfo").classList.remove("hide"); }
+    $("#payinfo").innerHTML = payBox(null, r.total); $("#payinfo").classList.remove("hide");
     $("#done").classList.remove("hide");
     $("#done").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
     items = [newItem()]; $("#nm").value = ""; $("#ph").value = ""; renderItems(); calc();
@@ -170,12 +225,23 @@ $("#cp").addEventListener("click", () => {
   navigator.clipboard.writeText($("#dmsg").textContent).then(() => { $("#cpn").textContent = t("copied"); }, () => { $("#cpn").textContent = t("copyFail"); });
 });
 
+// How to pay: the amount, the account details and the QR picture from the desk.
+function payBox(final, estimate){
+  const D = T[lang==="am"?"am":"en"];
+  const amt = final ? `<p style="margin:0 0 8px"><b>${esc(D.payNow(fmt(W.up50(final/2))))}</b></p>` : `<p class="small" style="margin:0 0 8px;font-size:15px">${esc(D.payWait(fmt(W.up50((estimate||0)/2))))}</p>`;
+  const has = S.pay_info || S.pay_qr;
+  return `<h3>${esc(t("payT"))}</h3>${amt}${S.pay_info ? `<div style="white-space:pre-wrap;font-weight:600">${esc(S.pay_info)}</div>` : ""}`
+    + (S.pay_qr ? `<img src="${esc(W.fileUrl(S.pay_qr))}" alt="QR" style="width:200px;max-width:100%;background:#fff;border-radius:10px;padding:8px;margin-top:10px;display:block">` : "")
+    + `<p class="small" style="margin:10px 0 0">${esc(has ? t("payProof") : t("payNone"))}</p>`;
+}
 function showTrack(d){
   lastTrack = d;
-  if (!d) { $("#tinfo").innerHTML = `<p class="err" style="color:#ff8a70">${esc(t("notFound"))}</p>`; $("#tbox").classList.add("hide"); return; }
+  if (!d) { $("#tinfo").innerHTML = `<p class="err" style="color:#ff8a70">${esc(t("notFound"))}</p>`; $("#tbox").classList.add("hide"); $("#tpay").classList.add("hide"); return; }
   $("#tbox").classList.remove("hide");
-  const st = W.STEPS[d.step], shops = [...new Set((d.items||[]).map(i => i.shop))].join(", ");
+  const st = W.STEPS[d.step], shops = [...new Set((d.items||[]).map(i => ALIAS[i.shop]||i.shop))].join(", ");
   $("#tinfo").innerHTML = `<p style="margin:8px 0 0"><b>${esc(d.code)}</b> · ${esc(d.item_count || "")} ${esc(t(d.item_count==1?"item1":"items"))} · ${esc(shops)} · ${esc(L(st.en[0], st.am[0]))}${d.final_price ? ` · ${esc(t("price"))}: ${fmt(d.final_price)} ${esc(t("birr"))}` : ""}</p>${d.note ? `<p class="small" style="margin:4px 0 0">${esc(d.note)}</p>` : ""}`;
+  $("#tpay").innerHTML = d.deposit_paid === false ? payBox(d.final_price, d.estimate) : d.deposit_paid ? `<p style="margin:0">${esc(t("payDone"))}</p>` : "";
+  $("#tpay").classList.toggle("hide", d.deposit_paid == null);
   $("#tbar").style.width = ((d.step+1)/5*100) + "%";
   $("#steps").innerHTML = W.STEPS.map((s,i) => {
     const ps = d.photos.filter(p => p.step === i), cls = i < d.step ? "done" : i === d.step ? "now" : "";
@@ -199,7 +265,7 @@ addEventListener("hashchange", fromUrl);
 (async () => {
   if (!W.live) $("#demo").classList.remove("hide");
   try { S = await W.settings(); } catch(e) { console.error(e); }
-  if (!S || !S.markets) { $("#ferr").textContent = t("fail"); S = {service:700, fee_s:0, fee_m:800, fee_l:2300, bulk:[], partners:[], markets:[{id:"th",name:"Thailand",am:"ታይላንድ",cur:"THB",mult:7.75,delivery:500,open:true,shops:["LazMall on Lazada","Shopee Mall","Shein"]}]}; }
+  if (!S || !S.markets) { $("#ferr").textContent = t("fail"); S = {service:700, fee_s:0, fee_m:800, fee_l:2300, bulk:[], partners:[], markets:[{id:"th",name:"Thailand",am:"ታይላንድ",cur:"THB",mult:7.75,delivery:500,open:true,shops:["Lazada","Shopee","Shein","Temu"]}]}; }
   $("#market").innerHTML = ""; renderMarkets();
   items = [newItem()];
   applyLang(); fromUrl();

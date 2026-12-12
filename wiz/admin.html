@@ -71,7 +71,12 @@
       <div><label for="s_bag_close">Next bag: orders close on</label><input id="s_bag_close" type="date"></div>
       <div><label for="s_bag_note">Note under the bag date</label><input id="s_bag_note" placeholder="e.g. Arrives in Addis around the 20th"></div>
     </div>
-    <div class="full"><label for="s_pay_info">How buyers pay the deposit (shown after they order)</label><textarea id="s_pay_info" rows="3" placeholder="e.g. Bank name, account name and number, or telebirr number"></textarea></div>
+    <div class="full"><label for="s_pay_info">How buyers pay the deposit (shown after they order and when they track an unpaid order)</label><textarea id="s_pay_info" rows="3" placeholder="e.g. Bank name, account name and number, or telebirr number"></textarea></div>
+    <div class="full"><label>Payment QR code (optional, shown with the details above)</label>
+      <div class="acts"><img id="qrprev" class="hide" alt="Payment QR" style="width:140px;height:140px;object-fit:contain;background:#fff;border-radius:8px">
+      <label class="btn" style="margin:0">Upload QR picture<input type="file" id="s_qr" accept="image/png,image/jpeg,image/webp" class="hide"></label>
+      <button type="button" id="qrdel" class="hide">Remove QR</button><span class="small" id="qrok"></span></div>
+      <span class="small">Save prices and markets after uploading, so the shop shows it.</span></div>
     <div class="full"><label for="s_partners">Partner shops in Addis, one per line: name | area | what they do</label><textarea id="s_partners" rows="3" placeholder="Selam Boutique | Bole, near Edna Mall | Pay deposit and pick up"></textarea><span class="small">The section stays hidden on the shop until you add one.</span></div>
     <div id="mks"></div>
     <div class="acts" style="margin-top:14px"><button class="p" type="submit">Save prices and markets</button><span class="small" id="sok"></span></div>

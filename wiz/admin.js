@@ -101,10 +101,21 @@ $("#list").addEventListener("change", async e => {
 });
 function alertBox(box, err){ const s = box.querySelector("[data-ok2]") || box.querySelector("[data-ok]"); if (s) s.textContent = "Something went wrong: " + (err.message || err); console.error(err); }
 
+let qr = "";
+function showQr(){ $("#qrprev").src = qr ? W.fileUrl(qr) : ""; $("#qrprev").classList.toggle("hide", !qr); $("#qrdel").classList.toggle("hide", !qr); }
+$("#s_qr").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  $("#qrok").textContent = "Uploading…";
+  try { qr = await W.uploadQr(f); showQr(); $("#qrok").textContent = "Uploaded. Now press Save prices and markets."; }
+  catch(err) { $("#qrok").textContent = "Not uploaded: " + (err.message || err); }
+  e.target.value = "";
+});
+$("#qrdel").addEventListener("click", () => { qr = ""; showQr(); $("#qrok").textContent = "Removed. Press Save prices and markets."; });
 async function loadSettings(){
   S = await W.settings();
   ["service","fee_s","fee_m","fee_l","wholesale_min","bag_note","pay_info"].forEach(k => { $("#s_"+k).value = S[k] ?? ""; });
   $("#s_bag_close").value = S.bag_close || "";
+  qr = S.pay_qr || ""; showQr();
   $("#s_bulk").value = (S.bulk||[]).map(t => `${t.min}:${t.off}`).join(", ");
   $("#s_partners").value = (S.partners||[]).map(p => [p.name, p.area, p.does].filter(x => x !== undefined).join(" | ")).join("\n");
   $("#mks").innerHTML = S.markets.map((m,i) => `<div class="mk" data-i="${i}">
@@ -127,8 +138,8 @@ $("#sf").addEventListener("submit", async e => {
     const bulk = $("#s_bulk").value.split(",").map(x => x.split(":").map(Number)).filter(([a,b]) => a > 1 && b > 0 && b < 100).map(([min,off]) => ({min, off}));
     const partners = $("#s_partners").value.split("\n").map(l => l.split("|").map(x => x.trim())).filter(p => p[0]).map(([name, area="", does=""]) => ({name, area, does}));
     await W.saveSettings({service: Math.round(+$("#s_service").value||0), fee_s: Math.round(+$("#s_fee_s").value||0), fee_m: Math.round(+$("#s_fee_m").value||0), fee_l: Math.round(+$("#s_fee_l").value||0),
-      bulk, wholesale_min: Math.round(+$("#s_wholesale_min").value||0), bag_close: $("#s_bag_close").value || null, bag_note: $("#s_bag_note").value.trim(), pay_info: $("#s_pay_info").value.trim(), partners, markets});
-    await loadSettings(); $("#sok").textContent = "Saved. The shop uses the new prices now.";
+      bulk, wholesale_min: Math.round(+$("#s_wholesale_min").value||0), bag_close: $("#s_bag_close").value || null, bag_note: $("#s_bag_note").value.trim(), pay_info: $("#s_pay_info").value.trim(), pay_qr: qr, partners, markets});
+    await loadSettings(); $("#sok").textContent = "Saved. The shop uses the new settings now."; $("#qrok").textContent = "";
   } catch(err) { $("#sok").textContent = "Not saved: " + (err.message || err); }
 });
 

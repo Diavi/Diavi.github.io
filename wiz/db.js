@@ -3,10 +3,10 @@
 const C = window.WIZ_CONFIG || {};
 const LIVE = !!(C.SUPABASE_URL && C.SUPABASE_ANON_KEY && window.supabase);
 const DEF = {service:700, fee_s:0, fee_m:800, fee_l:2300,
-  bulk:[{min:3, off:5}, {min:6, off:8}], wholesale_min:10, bag_close:"", bag_note:"", pay_info:"", partners:[], markets:[
-  {id:"th", name:"Thailand", am:"ታይላንድ", cur:"THB", mult:7.75, delivery:500, open:true, shops:["LazMall on Lazada","Shopee Mall","Shein"]},
-  {id:"cn", name:"China", am:"ቻይና", cur:"CNY", mult:0, delivery:0, open:false, shops:["Taobao","Tmall","1688"]},
-  {id:"ae", name:"Dubai", am:"ዱባይ", cur:"AED", mult:0, delivery:0, open:false, shops:["Amazon.ae","Noon","Namshi"]}]};
+  bulk:[{min:3, off:5}, {min:6, off:8}], wholesale_min:10, bag_close:"", bag_note:"", pay_info:"", pay_qr:"", partners:[], markets:[
+  {id:"th", name:"Thailand", am:"ታይላንድ", cur:"THB", mult:7.75, delivery:500, open:true, shops:["Lazada","Shopee","Shein","Temu"]},
+  {id:"cn", name:"China", am:"ቻይና", cur:"CNY", mult:0, delivery:0, open:false, shops:["AliExpress","Taobao","1688"]},
+  {id:"ae", name:"Dubai", am:"ዱባይ", cur:"AED", mult:0, delivery:0, open:false, shops:["Amazon","Noon","Namshi"]}]};
 const ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const newCode = () => "WIZ-" + Array.from({length:5}, () => ABC[Math.floor(Math.random()*ABC.length)]).join("");
 
@@ -31,7 +31,7 @@ let api;
 if (C.SUPABASE_URL && !LIVE) {
   // Settings are filled in but the database library didn't load (bad connection). Never fall back to demo here.
   const fail = async () => { throw new Error("Connection problem. Please try again."); };
-  api = {live:true, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail};
+  api = {live:true, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail};
 } else if (LIVE) {
   const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
   const pub = p => sb.storage.from("photos").getPublicUrl(p).data.publicUrl;
@@ -70,7 +70,16 @@ if (C.SUPABASE_URL && !LIVE) {
       ok(await sb.from("photos").insert({code, step, path}));
     },
     async deletePhoto(p){ ok(await sb.from("photos").delete().eq("id", p.id)); await sb.storage.from("photos").remove([p.path]); },
-    async saveSettings(s){ ok(await sb.from("settings").update(s).eq("id",1)); }
+    async saveSettings(s){ ok(await sb.from("settings").update(s).eq("id",1)); },
+    // The payment QR picture goes in the photos folder online; settings keep its path.
+    async uploadQr(file){
+      const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+      const blob = ext === "jpg" ? await shrink(file, 1400) : file;
+      const path = "pay/qr-" + Date.now() + "." + ext;
+      ok(await sb.storage.from("photos").upload(path, blob, {contentType: ext === "jpg" ? "image/jpeg" : file.type}));
+      return path;
+    },
+    fileUrl: p => p ? pub(p) : ""
   };
 } else {
   const K = "wiz-demo";
@@ -89,7 +98,7 @@ if (C.SUPABASE_URL && !LIVE) {
     async createOrder(o){ const code = newCode(); st.orders.unshift({...o, code, created_at:new Date().toISOString(), step:0, final_price:null, deposit_paid:false, note:""}); save(); return code; },
     async track(code){
       const o = st.orders.find(x => x.code === code.trim().toUpperCase()); if (!o) return null;
-      return {code:o.code, market:o.market, items:o.items.map(i=>({shop:i.shop, qty:i.qty})), item_count:o.item_count, created_at:o.created_at, step:o.step, final_price:o.final_price, note:o.note, photos: st.photos.filter(p=>p.code===o.code)};
+      return {code:o.code, market:o.market, estimate:o.estimate, deposit_paid:o.deposit_paid, items:o.items.map(i=>({shop:i.shop, qty:i.qty})), item_count:o.item_count, created_at:o.created_at, step:o.step, final_price:o.final_price, note:o.note, photos: st.photos.filter(p=>p.code===o.code)};
     },
     async login(){ user = {email:"demo"}; },
     async logout(){ user = null; },
@@ -98,7 +107,9 @@ if (C.SUPABASE_URL && !LIVE) {
     async updateOrder(code, patch){ Object.assign(st.orders.find(o=>o.code===code), patch); save(); },
     async addPhoto(code, step, file){ const url = await toUrl(await shrink(file, 640)); st.photos.push({id:Date.now(), code, step, url, path:""}); save(); },
     async deletePhoto(p){ st.photos = st.photos.filter(x => x.id !== p.id); save(); },
-    async saveSettings(s){ st.settings = {...st.settings, ...s}; save(); }
+    async saveSettings(s){ st.settings = {...st.settings, ...s}; save(); },
+    async uploadQr(file){ return await toUrl(await shrink(file, 640)); },
+    fileUrl: p => p || ""
   };
 }
 
