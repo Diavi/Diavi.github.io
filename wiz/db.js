@@ -1,0 +1,138 @@
+// Data layer: real (Supabase) when config.js is filled in, demo (this browser only) otherwise.
+(function(){
+const C = window.WIZ_CONFIG || {};
+const LIVE = !!(C.SUPABASE_URL && C.SUPABASE_ANON_KEY && window.supabase);
+const DEF = {service:700, fee_s:0, fee_m:800, fee_l:2300,
+  bulk:[{min:3, off:5}, {min:6, off:8}], wholesale_min:10, bag_close:"", bag_note:"", pay_info:"", partners:[], markets:[
+  {id:"th", name:"Thailand", am:"ታይላንድ", cur:"THB", mult:7.75, delivery:500, open:true, shops:["LazMall on Lazada","Shopee Mall","Shein"]},
+  {id:"cn", name:"China", am:"ቻይና", cur:"CNY", mult:0, delivery:0, open:false, shops:["Taobao","Tmall","1688"]},
+  {id:"ae", name:"Dubai", am:"ዱባይ", cur:"AED", mult:0, delivery:0, open:false, shops:["Amazon.ae","Noon","Namshi"]}]};
+const ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const newCode = () => "WIZ-" + Array.from({length:5}, () => ABC[Math.floor(Math.random()*ABC.length)]).join("");
+
+// Shrink a photo before upload so it loads fast on Ethiopian mobile data.
+function shrink(file, max=1280){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? res(b) : rej(new Error("Could not read photo")), "image/jpeg", 0.82);
+    };
+    img.onerror = () => rej(new Error("Could not read photo"));
+    img.src = url;
+  });
+}
+
+let api;
+if (C.SUPABASE_URL && !LIVE) {
+  // Settings are filled in but the database library didn't load (bad connection). Never fall back to demo here.
+  const fail = async () => { throw new Error("Connection problem. Please try again."); };
+  api = {live:true, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail};
+} else if (LIVE) {
+  const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
+  const pub = p => sb.storage.from("photos").getPublicUrl(p).data.publicUrl;
+  const ok = r => { if (r.error) throw r.error; return r.data; };
+  api = {
+    live: true,
+    async settings(){ const r = await sb.from("settings").select("*").eq("id",1).maybeSingle(); return {...DEF, ...(r.data||{})}; },
+    async createOrder(o){
+      for (let i=0; i<4; i++) {
+        const code = newCode();
+        const r = await sb.from("orders").insert({...o, code});
+        if (!r.error) return code;
+        if (r.error.code !== "23505") throw r.error;
+      }
+      throw new Error("Please try again");
+    },
+    async track(code){
+      const d = ok(await sb.rpc("track", {p_code: code.trim()}));
+      if (!d) return null;
+      d.photos = (d.photos||[]).map(p => ({...p, url: pub(p.path)}));
+      return d;
+    },
+    async login(email, password){ ok(await sb.auth.signInWithPassword({email, password})); },
+    async logout(){ await sb.auth.signOut(); },
+    async me(){ const r = await sb.auth.getSession(); return r.data.session?.user || null; },
+    async orders(){
+      const os = ok(await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(300));
+      const ps = ok(await sb.from("photos").select("*").in("code", os.map(o=>o.code).concat("-")));
+      return os.map(o => ({...o, photos: ps.filter(p=>p.code===o.code).map(p=>({...p, url:pub(p.path)}))}));
+    },
+    async updateOrder(code, patch){ ok(await sb.from("orders").update(patch).eq("code", code)); },
+    async addPhoto(code, step, file){
+      const blob = await shrink(file);
+      const path = code + "/" + step + "-" + Date.now() + ".jpg";
+      ok(await sb.storage.from("photos").upload(path, blob, {contentType:"image/jpeg"}));
+      ok(await sb.from("photos").insert({code, step, path}));
+    },
+    async deletePhoto(p){ ok(await sb.from("photos").delete().eq("id", p.id)); await sb.storage.from("photos").remove([p.path]); },
+    async saveSettings(s){ ok(await sb.from("settings").update(s).eq("id",1)); }
+  };
+} else {
+  const K = "wiz-demo";
+  const load = () => { try { return JSON.parse(localStorage.getItem(K)) || null; } catch(e){ return null; } };
+  let st = load();
+  if (!st) st = {settings:{...DEF}, photos:[], orders:[
+    {code:"WIZ-H7K2P", created_at:new Date(Date.now()-5*864e5).toISOString(), name:"Hanna", phone:"0911 000 000", city:"Addis Ababa", market:"th", items:[{shop:"Shein", link:"https://th.shein.com/", qty:1, price:650, size:"s"},{shop:"Shein", link:"https://th.shein.com/", qty:2, price:390, size:"s"}], item_count:3, currency:"THB", estimate:11700, final_price:11700, deposit_paid:true, step:2, note:"Packed in today's bag."},
+    {code:"WIZ-M3QTR", created_at:new Date(Date.now()-1*864e5).toISOString(), name:"Abel", phone:"0922 000 000", city:"Addis Ababa", market:"th", items:[{shop:"LazMall on Lazada", link:"https://www.lazada.co.th/", qty:1, price:1290, size:"m"}], item_count:1, currency:"THB", estimate:12000, final_price:null, deposit_paid:false, step:0, note:""}
+  ]};
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch(e){} };
+  const toUrl = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); });
+  let user = null;
+  api = {
+    live: false,
+    async settings(){ return {...DEF, ...st.settings}; },
+    async createOrder(o){ const code = newCode(); st.orders.unshift({...o, code, created_at:new Date().toISOString(), step:0, final_price:null, deposit_paid:false, note:""}); save(); return code; },
+    async track(code){
+      const o = st.orders.find(x => x.code === code.trim().toUpperCase()); if (!o) return null;
+      return {code:o.code, market:o.market, items:o.items.map(i=>({shop:i.shop, qty:i.qty})), item_count:o.item_count, created_at:o.created_at, step:o.step, final_price:o.final_price, note:o.note, photos: st.photos.filter(p=>p.code===o.code)};
+    },
+    async login(){ user = {email:"demo"}; },
+    async logout(){ user = null; },
+    async me(){ return user; },
+    async orders(){ return st.orders.map(o => ({...o, photos: st.photos.filter(p=>p.code===o.code)})); },
+    async updateOrder(code, patch){ Object.assign(st.orders.find(o=>o.code===code), patch); save(); },
+    async addPhoto(code, step, file){ const url = await toUrl(await shrink(file, 640)); st.photos.push({id:Date.now(), code, step, url, path:""}); save(); },
+    async deletePhoto(p){ st.photos = st.photos.filter(x => x.id !== p.id); save(); },
+    async saveSettings(s){ st.settings = {...st.settings, ...s}; save(); }
+  };
+}
+
+// Shared helpers
+api.market = (s, id) => (s.markets || []).find(m => m.id === id) || s.markets[0];
+api.up50 = n => Math.ceil(n / 50) * 50;
+// One order = one market, many items. Service and delivery are paid once per order, so each item gets cheaper as the order grows.
+api.price = (s, market, items) => {
+  const m = api.market(s, market), mult = +m.mult || 0;
+  let item = 0, fee = 0, n = 0;
+  for (const it of items) {
+    const p = Math.max(0, +it.price || 0), q = Math.max(1, Math.floor(+it.qty || 1));
+    if (!p) continue;
+    item += p * q * mult; fee += (+s["fee_" + (it.size || "s")] || 0) * q; n += q;
+  }
+  if (!n || !mult) return {item:0, fee:0, delivery:0, service:0, off:0, offPct:0, total:0, half:0, rest:0, n:0, each:0, cur:m.cur};
+  const tiers = (s.bulk || []).filter(t => n >= t.min).sort((a,b) => b.min - a.min);
+  const offPct = tiers[0] ? +tiers[0].off || 0 : 0;
+  const sub = item + fee + (+s.service || 0) + (+m.delivery || 0);
+  const off = Math.floor(sub * offPct / 100);
+  const total = api.up50(sub - off), half = api.up50(total / 2);
+  return {item, fee, delivery:+m.delivery || 0, service:+s.service || 0, off, offPct, total, half, rest: total - half, n, each: Math.round(total / n), cur:m.cur};
+};
+// What the next tier would give, to nudge bigger orders.
+api.nextTier = (s, n) => (s.bulk || []).filter(t => t.min > n).sort((a,b) => a.min - b.min)[0] || null;
+api.STEPS = [
+  {en:["Ordered","Order and deposit confirmed"], am:["ታዟል","ትዕዛዙ እና ቅድመ ክፍያው ተረጋግጧል"]},
+  {en:["In Bangkok","Your item reached WIZ in Bangkok"], am:["ባንኮክ ደርሷል","እቃዎ ባንኮክ ውስጥ WIZ ጋር ደርሷል"]},
+  {en:["Packed","Packed for the flight to Addis"], am:["ታሽጓል","ወደ አዲስ አበባ ለሚሄደው በረራ ታሽጓል"]},
+  {en:["In Addis","Landed in Addis Ababa"], am:["አዲስ አበባ ደርሷል","አዲስ አበባ ገብቷል"]},
+  {en:["Ready","Ready for pickup or delivery"], am:["ዝግጁ","ለመረከብ ወይም ለማድረስ ዝግጁ"]}
+];
+api.fmt = n => Math.round(n || 0).toLocaleString("en-US");
+api.esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+api.tg = C.TELEGRAM || "WIZ_MARKET";
+window.WIZ = api;
+})();

@@ -1,0 +1,136 @@
+{
+const W = window.WIZ, $ = s => document.querySelector(s), esc = W.esc, fmt = W.fmt;
+let orders = [], S = null, tab = "all", open = new Set();
+const SITE = location.href.split("#")[0].split("?")[0].replace(/admin\.html$/, "");
+const sizeName = {s:"Light", m:"Medium", l:"Heavy"};
+
+async function start(){
+  if (!W.live) $("#demo").classList.remove("hide");
+  const u = await W.me().catch(() => null);
+  $("#login").classList.toggle("hide", !!u); $("#app").classList.toggle("hide", !u); $("#out").classList.toggle("hide", !u);
+  if (u) { await loadSettings(); await load(); }
+}
+$("#lf").addEventListener("submit", async e => {
+  e.preventDefault(); $("#lerr").textContent = "";
+  try { await W.login($("#em").value.trim(), $("#pw").value); $("#pw").value = ""; start(); }
+  catch(err) { $("#lerr").textContent = "Wrong email or password."; }
+});
+$("#out").addEventListener("click", async () => { await W.logout(); start(); });
+
+async function load(){
+  try { orders = await W.orders(); } catch(e) { $("#list").innerHTML = `<p class="err">Could not load orders. ${esc(e.message||"")}</p>`; return; }
+  render();
+}
+$("#reload").addEventListener("click", load);
+$("#q").addEventListener("input", render);
+
+function render(){
+  const counts = [0,0,0,0,0]; orders.forEach(o => counts[o.step]++);
+  const waiting = orders.filter(o => o.step === 0 && !o.final_price).length;
+  $("#headline").textContent = waiting ? `${waiting} new order${waiting>1?"s":""} to confirm` : `${orders.length} order${orders.length===1?"":"s"}, none waiting to confirm`;
+  const T = [["all", `All ${orders.length}`]].concat(W.STEPS.map((s,i) => [String(i), `${s.en[0]} ${counts[i]}`]));
+  $("#tabs").innerHTML = T.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${k===tab}">${esc(l)}</button>`).join("");
+  const q = $("#q").value.trim().toLowerCase();
+  const show = orders.filter(o => (tab === "all" || String(o.step) === tab) &&
+    (!q || [o.code, o.name, o.phone, ...(o.items||[]).map(i=>i.link)].some(v => String(v||"").toLowerCase().includes(q))));
+  $("#list").innerHTML = show.length ? show.map(card).join("") : `<p class="small" style="margin-top:14px">No orders here yet.</p>`;
+}
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.k; render(); } });
+
+function card(o){
+  const m = W.market(S, o.market), st = W.STEPS[o.step], d = new Date(o.created_at);
+  const photos = o.photos.filter(p => p.step === o.step);
+  return `<details class="panel ord" data-c="${esc(o.code)}" ${open.has(o.code)?"open":""}>
+  <summary><div><b>${esc(o.code)}</b> · ${esc(o.name||"No name")} · ${esc(o.item_count)} item${o.item_count==1?"":"s"}<div class="small">${d.toLocaleDateString()} · estimate ${fmt(o.estimate)} birr${o.final_price?` · final ${fmt(o.final_price)}`:""}${o.deposit_paid?" · deposit paid":""}</div></div>
+  <span class="pill s${o.step}">${esc(st.en[0])}</span></summary>
+  <div class="kv">
+    <div><span>Phone</span><a href="tel:${esc(o.phone)}">${esc(o.phone||"-")}</a> ${esc(o.phone||"")}</div>
+    <div><span>City</span>${esc(o.city||"-")}</div>
+    <div><span>Market</span>${esc(m.name)}</div>
+  </div>
+  <ol style="margin:0 0 16px;padding-left:22px">${(o.items||[]).map(it => `<li style="margin-bottom:6px">${esc(it.shop)} · ${esc(it.price)} ${esc(o.currency||m.cur)} × ${esc(it.qty)} · ${esc(sizeName[it.size]||it.size||"")} · <a href="${esc(/^https?:\/\//i.test(it.link)?it.link:"#")}" rel="noopener">Open</a><div class="small" style="overflow-wrap:anywhere">${esc(it.link)}</div></li>`).join("")}</ol>
+  <div class="row">
+    <div><label>Final price (birr)</label><input data-f="final_price" type="number" inputmode="numeric" value="${esc(o.final_price ?? "")}" placeholder="${esc(o.estimate)}"></div>
+    <div><label>Note the buyer sees</label><input data-f="note" value="${esc(o.note||"")}" placeholder="e.g. Flying on Tuesday's bag"></div>
+  </div>
+  <label class="chk"><input data-f="deposit_paid" type="checkbox" ${o.deposit_paid?"checked":""}> Deposit received</label>
+  <div class="acts" style="margin:8px 0 18px"><button type="button" data-a="save">Save</button><span class="small" data-ok></span></div>
+  <div class="stepper"><button type="button" data-a="back" ${o.step===0?"disabled":""}>Back</button>
+    <b>Step ${o.step+1} of 5: ${esc(st.en[0])}</b>
+    <button type="button" class="p" data-a="next" ${o.step===4?"disabled":""}>${o.step===4?"Finished":"Move to " + esc(W.STEPS[o.step+1].en[0])}</button></div>
+  <p class="small" style="margin:10px 0 0">Photos for ${esc(st.en[0])}</p>
+  <div class="ph">${photos.map(p => `<figure><img src="${esc(p.url)}" alt=""><button type="button" data-a="delp" data-id="${esc(p.id)}">Remove</button></figure>`).join("") || `<span class="small">None yet. Buyers see a photo at each step, so add one before you move on.</span>`}</div>
+  <div class="acts"><label class="btn" style="margin:0">Add photo<input type="file" accept="image/*" data-a="photo" class="hide" multiple></label>
+    <button type="button" data-a="msg">Copy update for the buyer</button><span class="small" data-ok2></span></div>
+</details>`;
+}
+
+function upd(o){
+  const st = W.STEPS[o.step], link = `${SITE}#${o.code}`;
+  return `WIZ ${o.code}: ${st.en[0]}. ${st.en[1]}.${o.final_price ? ` Price: ${fmt(o.final_price)} birr.` : ""}${o.note ? ` ${o.note}` : ""}\n` +
+         `WIZ ${o.code}፦ ${st.am[0]}። ${st.am[1]}።${o.final_price ? ` ዋጋ፦ ${fmt(o.final_price)} ብር።` : ""}\n` +
+         `Track / ይከታተሉ: ${link}`;
+}
+
+$("#list").addEventListener("toggle", e => { const d = e.target.closest("details"); if (!d) return; d.open ? open.add(d.dataset.c) : open.delete(d.dataset.c); }, true);
+$("#list").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const box = b.closest("details"), code = box.dataset.c, o = orders.find(x => x.code === code), a = b.dataset.a;
+  b.disabled = true;
+  try {
+    if (a === "save") {
+      const fp = box.querySelector('[data-f="final_price"]').value;
+      await W.updateOrder(code, {final_price: fp === "" ? null : Math.round(+fp), note: box.querySelector('[data-f="note"]').value.trim(), deposit_paid: box.querySelector('[data-f="deposit_paid"]').checked});
+      await load(); return;
+    }
+    if (a === "next" || a === "back") { await W.updateOrder(code, {step: o.step + (a === "next" ? 1 : -1)}); await load(); return; }
+    if (a === "delp") { const p = o.photos.find(x => String(x.id) === b.dataset.id); if (p) await W.deletePhoto(p); await load(); return; }
+    if (a === "msg") {
+      await navigator.clipboard.writeText(upd(o)).then(() => { box.querySelector("[data-ok2]").textContent = "Copied. Paste it to the buyer on Telegram."; },
+        () => { box.querySelector("[data-ok2]").textContent = upd(o); });
+    }
+  } catch(err) { alertBox(box, err); }
+  b.disabled = false;
+});
+$("#list").addEventListener("change", async e => {
+  const inp = e.target.closest('input[data-a="photo"]'); if (!inp || !inp.files.length) return;
+  const box = inp.closest("details"), code = box.dataset.c, o = orders.find(x => x.code === code);
+  box.querySelector("[data-ok2]").textContent = "Uploading…";
+  try { for (const f of inp.files) await W.addPhoto(code, o.step, f); await load(); }
+  catch(err) { alertBox(box, err); }
+});
+function alertBox(box, err){ const s = box.querySelector("[data-ok2]") || box.querySelector("[data-ok]"); if (s) s.textContent = "Something went wrong: " + (err.message || err); console.error(err); }
+
+async function loadSettings(){
+  S = await W.settings();
+  ["service","fee_s","fee_m","fee_l","wholesale_min","bag_note","pay_info"].forEach(k => { $("#s_"+k).value = S[k] ?? ""; });
+  $("#s_bag_close").value = S.bag_close || "";
+  $("#s_bulk").value = (S.bulk||[]).map(t => `${t.min}:${t.off}`).join(", ");
+  $("#s_partners").value = (S.partners||[]).map(p => [p.name, p.area, p.does].filter(x => x !== undefined).join(" | ")).join("\n");
+  $("#mks").innerHTML = S.markets.map((m,i) => `<div class="mk" data-i="${i}">
+    <h3>${esc(m.name)} <span class="small">(${esc(m.cur)})</span></h3>
+    <label class="chk"><input type="checkbox" data-k="open" ${m.open?"checked":""}> Open for orders</label>
+    <div class="row">
+      <div><label>Rate: birr per 1 ${esc(m.cur)} (with your margin)</label><input data-k="mult" type="number" step="any" value="${esc(m.mult)}"></div>
+      <div><label>Delivery to Addis (birr)</label><input data-k="delivery" type="number" value="${esc(m.delivery)}"></div>
+    </div>
+    <div class="full"><label>Shops, separated by commas</label><input data-k="shops" value="${esc(m.shops.join(", "))}"></div>
+  </div>`).join("");
+}
+$("#sf").addEventListener("submit", async e => {
+  e.preventDefault(); $("#sok").textContent = "";
+  const markets = S.markets.map((m,i) => { const box = $(`.mk[data-i="${i}"]`), v = k => box.querySelector(`[data-k="${k}"]`);
+    return {...m, open: v("open").checked, mult: +v("mult").value || 0, delivery: Math.round(+v("delivery").value || 0), shops: v("shops").value.split(",").map(s=>s.trim()).filter(Boolean)}; });
+  const bad = markets.find(m => m.open && !m.mult);
+  if (bad) { $("#sok").textContent = `Set a rate for ${bad.name} before opening it.`; return; }
+  try {
+    const bulk = $("#s_bulk").value.split(",").map(x => x.split(":").map(Number)).filter(([a,b]) => a > 1 && b > 0 && b < 100).map(([min,off]) => ({min, off}));
+    const partners = $("#s_partners").value.split("\n").map(l => l.split("|").map(x => x.trim())).filter(p => p[0]).map(([name, area="", does=""]) => ({name, area, does}));
+    await W.saveSettings({service: Math.round(+$("#s_service").value||0), fee_s: Math.round(+$("#s_fee_s").value||0), fee_m: Math.round(+$("#s_fee_m").value||0), fee_l: Math.round(+$("#s_fee_l").value||0),
+      bulk, wholesale_min: Math.round(+$("#s_wholesale_min").value||0), bag_close: $("#s_bag_close").value || null, bag_note: $("#s_bag_note").value.trim(), pay_info: $("#s_pay_info").value.trim(), partners, markets});
+    await loadSettings(); $("#sok").textContent = "Saved. The shop uses the new prices now.";
+  } catch(err) { $("#sok").textContent = "Not saved: " + (err.message || err); }
+});
+
+start();
+}

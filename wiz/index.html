@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WIZ Market</title>
+<meta name="claude:search" content="The WIZ Market storefront: buyers in Ethiopia order one or many items from a few trusted online shops in Thailand, with China and Dubai coming, and pay in birr. They pick a market and shop, paste the product link and price, see the birr total and half deposit, place the order and get a code; bigger orders cost less per item. How buyers should check items before ordering, partner shops in Addis and a photo tracker by order code follow, in English or Amharic.">
+<meta name="description" content="Shop the world, pay in birr. Order from trusted shops abroad, delivered to Addis Ababa, and track every step with real photos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WIZ Market: shop the world, pay in birr">
+<meta property="og:description" content="Order from trusted shops abroad, delivered to Addis Ababa. Pay half to order, the rest when it's in your hands. Track every step with photos.">
+<meta name="theme-color" content="#c8371e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="demo" class="demo hide" data-t="demo">Demo mode: orders are saved only in this browser until the database is connected.</div>
+<header><div class="w">
+  <a class="logo" href="#top">WIZ <b>Order</b></a>
+  <nav>
+    <a href="#order" data-t="nOrder">Order</a>
+    <a class="opt" href="#shops" data-t="nShops">Our shops</a>
+    <a class="opt" href="#guide" data-t="nGuide">How to check</a>
+    <a href="#track" data-t="nTrack">Track</a>
+    <button type="button" id="lang" style="min-height:40px;padding:6px 12px">አማርኛ</button>
+  </nav>
+</div></header>
+
+<section class="hero" id="order"><div class="w" id="top">
+  <div>
+    <h1 data-t="h1">Shop the world, pay in birr</h1>
+    <p class="lead" data-t="lead">Choose items from big trusted shops, add them to one order, and see the full price in birr, delivered to Addis. Pay half to order and the rest when it's in your hands.</p>
+    <div class="chips" id="mchips"></div>
+    <div id="bag" class="panel hide" style="margin:0 0 6px;border-color:var(--acc)"></div>
+    <p class="small hide" id="bulkline" style="font-size:15px;color:var(--ink)"></p>
+    <div class="cols" style="margin-top:6px">
+      <div><h3 data-t="s1">1. Add your items</h3><p class="small" data-t="s1d">Links and prices from the shop. More items, lower price each.</p></div>
+      <div><h3 data-t="s2">2. Pay half</h3><p class="small" data-t="s2d">After we confirm the item and the final price with you.</p></div>
+      <div><h3 data-t="s3">3. Track</h3><p class="small" data-t="s3d">A real photo at every step until it's in your hands.</p></div>
+    </div>
+  </div>
+
+  <form class="panel big" id="f" novalidate>
+    <div class="full"><label for="market" data-t="lMarket">Market</label><select id="market"></select></div>
+    <div id="items"></div>
+    <div class="acts full"><button type="button" id="add" data-t="add">+ Add another item</button><span class="small" id="nudge"></span></div>
+    <div class="total"><span data-t="tot">Delivered to Addis</span><span class="n"><span id="tot">0</span> <span data-t="birr">birr</span></span></div>
+    <ul class="brk" id="brk"></ul>
+    <div class="dep"><div><span class="small" data-t="d1">Pay to order (50%)</span><b id="d1">0</b></div><div><span class="small" data-t="d2">Pay when you receive it</span><b id="d2">0</b></div></div>
+    <p class="small" data-t="est">This is an estimate. WIZ confirms the final price with you before you pay anything.</p>
+    <div class="row">
+      <div><label for="nm" data-t="lName">Your name</label><input id="nm" autocomplete="name" maxlength="100"></div>
+      <div><label for="ph" data-t="lPhone">Phone</label><input id="ph" type="tel" maxlength="30" inputmode="tel" autocomplete="tel"></div>
+      <div><label for="city" data-t="lCity">City</label><input id="city" value="Addis Ababa" maxlength="60" autocomplete="address-level2"></div>
+    </div>
+    <div class="acts"><button class="p" type="submit" id="send" data-t="send">Place my order</button><span class="err" id="ferr"></span></div>
+  </form>
+</div></section>
+
+<section class="band hide" id="done"><div class="w" style="max-width:760px">
+  <h2><span data-t="doneT">Order received. Your code:</span> <span id="dcode"></span></h2>
+  <p class="lead" data-t="doneL">Copy this message and send it to @WIZ_MARKET on Telegram. We'll confirm the item, the final price and how to pay the deposit there.</p>
+  <div class="msg" id="dmsg"></div>
+  <div class="acts"><button type="button" id="cp" class="p" data-t="copy">Copy message</button><a class="btn" id="tglink" href="https://t.me/WIZ_MARKET">Telegram @WIZ_MARKET</a><a class="btn" id="dtrack" href="#track" data-t="nTrack">Track</a><span class="small" id="cpn"></span></div>
+  <div id="payinfo" class="panel hide" style="margin-top:14px"></div>
+  <p class="small" data-t="keep">Keep your code. You need it to track your order.</p>
+</div></section>
+
+<section class="band" id="shops"><div class="w">
+  <h2 data-t="shopsT">Shops we order from</h2>
+  <p class="lead" data-t="shopsL">We order from big shops with official stores, so you can check the seller, the reviews and the return rules yourself.</p>
+  <div id="mlist"></div>
+  <div class="panel" style="margin-top:16px"><h3 data-t="promT">Your choice, our delivery</h3><p style="margin:0" data-t="prom">You choose the item, so please check it well before you order. WIZ buys exactly what you pick, brings it to Addis and shows you a photo at each step. We don't guarantee the quality of items you choose.</p></div>
+  <p class="small" style="margin-top:12px" data-t="other">Found something on another shop? Send the link to @WIZ_MARKET and we'll tell you if we can take it.</p>
+</div></section>
+
+<section class="band" id="guide"><div class="w">
+  <h2 data-t="guideT">Check before you order</h2>
+  <p class="lead" data-t="guideL">You choose the item, so the checking is yours. These six checks take a few minutes and save you from a bad surprise.</p>
+  <div class="cols" id="checks"></div>
+</div></section>
+
+<section class="band hide" id="partners"><div class="w">
+  <h2 data-t="partT">Pay and pick up at a shop near you</h2>
+  <p class="lead" data-t="partL">These shops in Addis work with WIZ. You can pay your deposit there and collect your order.</p>
+  <div class="cols" id="plist"></div>
+</div></section>
+
+<section class="band dark" id="track"><div class="w">
+  <h2 data-t="trackT">Where is my order?</h2>
+  <p class="lead" data-t="trackL">Enter your order code. Each step comes with a real photo of your item.</p>
+  <form class="row" id="tf" style="max-width:520px;margin-top:18px;grid-template-columns:minmax(0,1fr) auto">
+    <input id="code" aria-label="Order code" placeholder="WIZ-XXXXX" autocapitalize="characters" style="background:#1d1a17;color:#eeebe6;border-color:#3a3531"><button class="p" type="submit" data-t="trackB">Track</button>
+  </form>
+  <div id="tinfo"></div>
+  <div id="tbox" class="hide"><div class="bar"><i id="tbar"></i></div><div class="steps" id="steps"></div></div>
+</div></section>
+
+<footer><div class="w">WIZ Market · <span data-t="foot">Trusted shops abroad, delivered to Addis Ababa</span> · <a href="https://t.me/WIZ_MARKET">Telegram @WIZ_MARKET</a></div></footer>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

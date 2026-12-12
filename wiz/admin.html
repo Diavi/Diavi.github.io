@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WIZ desk</title>
+<meta name="claude:search" content="The private desk for the WIZ Market shop owner. After signing in, the owner sees every order by step, confirms the final birr price and deposit, moves each order through five tracking steps, adds photos from the phone, copies an update message for the buyer, and sets prices, bigger-order discounts, the next bag date, deposit payment details, partner shops in Addis, markets and shops.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c8371e">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ord{margin-top:14px}
+.ord summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.ord summary::-webkit-details-marker{display:none}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 16px;margin:14px 0;font-size:15px}
+.kv span{display:block;font-size:12px;color:var(--mute)}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ph figure{margin:0;position:relative}.ph img{width:84px;height:84px;object-fit:cover;border-radius:8px;display:block}
+.ph button{position:absolute;top:2px;right:2px;min-height:28px;padding:2px 8px;font-size:12px}
+.stepper{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--line)}
+.pill.s4{background:var(--ok);color:#fff}.pill.s0{background:var(--acc);color:#fff}
+.mk{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600;min-height:44px}.chk input{width:22px;min-height:22px}
+</style>
+</head>
+<body>
+<div id="demo" class="demo hide">Demo mode: any email and password signs in, and changes stay in this browser.</div>
+<header><div class="w"><a class="logo" href="index.html">WIZ <b>desk</b></a>
+  <nav><a href="#orders">Orders</a><a href="#settings">Prices and markets</a><a href="index.html">Shop</a><button type="button" id="out" class="hide" style="min-height:40px;padding:6px 12px">Sign out</button></nav>
+</div></header>
+
+<section class="band" id="login" style="border:0"><div class="w" style="max-width:440px">
+  <h2>Sign in</h2>
+  <form class="panel" id="lf">
+    <div class="full"><label for="em">Email</label><input id="em" type="email" autocomplete="username"></div>
+    <div class="full"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div>
+    <div class="acts"><button class="p" type="submit">Sign in</button><span class="err" id="lerr"></span></div>
+  </form>
+</div></section>
+
+<main id="app" class="hide">
+<section class="band" id="orders" style="border:0;padding-top:28px"><div class="w">
+  <h2 id="headline">Orders</h2>
+  <div class="row" style="grid-template-columns:minmax(0,1fr) auto;margin-top:12px"><input id="q" placeholder="Search code, name or phone" aria-label="Search orders"><button type="button" id="reload">Refresh</button></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
+</div></section>
+
+<section class="band" id="settings"><div class="w" style="max-width:900px">
+  <h2>Prices and markets</h2>
+  <p class="lead">Price = shop price × rate + service + delivery + size fee, rounded up to the next 50 birr.</p>
+  <form class="panel" id="sf" style="margin-top:16px">
+    <div class="row">
+      <div><label for="s_service">WIZ service (birr)</label><input id="s_service" type="number" inputmode="numeric"></div>
+      <div><label for="s_fee_s">Light item fee</label><input id="s_fee_s" type="number" inputmode="numeric"></div>
+      <div><label for="s_fee_m">Medium item fee</label><input id="s_fee_m" type="number" inputmode="numeric"></div>
+      <div><label for="s_fee_l">Heavy item fee</label><input id="s_fee_l" type="number" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <div><label for="s_bulk">Bigger order discounts</label><input id="s_bulk" placeholder="3:5, 6:8"><span class="small">items:percent, e.g. 3:5 means 3+ items get 5% off. Empty for none.</span></div>
+      <div><label for="s_wholesale_min">Invite shops to ask for wholesale from (items)</label><input id="s_wholesale_min" type="number" inputmode="numeric"><span class="small">0 to hide</span></div>
+    </div>
+    <div class="row">
+      <div><label for="s_bag_close">Next bag: orders close on</label><input id="s_bag_close" type="date"></div>
+      <div><label for="s_bag_note">Note under the bag date</label><input id="s_bag_note" placeholder="e.g. Arrives in Addis around the 20th"></div>
+    </div>
+    <div class="full"><label for="s_pay_info">How buyers pay the deposit (shown after they order)</label><textarea id="s_pay_info" rows="3" placeholder="e.g. Bank name, account name and number, or telebirr number"></textarea></div>
+    <div class="full"><label for="s_partners">Partner shops in Addis, one per line: name | area | what they do</label><textarea id="s_partners" rows="3" placeholder="Selam Boutique | Bole, near Edna Mall | Pay deposit and pick up"></textarea><span class="small">The section stays hidden on the shop until you add one.</span></div>
+    <div id="mks"></div>
+    <div class="acts" style="margin-top:14px"><button class="p" type="submit">Save prices and markets</button><span class="small" id="sok"></span></div>
+  </form>
+</div></section>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="db.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

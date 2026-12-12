@@ -1,0 +1,91 @@
+-- WIZ Order database. Paste all of this into Supabase > SQL Editor and press Run, once.
+
+create table if not exists settings (
+  id int primary key default 1 check (id = 1),
+  service int not null default 700,        -- WIZ service fee per order
+  fee_s int not null default 0,            -- light item
+  fee_m int not null default 800,          -- medium item
+  fee_l int not null default 2300,         -- heavy item
+  bulk jsonb not null default '[{"min":3,"off":5},{"min":6,"off":8}]'::jsonb,  -- % off for bigger orders
+  wholesale_min int not null default 10,   -- from this many items, invite shops to ask for wholesale prices
+  bag_close date,                          -- when orders close for the next bag to Addis
+  bag_note text not null default '',
+  pay_info text not null default '',       -- how buyers pay the deposit, shown after they order
+  partners jsonb not null default '[]'::jsonb,  -- partner shops in Addis
+  markets jsonb not null default '[
+    {"id":"th","name":"Thailand","am":"ታይላንድ","cur":"THB","mult":7.75,"delivery":500,"open":true,"shops":["LazMall on Lazada","Shopee Mall","Shein"]},
+    {"id":"cn","name":"China","am":"ቻይና","cur":"CNY","mult":0,"delivery":0,"open":false,"shops":["Taobao","Tmall","1688"]},
+    {"id":"ae","name":"Dubai","am":"ዱባይ","cur":"AED","mult":0,"delivery":0,"open":false,"shops":["Amazon.ae","Noon","Namshi"]}
+  ]'::jsonb
+);
+insert into settings (id) values (1) on conflict do nothing;
+
+create table if not exists orders (
+  id bigserial primary key,
+  code text unique not null,
+  created_at timestamptz not null default now(),
+  name text, phone text, city text,
+  market text not null default 'th',
+  items jsonb not null,                    -- [{shop, link, price, qty, size}]
+  item_count int not null default 1,
+  currency text,
+  estimate int,
+  final_price int,
+  deposit_paid boolean not null default false,
+  step int not null default 0 check (step between 0 and 4),
+  note text default ''
+);
+
+create table if not exists photos (
+  id bigserial primary key,
+  code text not null references orders(code) on delete cascade,
+  step int not null,
+  path text not null,
+  created_at timestamptz not null default now()
+);
+
+-- Only people listed here can see and manage orders (you).
+create table if not exists admins (user_id uuid primary key);
+create or replace function is_admin() returns boolean
+language sql stable security definer set search_path = public
+as $$ select exists (select 1 from admins where user_id = auth.uid()) $$;
+
+alter table settings enable row level security;
+alter table orders   enable row level security;
+alter table photos   enable row level security;
+alter table admins   enable row level security;
+
+create policy "anyone reads prices" on settings for select using (true);
+create policy "admin edits prices"  on settings for update using (public.is_admin());
+
+-- Buyers can only create a new order. They can't read or change anyone's orders.
+create policy "buyers create orders" on orders for insert to anon, authenticated
+  with check (step = 0 and final_price is null and deposit_paid = false and coalesce(note,'') = ''
+              and jsonb_typeof(items) = 'array' and jsonb_array_length(items) between 1 and 30);
+create policy "admin reads orders"   on orders for select using (public.is_admin());
+create policy "admin edits orders"   on orders for update using (public.is_admin());
+create policy "admin deletes orders" on orders for delete using (public.is_admin());
+
+create policy "admin manages photos" on photos for all using (public.is_admin()) with check (public.is_admin());
+
+-- Tracking: a buyer with the code sees the item's progress and photos, never names or phone numbers.
+create or replace function track(p_code text) returns json
+language sql stable security definer set search_path = public
+as $$
+  select json_build_object(
+    'code', o.code, 'market', o.market, 'item_count', o.item_count,
+    'items', (select json_agg(json_build_object('shop', i->>'shop', 'qty', (i->>'qty')::int)) from jsonb_array_elements(o.items) i),
+    'created_at', o.created_at, 'step', o.step,
+    'final_price', o.final_price, 'note', o.note,
+    'photos', coalesce((select json_agg(json_build_object('step', p.step, 'path', p.path) order by p.created_at)
+                        from photos p where p.code = o.code), '[]'::json))
+  from orders o where o.code = upper(trim(p_code))
+$$;
+grant execute on function track(text) to anon, authenticated;
+
+-- Photo storage: anyone with the link can view a photo; only you can upload or delete.
+insert into storage.buckets (id, name, public) values ('photos', 'photos', true) on conflict do nothing;
+create policy "admin uploads photos" on storage.objects for insert to authenticated
+  with check (bucket_id = 'photos' and public.is_admin());
+create policy "admin deletes photos" on storage.objects for delete to authenticated
+  using (bucket_id = 'photos' and public.is_admin());
