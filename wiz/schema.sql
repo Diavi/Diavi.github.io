@@ -93,3 +93,26 @@ create policy "admin deletes photos" on storage.objects for delete to authentica
 -- Dec 12: payment QR picture on the desk, and tracking shows whether the deposit is paid.
 alter table settings add column if not exists pay_qr text not null default '';
 -- track() now also returns estimate and deposit_paid (see the live function).
+
+-- Dec 12: professional tracking. Each order keeps the time it reached each step,
+-- and the time it last changed, so buyers see dates like a courier app.
+alter table public.orders add column if not exists step_times jsonb default '{}'::jsonb;
+alter table public.orders add column if not exists updated_at timestamptz default now();
+create or replace function public.orders_stamp() returns trigger language plpgsql set search_path = '' as $$
+begin
+  if tg_op = 'INSERT' then
+    new.step_times := jsonb_build_object('0', now());
+    new.updated_at := now();
+  else
+    if new.step is distinct from old.step then
+      new.step_times := coalesce(old.step_times, '{}'::jsonb) || jsonb_build_object(new.step::text, now());
+    else
+      new.step_times := old.step_times;
+    end if;
+    new.updated_at := now();
+  end if;
+  return new;
+end $$;
+drop trigger if exists orders_stamp on public.orders;
+create trigger orders_stamp before insert or update on public.orders for each row execute function public.orders_stamp();
+-- track(p_code) also returns step_times and updated_at (the later of the order and its newest photo).

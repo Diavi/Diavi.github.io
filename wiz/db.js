@@ -95,16 +95,16 @@ if (C.SUPABASE_URL && !LIVE) {
   api = {
     live: false,
     async settings(){ return {...DEF, ...st.settings}; },
-    async createOrder(o){ const code = newCode(); st.orders.unshift({...o, code, created_at:new Date().toISOString(), step:0, final_price:null, deposit_paid:false, note:""}); save(); return code; },
+    async createOrder(o){ const code = newCode(); const now = new Date().toISOString(); st.orders.unshift({...o, code, created_at:now, updated_at:now, step_times:{"0":now}, step:0, final_price:null, deposit_paid:false, note:""}); save(); return code; },
     async track(code){
       const o = st.orders.find(x => x.code === code.trim().toUpperCase()); if (!o) return null;
-      return {code:o.code, market:o.market, estimate:o.estimate, deposit_paid:o.deposit_paid, items:o.items.map(i=>({shop:i.shop, qty:i.qty})), item_count:o.item_count, created_at:o.created_at, step:o.step, final_price:o.final_price, note:o.note, photos: st.photos.filter(p=>p.code===o.code)};
+      return {code:o.code, market:o.market, estimate:o.estimate, deposit_paid:o.deposit_paid, items:o.items.map(i=>({shop:i.shop, qty:i.qty})), item_count:o.item_count, created_at:o.created_at, step:o.step, final_price:o.final_price, note:o.note, step_times:o.step_times||{"0":o.created_at}, updated_at:o.updated_at||o.created_at, photos: st.photos.filter(p=>p.code===o.code)};
     },
     async login(){ user = {email:"demo"}; },
     async logout(){ user = null; },
     async me(){ return user; },
     async orders(){ return st.orders.map(o => ({...o, photos: st.photos.filter(p=>p.code===o.code)})); },
-    async updateOrder(code, patch){ Object.assign(st.orders.find(o=>o.code===code), patch); save(); },
+    async updateOrder(code, patch){ const o = st.orders.find(o=>o.code===code), now = new Date().toISOString(); if (patch.step != null && patch.step !== o.step) o.step_times = {...(o.step_times||{}), [patch.step]: now}; Object.assign(o, patch, {updated_at: now}); save(); },
     async addPhoto(code, step, file){ const url = await toUrl(await shrink(file, 640)); st.photos.push({id:Date.now(), code, step, url, path:""}); save(); },
     async deletePhoto(p){ st.photos = st.photos.filter(x => x.id !== p.id); save(); },
     async saveSettings(s){ st.settings = {...st.settings, ...s}; save(); },
