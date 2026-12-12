@@ -29,7 +29,7 @@ const T = {
   needLink:"ለእያንዳንዱ እቃ ሊንክና ዋጋ ያስገቡ።", needPhone:"ሙሉ ስልክ ቁጥርዎን ያስገቡ።", soonMsg:"ይህ ገበያ በቅርቡ ይከፈታል። ሊንኩን ለ @WIZ_MARKET ይላኩ።",
   notFound:"በዚህ ኮድ ትዕዛዝ አልተገኘም። ኮዱን ደግመው ይመልከቱ።", done:"ተጠናቋል", now:"አሁን", next:"ቀጣይ", noPhoto:"ፎቶ በቅርቡ",
   price:"የመጨረሻ ዋጋ", copied:"ኮፒ ተደርጓል።", copyFail:"ጽሑፉን መርጠው ኮፒ ያድርጉ።", sending:"በመላክ ላይ…", fail:"አልተላከም። እንደገና ይሞክሩ።",
-  bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", payT:"ቅድመ ክፍያውን እንዴት እንደሚከፍሉ", items:"እቃዎች",
+  bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", payT:"ቅድመ ክፍያውን እንዴት እንደሚከፍሉ", items:"እቃዎች", item1:"እቃ",
   nudgeMore:n=>`${n.need} ተጨማሪ እቃ ቢጨምሩ ${n.off}% ቅናሽ ያገኛሉ።`, nudgeEach:e=>`አሁን አንዱ እቃ በአማካይ ${e} ብር ነው።`,
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ እቃዎች፦ ${t.off}% ቅናሽ`).join(" · ") + (w?` · ሱቆችና ነጋዴዎች ${w}+ እቃ ሲያዙ ለጅምላ ዋጋ @WIZ_MARKET ያናግሩ።`:"")
  },
@@ -39,7 +39,7 @@ const T = {
   needLink:"Add a link and a price for each item.", needPhone:"Add your full phone number.", soonMsg:"This market opens soon. Send the link to @WIZ_MARKET.",
   notFound:"No order found with that code. Check it and try again.", done:"Done", now:"Now", next:"Next", noPhoto:"Photo coming",
   price:"Final price", copied:"Copied.", copyFail:"Select the text and copy it.", sending:"Sending…", fail:"Not sent. Please try again.",
-  bag:"Next bag to Addis: orders close", payT:"How to pay the deposit", items:"items",
+  bag:"Next bag to Addis: orders close", payT:"How to pay the deposit", items:"items", item1:"item",
   nudgeMore:n=>`Add ${n.need} more item${n.need>1?"s":""} and get ${n.off}% off.`, nudgeEach:e=>`Each item now costs about ${e} birr.`,
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ items: ${t.off}% off`).join(" · ") + (w?` · Shops and resellers ordering ${w}+ items: message @WIZ_MARKET for wholesale prices.`:"")}
 };
@@ -156,7 +156,7 @@ $("#f").addEventListener("submit", async e => {
     const site = location.href.split("#")[0].split("?")[0];
     $("#dcode").textContent = code;
     const lines = clean.map((it,i) => `${i+1}. ${it.shop} · ${it.price} ${m.cur} × ${it.qty}\n   ${it.link}`).join("\n");
-    $("#dmsg").textContent = `WIZ order ${code} (${m.name}, ${r.n} ${t("items")})\n${lines}\n${L("Estimate","ግምታዊ ዋጋ")}: ${fmt(r.total)} ${t("birr")} (50%: ${fmt(r.half)})\n${o.name || "-"} · ${phone}\n${L("Track","ይከታተሉ")}: ${site}#${code}`;
+    $("#dmsg").textContent = `WIZ order ${code} (${m.name}, ${r.n} ${t(r.n==1?"item1":"items")})\n${lines}\n${L("Estimate","ግምታዊ ዋጋ")}: ${fmt(r.total)} ${t("birr")} (50%: ${fmt(r.half)})\n${o.name || "-"} · ${phone}\n${L("Track","ይከታተሉ")}: ${site}#${code}`;
     $("#tglink").href = "https://t.me/" + encodeURIComponent(W.tg);
     $("#dtrack").href = "#" + code;
     if (S.pay_info) { $("#payinfo").innerHTML = `<h3>${esc(t("payT"))}</h3><div style="white-space:pre-wrap">${esc(S.pay_info)}</div>`; $("#payinfo").classList.remove("hide"); }
@@ -175,7 +175,7 @@ function showTrack(d){
   if (!d) { $("#tinfo").innerHTML = `<p class="err" style="color:#ff8a70">${esc(t("notFound"))}</p>`; $("#tbox").classList.add("hide"); return; }
   $("#tbox").classList.remove("hide");
   const st = W.STEPS[d.step], shops = [...new Set((d.items||[]).map(i => i.shop))].join(", ");
-  $("#tinfo").innerHTML = `<p style="margin:8px 0 0"><b>${esc(d.code)}</b> · ${esc(d.item_count || "")} ${esc(t("items"))} · ${esc(shops)} · ${esc(L(st.en[0], st.am[0]))}${d.final_price ? ` · ${esc(t("price"))}: ${fmt(d.final_price)} ${esc(t("birr"))}` : ""}</p>${d.note ? `<p class="small" style="margin:4px 0 0">${esc(d.note)}</p>` : ""}`;
+  $("#tinfo").innerHTML = `<p style="margin:8px 0 0"><b>${esc(d.code)}</b> · ${esc(d.item_count || "")} ${esc(t(d.item_count==1?"item1":"items"))} · ${esc(shops)} · ${esc(L(st.en[0], st.am[0]))}${d.final_price ? ` · ${esc(t("price"))}: ${fmt(d.final_price)} ${esc(t("birr"))}` : ""}</p>${d.note ? `<p class="small" style="margin:4px 0 0">${esc(d.note)}</p>` : ""}`;
   $("#tbar").style.width = ((d.step+1)/5*100) + "%";
   $("#steps").innerHTML = W.STEPS.map((s,i) => {
     const ps = d.photos.filter(p => p.step === i), cls = i < d.step ? "done" : i === d.step ? "now" : "";
