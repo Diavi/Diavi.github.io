@@ -32,7 +32,7 @@ const T = {
   notFound:"በዚህ ኮድ ትዕዛዝ አልተገኘም። ኮዱን ደግመው ይመልከቱ።", done:"ተጠናቋል", now:"አሁን", next:"ቀጣይ", noPhoto:"ፎቶ በቅርቡ",
   price:"የመጨረሻ ዋጋ", copied:"ኮፒ ተደርጓል።", copyFail:"ጽሑፉን መርጠው ኮፒ ያድርጉ።", sending:"በመላክ ላይ…", fail:"አልተላከም። እንደገና ይሞክሩ።",
   openStore:s=>`${s} ↗`, soonList:"በቅርቡ፦", pasteOk:n=>`${n} እቃ ተጨምሯል። አሁን የእያንዳንዱን ዋጋ ያስገቡ።`, pasteNone:"ሊንክ አልተገኘም። በhttps:// የሚጀምር ሊንክ ያስገቡ።",
-  pasteSoon:l=>`ገና አልተከፈተም፦ ${l}።`, pasteOther:n=>`${n} ሊንክ ከሌላ ሱቅ ነው። ለ @WIZ_MARKET ይላኩ፤ ልናመጣው እንደምንችል እንነግርዎታለን።`,
+  pasteSoon:l=>`ገና አልተከፈተም፦ ${l}።`, noRate:c=>`${c} በቅርቡ ይከፈታል፤ የብር ዋጋ ገና የለም። ሊንኩን ለ @WIZ_MARKET ይላኩ።`, pasteOther:n=>`${n} ሊንክ ከሌላ ሱቅ ነው። ለ @WIZ_MARKET ይላኩ፤ ልናመጣው እንደምንችል እንነግርዎታለን።`,
   bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", payT:"ቅድመ ክፍያውን እንዴት እንደሚከፍሉ", payWait:a=>`ቅድመ ክፍያ (50%)፦ ${a} ብር ገደማ። የመጨረሻውን ዋጋ በቴሌግራም እስክናረጋግጥልዎ ድረስ አይክፈሉ።`, payNow:a=>`አሁን የሚከፍሉት ቅድመ ክፍያ፦ ${a} ብር`, payProof:"ከከፈሉ በኋላ የክፍያውን ስክሪንሾት ከትዕዛዝ ኮድዎ ጋር ለ @WIZ_MARKET ይላኩ።", payNone:"የመክፈያ መንገዱን በቴሌግራም እንልክልዎታለን።", payDone:"ቅድመ ክፍያዎ ደርሶናል። እናመሰግናለን!", items:"እቃዎች", item1:"እቃ",
   nudgeMore:n=>`${n.need} ተጨማሪ እቃ ቢጨምሩ ${n.off}% ቅናሽ ያገኛሉ።`, nudgeEach:e=>`አሁን አንዱ እቃ በአማካይ ${e} ብር ነው።`,
   hBadge:"እስከ ኢትዮጵያ እናደርሳለን", h1b:"ዓለምን ይሸምቱ። በብር ይክፈሉ።", leadb:"ከማዘዝዎ በፊት ሙሉ ዋጋውን በብር ይወቁ።",
@@ -59,7 +59,7 @@ const T = {
   notFound:"No order found with that code. Check it and try again.", done:"Done", now:"Now", next:"Next", noPhoto:"Photo coming",
   price:"Final price", copied:"Copied.", copyFail:"Select the text and copy it.", sending:"Sending…", fail:"Not sent. Please try again.",
   openStore:s=>`${s} ↗`, soonList:"Coming soon:", pasteOk:n=>`Added ${n} item${n>1?"s":""}. Now type the price of each.`, pasteNone:"No links found. Paste links that start with https://",
-  pasteSoon:l=>`Not open yet: ${l}.`, pasteOther:n=>`${n} link${n>1?"s are":" is"} from another shop. Send ${n>1?"them":"it"} to @WIZ_MARKET and we'll tell you if we can take ${n>1?"them":"it"}.`,
+  pasteSoon:l=>`Not open yet: ${l}.`, noRate:c=>`${c} opens soon, so there is no birr price yet. Send your links to @WIZ_MARKET.`, pasteOther:n=>`${n} link${n>1?"s are":" is"} from another shop. Send ${n>1?"them":"it"} to @WIZ_MARKET and we'll tell you if we can take ${n>1?"them":"it"}.`,
   bag:"Next bag to Addis: orders close", payT:"How to pay the deposit", payWait:a=>`Deposit (50%): about ${a} birr. Please wait until we confirm the final price on Telegram before you pay.`, payNow:a=>`Deposit to pay now: ${a} birr`, payProof:"After you pay, send a screenshot of the payment with your order code to @WIZ_MARKET.", payNone:"We'll send you how to pay on Telegram.", payDone:"We received your deposit. Thank you!", items:"items", item1:"item",
   nudgeMore:n=>`Add ${n.need} more item${n.need>1?"s":""} and get ${n.off}% off.`, nudgeEach:e=>`Each item now costs about ${e} birr.`,
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ items: ${t.off}% off`).join(" · ") + (w?` · Shops and resellers ordering ${w}+ items: message @WIZ_MARKET for wholesale prices.`:"")}
@@ -77,6 +77,12 @@ const STORES = {
 const ALIAS = {"LazMall on Lazada":"Lazada", "Shopee Mall":"Shopee", "Amazon.ae":"Amazon", "Tmall":"Taobao"};
 const sinfo = name => STORES[ALIAS[name] || name] || {};
 // Every store from every market, with open or coming soon.
+// Every country: the desk's markets plus USA (added in code, coming soon).
+const EXTRA = [{id:"us", name:"USA", am:"አሜሪካ", cur:"USD", mult:0, delivery:0, open:false, shops:["Amazon","Walmart"]}];
+const allMkts = () => S.markets.concat(EXTRA.filter(x => !S.markets.some(m => m.id === x.id)));
+// S with every country in it, so prices and labels follow the country the buyer picked.
+const SC = () => ({...S, markets: allMkts()});
+const curMkt = () => W.market(SC(), $("#market").value);
 const allShops = () => S.markets.flatMap(m => m.shops.map(name => ({name, market:m.id, open:!!m.open})));
 // Which store a link belongs to, from its web address. null if we don't know the shop.
 function storeOf(link){
@@ -100,7 +106,7 @@ const D = () => T[lang === "am" ? "am" : "en"];
 const t = k => (lang === "am" ? T.am[k] : (T.en[k] ?? EN[k])) ?? T.en[k] ?? EN[k] ?? k;
 const L = (en, am) => lang === "am" ? am : en;
 let S, items = [], lastTrack = null;
-const newItem = () => ({shop: W.market(S, $("#market").value).shops[0], link:"", price:"", qty:1, size:"s"});
+const newItem = () => ({shop: curMkt().shops[0], link:"", price:"", qty:1, size:"s"});
 
 function applyLang(){
   document.documentElement.lang = lang === "am" ? "am" : "en";
@@ -112,17 +118,14 @@ function applyLang(){
 }
 $("#lang").addEventListener("click", () => { lang = lang === "am" ? "en" : "am"; try { localStorage.setItem("wiz-lang", lang); } catch(e){} applyLang(); });
 
-// Countries we buy from. Each country has its own shopping apps.
-// USA isn't in the desk yet, so it's added here as coming soon.
-const EXTRA = [{id:"us", name:"USA", am:"አሜሪካ", cur:"USD", open:false, shops:["Amazon","Walmart"]}];
+// Countries we buy from. Each country has its own shopping apps and its own money.
 let selMkt = "";
 const mname = m => L(m.name, m.am || m.name);
 function renderMarkets(){
-  // The hidden market box still tells the price which currency and rate to use.
-  const ms = S.markets, cur = $("#market").value || ms.find(m=>m.open)?.id || ms[0].id;
-  $("#market").innerHTML = ms.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
+  // The hidden market box holds the chosen country. It tells the estimate which money and rate to use.
+  const all = allMkts(), cur = $("#market").value || all.find(m=>m.open)?.id || all[0].id;
+  $("#market").innerHTML = all.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
   $("#market").value = cur;
-  const all = ms.concat(EXTRA.filter(x => !ms.some(m => m.id === x.id)));
   if (!all.some(m => m.id === selMkt)) selMkt = cur;
   // 1. One card per country
   $("#mkts").innerHTML = all.map(m => `<button type="button" class="mkt" data-m="${esc(m.id)}" aria-pressed="${m.id === selMkt}"><span class="mt">${esc(mname(m))}<span class="cur">${esc(m.cur)}</span></span><span class="ms">${esc(m.shops.map(s => ALIAS[s]||s).join(", "))}</span>${m.open ? "" : `<span class="soon">${esc(t("soon"))}</span>`}</button>`).join("");
@@ -143,13 +146,13 @@ function renderMarkets(){
 $("#mkts").addEventListener("click", e => {
   const b = e.target.closest("[data-m]"); if (!b) return;
   selMkt = b.dataset.m;
-  const m = S.markets.find(x => x.id === selMkt);
-  if (m && m.open && m.id !== $("#market").value) { $("#market").value = m.id; $("#market").dispatchEvent(new Event("change")); }
+  // Picking a country also switches the estimate to that country's money.
+  if (selMkt !== $("#market").value) { $("#market").value = selMkt; $("#market").dispatchEvent(new Event("change")); }
   renderMarkets();
   $(`#mkts [data-m="${selMkt}"]`)?.focus();
 });
 function renderItems(){
-  const m = W.market(S, $("#market").value);
+  const m = curMkt();
   const Z = [["s","light","lightD"],["m","med","medD"],["l","heavy","heavyD"]];
   $("#items").innerHTML = !items.length ? `<p class="empty">${esc(t("noItems"))}</p>` : items.map((it,i) => `<div class="item" data-i="${i}">
     <div class="ih"><select data-k="shop" aria-label="${esc(t("lShop"))}">${m.shops.map(s=>`<option value="${esc(s)}" ${s===it.shop?"selected":""}>${esc(ALIAS[s]||s)}</option>`).join("")}</select><span class="n">${esc(t("item"))} ${i+1}</span><button type="button" class="x" data-a="rm" aria-label="${esc(t("remove"))}"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -173,8 +176,11 @@ $("#pasteB").addEventListener("click", () => {
   const links = [...new Set(($("#paste").value.match(/https?:\/\/[^\s<>"']+/g) || []).map(u => u.replace(/[).,;!?]+$/, "")))];
   const msg = [], D = T[lang==="am"?"am":"en"];
   if (!links.length) { $("#pmsg").textContent = t("pasteNone"); return; }
-  const cur = $("#market").value, soon = new Set(); let other = 0, added = 0;
   items = items.filter(it => it.link || it.price);
+  // Links from an open shop of another country: switch to that country first, if the order is still empty.
+  const first = links.map(storeOf).find(st => st && st.open);
+  if (first && first.market !== $("#market").value && !items.length) { selMkt = first.market; $("#market").value = first.market; $("#market").dispatchEvent(new Event("change")); renderMarkets(); }
+  const cur = $("#market").value, soon = new Set(); let other = 0, added = 0;
   for (const u of links) {
     const st = storeOf(u);
     if (!st) { other++; continue; }
@@ -200,7 +206,7 @@ $("#add").addEventListener("click", () => {
   items.push(newItem()); $("#done").classList.add("hide"); renderItems(); calc();
   const last = $("#items").lastElementChild; last?.querySelector('[data-k="link"]')?.focus();
 });
-$("#market").addEventListener("change", () => { const m = W.market(S, $("#market").value); items.forEach(it => { if (!m.shops.includes(it.shop)) it.shop = m.shops[0]; }); renderItems(); calc(); });
+$("#market").addEventListener("change", () => { const m = curMkt(); items.forEach(it => { if (!m.shops.includes(it.shop)) it.shop = m.shops[0]; }); renderItems(); calc(); });
 
 function renderInfo(){
   // checks and tips
@@ -223,15 +229,16 @@ function renderInfo(){
 }
 
 function calc(){
-  const r = W.price(S, $("#market").value, items);
+  const r = W.price(SC(), $("#market").value, items);
   $("#tot").textContent = fmt(r.total);
   const rows = [["bItem", r.item], ["bSize", r.fee], ["bServ", r.service], ["bDel", r.delivery]];
   if (r.off) rows.push(["bOff", -r.off]);
   $("#brk").innerHTML = rows.map(([k,v]) => `<li><span>${esc(t(k))}${k==="bOff"?` (${r.offPct}%)`:""}</span><span>${v<0?"−"+fmt(-v):fmt(v)}</span></li>`).join("")
     + (r.n > 1 ? `<li><span><b>${esc(t("bEach"))}</b></span><span><b>${fmt(r.each)}</b></span></li>` : "");
   $("#d1").textContent = fmt(r.half); $("#d2").textContent = fmt(r.rest);
-  const m = W.market(S, $("#market").value);
-  $("#rate").textContent = m.mult ? `1 ${m.cur} = ${m.mult} ${t("birr")}` : "";
+  const m = curMkt();
+  $("#rate").textContent = m.mult ? `1 ${m.cur} = ${m.mult} ${t("birr")}` : T[lang==="am"?"am":"en"].noRate(mname(m));
+  if (!m.mult) { $("#tot").textContent = "—"; $("#d1").textContent = "—"; $("#d2").textContent = "—"; }
   $("#curpill").textContent = `${m.cur} → ${t("birr")}`;
   $("#stot").textContent = fmt(r.total); $("#sbar").classList.toggle("hide", !r.total || view !== "shop");
   const nt = W.nextTier(S, r.n), D = T[lang==="am"?"am":"en"];
@@ -241,7 +248,7 @@ function calc(){
 
 $("#f").addEventListener("submit", async e => {
   e.preventDefault(); $("#ferr").textContent = "";
-  const m = W.market(S, $("#market").value), r = calc(), phone = $("#ph").value.trim();
+  const m = curMkt(), r = calc(), phone = $("#ph").value.trim();
   if (!m.open) { $("#ferr").textContent = t("soonMsg"); return; }
   const clean = items.map(it => ({shop: it.shop, link: String(it.link||"").trim(), price: +it.price || 0, qty: Math.max(1, Math.floor(+it.qty || 1)), size: it.size}));
   if (!clean.length || clean.some(it => !it.link || !it.price)) { $("#ferr").textContent = t("needLink"); return; }
