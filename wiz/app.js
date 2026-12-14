@@ -308,7 +308,7 @@ function showTrack(d){
   $("#steps").innerHTML = order.map(i => {
     const s = W.STEPS[i], ps = d.photos.filter(p => p.step === i), cls = i < d.step ? "done" : i === d.step ? "now" : "up";
     const icon = cls === "done" ? "check" : cls === "now" ? "box" : "clock";
-    const tm = i <= d.step && times[i] ? when(times[i]) : i > d.step ? t("next") : "";
+    const tm = i <= d.step && times[i] ? when(times[i]) : i === d.step + 1 ? t("next") : "";
     return `<li class="${cls}"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-${icon}"/></svg></span><div><h3>${esc(L(s.en[0], s.am[0]))}</h3><div class="when">${esc(tm)}</div><div class="small">${esc(L(s.en[1], s.am[1]))}</div>${ps.length ? `<div class="pics">${ps.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="" loading="lazy"></a>`).join("")}</div>` : i === d.step ? `<div class="when">${esc(t("noPhoto"))}</div>` : ""}</div></li>`;
   }).join("");
 }
