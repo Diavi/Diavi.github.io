@@ -302,13 +302,14 @@ function showTrack(d){
   $("#tpay").innerHTML = d.deposit_paid === false ? payBox(d.final_price, d.estimate) : d.deposit_paid ? `<p style="margin:0">${esc(t("payDone"))}</p>` : "";
   $("#tpay").classList.toggle("hide", d.deposit_paid == null);
   $("#tcopy").dataset.code = d.code;
-  // 3. Activity, newest first: the next step, the step now, then the done steps
-  const order = [d.step + 1, d.step, ...Array.from({length: d.step}, (_, k) => d.step - 1 - k)].filter(i => i >= 0 && i < W.STEPS.length);
+  // 3. Activity, newest first: the step now, then the done steps, and at the bottom where it ends (Ready in Addis)
+  const last = W.STEPS.length - 1, order = [d.step, ...Array.from({length: d.step}, (_, k) => d.step - 1 - k)];
+  if (d.step < last) order.push(last);
   $("#steps").innerHTML = order.map(i => {
     const s = W.STEPS[i], ps = d.photos.filter(p => p.step === i), cls = i < d.step ? "done" : i === d.step ? "now" : "up";
     const icon = cls === "done" ? "check" : cls === "now" ? "box" : "clock";
     const tm = i <= d.step && times[i] ? when(times[i]) : i > d.step ? t("next") : "";
-    return `<li class="${cls}"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-${icon}"/></svg></span><div><h3>${esc(L(s.en[0], s.am[0]))}</h3><div class="when">${esc(tm)}</div><div class="small">${esc(L(s.en[1], s.am[1]))}</div>${ps.length ? `<div class="pics">${ps.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="" loading="lazy"></a>`).join("")}</div>` : i <= d.step ? `<div class="when">${esc(t("noPhoto"))}</div>` : ""}</div></li>`;
+    return `<li class="${cls}"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-${icon}"/></svg></span><div><h3>${esc(L(s.en[0], s.am[0]))}</h3><div class="when">${esc(tm)}</div><div class="small">${esc(L(s.en[1], s.am[1]))}</div>${ps.length ? `<div class="pics">${ps.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="" loading="lazy"></a>`).join("")}</div>` : i === d.step ? `<div class="when">${esc(t("noPhoto"))}</div>` : ""}</div></li>`;
   }).join("");
 }
 // Codes this phone ordered or tracked, so buyers find them again without writing them down.
