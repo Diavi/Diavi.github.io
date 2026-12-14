@@ -195,6 +195,7 @@ button.ghost{width:100%;border-style:dashed;background:transparent;margin-bottom
 /* order button bar on the estimate screen */
 .obar{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:10px;margin-top:8px;text-align:center;z-index:5;box-shadow:0 -6px 24px -18px #0005}
 .obar .small{margin:6px 0 0}
+.obt{margin:0 0 8px;font-size:14px;color:var(--mute)}.obt b{color:var(--ink);font-size:16px}
 #done h2{margin:10px 0 6px}
 .code{background:var(--soft);color:var(--acc2);border-radius:8px;padding:2px 8px;white-space:nowrap}
 #done .acts{margin:6px 0 10px}
@@ -315,6 +316,7 @@ nav.tabs a{font-size:12.5px}
   #f>.fR{grid-column:2;grid-row:1/span 2;position:sticky;top:96px}
   #f>.fR .navy{margin-top:0}
   .obar{position:static;box-shadow:none}
+  .obt{display:none}
   .sbar{bottom:24px}
   .app footer{padding-bottom:8px}
 }

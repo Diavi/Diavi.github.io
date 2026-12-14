@@ -42,7 +42,7 @@ const T = {
   phH:"ትዕዛዝዎን ለማረጋገጥ በዚህ ቁጥር እንደውላለን ወይም በቴሌግራም እንጽፍልዎታለን።", less:"ቀንስ", more:"ጨምር",
   estT:"ዋጋ ያስሉ", pastePh:"የእቃ ሊንኮችን እዚህ ያስገቡ", pasteB2:"ዋጋውን በብር ይመልከቱ", byMkt:"በሀገር ይሸምቱ", mktLink:"ክፍያዎች",
   ceT:"ዋጋዎ በብር", doneB:"ትዕዛዝ ደርሷል", knowT:"ሙሉ ዋጋዎን ይወቁ።", knowL:"አዲስ አበባ ድረስ የሚደርስበትን ሙሉ ዋጋ በብር ይመልከቱ።", add2:"ሌላ እቃ ይጨምሩ",
-  totL:"ግምታዊ ጠቅላላ ዋጋ፣ አዲስ አበባ ድረስ", estB:"ግምት", brkT:"ዋጋው እንዴት እንደተሰላ", birrU:"ብር", obarN:"ከመክፈልዎ በፊት የመጨረሻውን ዋጋ እናረጋግጥልዎታለን።",
+  totL:"ግምታዊ ጠቅላላ ዋጋ፣ አዲስ አበባ ድረስ", estB:"ግምት", brkT:"ዋጋው እንዴት እንደተሰላ", birrU:"ብር", obTot:"ጠቅላላ", obNow:"አሁን የሚከፍሉት", obarN:"ከመክፈልዎ በፊት የመጨረሻውን ዋጋ እናረጋግጥልዎታለን።",
   trT:"ትዕዛዝ መከታተያ", bagL:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ", arrL:"አዲስ አበባ የደረሰው", bagTbc:"ቀኑ በቅርቡ ይገለጻል", actT:"የትዕዛዙ ሂደት", localT:"የአካባቢ ሰዓት", helpT:"በዚህ ትዕዛዝ ላይ እርዳታ ይፈልጋሉ?",
   accT:"ትዕዛዞቼ", myT:"ትዕዛዞችዎ", accL:"የትዕዛዝ ኮዶችዎ በዚህ ስልክ ላይ ተቀምጠዋል። ለመከታተል አንዱን ይንኩ።", accSoon:"በስም መግቢያ ያለው የገዢ መለያ በቅርቡ ይመጣል።", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", tapTrack:"ለመከታተል ይንኩ",
   deskL:"የሱቅ ባለቤት ነዎት? የትዕዛዝ ዴስኩን ይክፈቱ", tShop:"ሸመታ", tEst:"ዋጋ", tTrack:"መከታተያ", tAcc:"ትዕዛዞቼ", sgo2:"ዋጋዬን አሳዩኝ",
@@ -246,10 +246,10 @@ function calc(){
   if (r.off) rows.push(["bOff", -r.off]);
   $("#brk").innerHTML = rows.map(([k,v]) => `<li><span>${esc(t(k))}${k==="bOff"?` (${r.offPct}%)`:""}</span><span>${v<0?"−"+fmt(-v):fmt(v)}</span></li>`).join("")
     + (r.n > 1 ? `<li><span><b>${esc(t("bEach"))}</b></span><span><b>${fmt(r.each)}</b></span></li>` : "");
-  $("#d1").textContent = fmt(r.half); $("#d2").textContent = fmt(r.rest);
+  $("#d1").textContent = fmt(r.half); $("#d2").textContent = fmt(r.rest); $("#obTot").textContent = fmt(r.total); $("#obNow").textContent = fmt(r.half);
   const m = curMkt();
   $("#rate").textContent = m.mult ? `1 ${m.cur} = ${m.mult} ${t("birr")}` : T[lang==="am"?"am":"en"].noRate(mname(m));
-  if (!m.mult) { $("#tot").textContent = "—"; $("#d1").textContent = "—"; $("#d2").textContent = "—"; }
+  if (!m.mult) { $("#obTot").textContent = "—"; $("#obNow").textContent = "—"; $("#tot").textContent = "—"; $("#d1").textContent = "—"; $("#d2").textContent = "—"; }
   $("#curpill").textContent = `${m.cur} → ${t("birr")}`;
   $("#stot").textContent = fmt(r.total); $("#sbar").classList.toggle("hide", !r.total || view !== "shop");
   const nt = W.nextTier(S, r.n), D = T[lang==="am"?"am":"en"];
