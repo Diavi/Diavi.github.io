@@ -9,7 +9,7 @@ const T = {
   storesT:"የምናዝዝባቸው የኦንላይን ሱቆች", storesD:"ሱቁን ይክፈቱ፣ እቃዎችዎን ይምረጡ፣ ሊንካቸውን ኮፒ ያድርጉ፦",
   lPaste:"ሊንኮቹን እዚህ ያስገቡ", pasteD:"አንድ ወይም ብዙ ሊንክ። በሱቁ አፕ ላይ Share ተጭነው ሊንኩን ኮፒ ያድርጉ።", pasteB:"እቃዎቹን ይጨምሩ",
   s2:"ዋጋዎ በብር", s3:"የእርስዎ መረጃ",
-  pdT:"የዋጋ ዝርዝር ይመልከቱ", sgo:"አሁን ይዘዙ", statusL:"የትዕዛዝ ሁኔታ", tcopy:"የመከታተያ ሊንኩን ኮፒ ያድርጉ", task:"በቴሌግራም ይጠይቁ", mineT:"ትዕዛዞችዎ፦", upd:"መጨረሻ የተቀየረው", noItems:"እቃዎችዎ እዚህ ይታያሉ። ዋጋው በሱቁ ላይ እንዳለው በታይ ባት ነው።",
+  pdT:"የዋጋ ዝርዝር ይመልከቱ", sgo:"አሁን ይዘዙ", statusL:"የትዕዛዝ ሁኔታ", tcopy:"የመከታተያ ሊንኩን ኮፒ ያድርጉ", task:"በቴሌግራም ይጠይቁ", mineT:"ትዕዛዞችዎ፦", upd:"መጨረሻ የተቀየረው", noItems:"እቃዎችዎ እዚህ ይታያሉ። ዋጋውን በሱቁ ላይ እንዳለው ያስገቡ።",
   nextS:["ቀጣይ፦ እቃዎችዎን ገዝተን ባንኮክ ወደሚገኘው WIZ ይመጣሉ።","ቀጣይ፦ አረጋግጠን ለቀጣዩ ሻንጣ እናሽጋቸዋለን።","ቀጣይ፦ እቃዎችዎ ወደ አዲስ አበባ ይበራሉ።","ቀጣይ፦ ለመረከብ ወይም ለማድረስ እናገኝዎታለን።","ትዕዛዝዎ ዝግጁ ነው። ለመረከብ ወይም ለማድረስ @WIZ_MARKET ያናግሩ።"],
   lMarket:"ገበያ", lShop:"ሱቅ", lLink:"የእቃው ሊንክ", lPrice:"በሱቁ ያለው ዋጋ", lQty:"ብዛት", lSize:"የእቃው መጠን",
   add:"+ በእጅ አንድ ይጨምሩ", remove:"ያስወግዱ", item:"እቃ",
@@ -35,13 +35,17 @@ const T = {
   pasteSoon:l=>`ገና አልተከፈተም፦ ${l}።`, noRate:c=>`${c} በቅርቡ ይከፈታል፤ የብር ዋጋ ገና የለም። ሊንኩን ለ @WIZ_MARKET ይላኩ።`, pasteOther:n=>`${n} ሊንክ ከሌላ ሱቅ ነው። ለ @WIZ_MARKET ይላኩ፤ ልናመጣው እንደምንችል እንነግርዎታለን።`,
   bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", payT:"ቅድመ ክፍያውን እንዴት እንደሚከፍሉ", payWait:a=>`ቅድመ ክፍያ (50%)፦ ${a} ብር ገደማ። የመጨረሻውን ዋጋ በቴሌግራም እስክናረጋግጥልዎ ድረስ አይክፈሉ።`, payNow:a=>`አሁን የሚከፍሉት ቅድመ ክፍያ፦ ${a} ብር`, payProof:"ከከፈሉ በኋላ የክፍያውን ስክሪንሾት ከትዕዛዝ ኮድዎ ጋር ለ @WIZ_MARKET ይላኩ።", payNone:"የመክፈያ መንገዱን በቴሌግራም እንልክልዎታለን።", payDone:"ቅድመ ክፍያዎ ደርሶናል። እናመሰግናለን!", items:"እቃዎች", item1:"እቃ",
   nudgeMore:n=>`${n.need} ተጨማሪ እቃ ቢጨምሩ ${n.off}% ቅናሽ ያገኛሉ።`, nudgeEach:e=>`አሁን አንዱ እቃ በአማካይ ${e} ብር ነው።`,
-  hBadge:"እስከ ኢትዮጵያ እናደርሳለን", h1b:"ዓለምን ይሸምቱ። በብር ይክፈሉ።", leadb:"ከማዘዝዎ በፊት ሙሉ ዋጋውን በብር ይወቁ።",
-  estT:"ዋጋ ያስሉ", pastePh:"የእቃ ሊንኮችን እዚህ ያስገቡ", pasteB2:"ዋጋውን በብር ይመልከቱ", byMkt:"በሀገር ይሸምቱ", mktLink:"ሱቆችና ምክሮች",
-  ceT:"የዋጋ ግምት", doneB:"ትዕዛዝ ደርሷል", knowT:"ሙሉ ዋጋዎን ይወቁ።", knowL:"አዲስ አበባ ድረስ የሚደርስበትን ሙሉ ዋጋ በብር ይመልከቱ።", add2:"ሌላ እቃ ይጨምሩ",
-  totL:"ግምታዊ ጠቅላላ ዋጋ፣ አዲስ አበባ ድረስ", estB:"ግምት", brkT:"የዋጋ ዝርዝር", birrU:"ብር", obarN:"ከመክፈልዎ በፊት የመጨረሻውን ዋጋ እናረጋግጥልዎታለን።",
+  hBadge:"እስከ ኢትዮጵያ እናደርሳለን", h1b:"ዓለምን ይሸምቱ። በብር ይክፈሉ።", leadb:"ሲያዙ ግማሹን ይከፍላሉ። ቀሪውን እቃው እጅዎ ሲገባ ይከፍላሉ።",
+  howT:"እንዴት ይሰራል", h1T:"ሊንኩን ኮፒ ያድርጉ", h1D:"በLazada፣ Shopee፣ Shein ወይም Temu ላይ እቃውን ይክፈቱ፣ Share ይንኩ፣ ከዚያ Copy link ይንኩ።",
+  h2T:"እዚህ ይለጥፉ", h2D:"እስከ አዲስ አበባ ያለውን ሙሉ ዋጋ በብር ያያሉ።", h3T:"ግማሹን ይክፈሉ፣ አዲስ አበባ ይረከቡ", h3D:"ቀሪውን እቃው እጅዎ ሲገባ ይከፍላሉ። በየደረጃው ፎቶ ይደርስዎታል።",
+  pasteNow:"ለጥፍ", pasteHint:"ሳጥኑን ተጭነው ይያዙ፣ ከዚያ Paste ይንኩ።", askT:"ጥያቄ አለዎት? በቴሌግራም ያናግሩን", guideS:"6 ቀላል ማረጋገጫዎች",
+  phH:"ትዕዛዝዎን ለማረጋገጥ በዚህ ቁጥር እንደውላለን ወይም በቴሌግራም እንጽፍልዎታለን።", less:"ቀንስ", more:"ጨምር",
+  estT:"ዋጋ ያስሉ", pastePh:"የእቃ ሊንኮችን እዚህ ያስገቡ", pasteB2:"ዋጋውን በብር ይመልከቱ", byMkt:"በሀገር ይሸምቱ", mktLink:"ክፍያዎች",
+  ceT:"ዋጋዎ በብር", doneB:"ትዕዛዝ ደርሷል", knowT:"ሙሉ ዋጋዎን ይወቁ።", knowL:"አዲስ አበባ ድረስ የሚደርስበትን ሙሉ ዋጋ በብር ይመልከቱ።", add2:"ሌላ እቃ ይጨምሩ",
+  totL:"ግምታዊ ጠቅላላ ዋጋ፣ አዲስ አበባ ድረስ", estB:"ግምት", brkT:"ዋጋው እንዴት እንደተሰላ", birrU:"ብር", obarN:"ከመክፈልዎ በፊት የመጨረሻውን ዋጋ እናረጋግጥልዎታለን።",
   trT:"ትዕዛዝ መከታተያ", bagL:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ", arrL:"አዲስ አበባ የደረሰው", bagTbc:"ቀኑ በቅርቡ ይገለጻል", actT:"የትዕዛዙ ሂደት", localT:"የአካባቢ ሰዓት", helpT:"በዚህ ትዕዛዝ ላይ እርዳታ ይፈልጋሉ?",
-  accT:"መለያ", myT:"ትዕዛዞቼ", accL:"የትዕዛዝ ኮዶችዎ በዚህ ስልክ ላይ ተቀምጠዋል። ለመከታተል አንዱን ይንኩ።", accSoon:"በስም መግቢያ ያለው የገዢ መለያ በቅርቡ ይመጣል።", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", tapTrack:"ለመከታተል ይንኩ",
-  deskL:"የሱቅ ባለቤት ነዎት? የትዕዛዝ ዴስኩን ይክፈቱ", tShop:"ሸመታ", tEst:"ዋጋ", tTrack:"መከታተያ", tAcc:"መለያ", sgo2:"ዋጋዬን አሳዩኝ",
+  accT:"ትዕዛዞቼ", myT:"ትዕዛዞችዎ", accL:"የትዕዛዝ ኮዶችዎ በዚህ ስልክ ላይ ተቀምጠዋል። ለመከታተል አንዱን ይንኩ።", accSoon:"በስም መግቢያ ያለው የገዢ መለያ በቅርቡ ይመጣል።", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", tapTrack:"ለመከታተል ይንኩ",
+  deskL:"የሱቅ ባለቤት ነዎት? የትዕዛዝ ዴስኩን ይክፈቱ", tShop:"ሸመታ", tEst:"ዋጋ", tTrack:"መከታተያ", tAcc:"ትዕዛዞቼ", sgo2:"ዋጋዬን አሳዩኝ",
   mktOpenL:"አሁን ክፍት ነው። አፑን ይክፈቱ፣ እቃዎችዎን ይምረጡ፣ ሊንካቸውን ኮፒ ያድርጉ።", mktSoonL:"በቅርቡ ይከፈታል። ሊንኩን ለ @WIZ_MARKET ይላኩ፤ ልናመጣው እንደምንችል እንነግርዎታለን።",
   mktApps:n=>`በ${n} ያሉ የሸመታ አፖች`, openApp:n=>`${n} ይክፈቱ`,
   titleS:["ትዕዛዝዎ ደርሶናል።","እቃዎችዎ ባንኮክ ደርሰዋል።","እቃዎችዎ ታሽገዋል።","እቃዎችዎ አዲስ አበባ ደርሰዋል።","ትዕዛዝዎ ዝግጁ ነው።"],
@@ -52,7 +56,7 @@ const T = {
   mktApps:n=>`Shopping apps in ${n}`, openApp:n=>`Open ${n}`,
   titleS:["We got your order.","Your items are in Bangkok.","Your items are packed.","Your items are in Addis.","Your order is ready."],
   soon:"Coming soon", open:"Open now", light:"Light", lightD:"Clothes, makeup", med:"Medium", medD:"Shoes, heavy dress", heavy:"Heavy", heavyD:"Bag, boots",
-  remove:"Remove", item:"Item", noItems:"Your items show here. Prices are in Thai baht, as on the store.", mineT:"Your orders:", upd:"Last updated",
+  remove:"Remove", item:"Item", noItems:"Your items show here. Type each price as the shop shows it.", pasteHint:"Tap and hold in the box, then tap Paste.", less:"Less", more:"More", mineT:"Your orders:", upd:"Last updated",
   nextS:["Next: we buy your items and they travel to WIZ in Bangkok.","Next: we check them and pack them for the next bag to Addis.","Next: your items fly to Addis Ababa.","Next: we contact you to pick up or deliver.","Your order is ready. Message @WIZ_MARKET to pick it up or get it delivered."], lShop:"Shop", lLink:"Product link", lPrice:"Price at the shop", lQty:"Quantity", lSize:"Size",
   bItem:"Items, bought for you", bServ:"WIZ service (once per order)", bDel:"Delivery to Addis (once per order)", bSize:"Size and weight", bOff:"Bigger order discount", bEach:"Average per item",
   needLink:"Add a link and a price for each item.", needPhone:"Add your full phone number.", soonMsg:"This market opens soon. Send the link to @WIZ_MARKET.",
@@ -112,11 +116,11 @@ function applyLang(){
   document.documentElement.lang = lang === "am" ? "am" : "en";
   document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
   document.querySelectorAll("[data-tp]").forEach(e => { e.placeholder = t(e.dataset.tp); });
-  $("#langT").textContent = lang === "am" ? "English" : "አማርኛ";
+  document.querySelectorAll("#lang [data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
   renderMarkets(); renderItems(); renderInfo(); calc();
   if (lastTrack !== null) showTrack(lastTrack);
 }
-$("#lang").addEventListener("click", () => { lang = lang === "am" ? "en" : "am"; try { localStorage.setItem("wiz-lang", lang); } catch(e){} applyLang(); });
+$("#lang").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (!b || b.dataset.l === lang) return; lang = b.dataset.l; try { localStorage.setItem("wiz-lang", lang); } catch(e){} applyLang(); });
 
 // Countries we buy from. Each country has its own shopping apps and its own money.
 let selMkt = "";
@@ -137,11 +141,6 @@ function renderMarkets(){
     return sm.open && i.url ? `<a class="sto" href="${esc(i.url)}" target="_blank" rel="noopener" aria-label="${esc(D().openApp(nm))}">${inner}<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>`
       : `<div class="sto off">${inner}<span class="tag soft">${esc(t("soon"))}</span></div>`;
   }).join("");
-  // 3. Every store, lower on the page: open ones with a button, then the coming ones
-  const seen = new Set(), tiles = [];
-  all.forEach(m => m.shops.forEach(s => { const nm = ALIAS[s] || s; if (seen.has(nm)) return; seen.add(nm); tiles.push({nm, m, i: sinfo(s)}); }));
-  tiles.sort((a,b) => b.m.open - a.m.open);
-  $("#mlist").innerHTML = `<div class="grid2">${tiles.map(x => `<div class="tile${x.m.open ? "" : " off"}"><h3>${esc(x.nm)}${x.m.open ? "" : ` <span class="tag soft">${esc(t("soon"))}</span>`}</h3><p>${esc(x.i.en ? L(x.i.en, x.i.am) : mname(x.m))}</p>${x.m.open && x.i.url ? `<a class="btn p" href="${esc(x.i.url)}" target="_blank" rel="noopener">${esc(D().openApp(x.nm))} ↗</a>` : ""}</div>`).join("")}</div>`;
 }
 $("#mkts").addEventListener("click", e => {
   const b = e.target.closest("[data-m]"); if (!b) return;
@@ -159,9 +158,10 @@ function renderItems(){
     <input class="lk" data-k="link" type="url" inputmode="url" placeholder="${esc(t("lLink"))}: https://..." aria-label="${esc(t("lLink"))}" autocomplete="off" value="${esc(it.link)}">
     <div class="ir">
       <div><label>${esc(t("lPrice"))} (${esc(m.cur)})</label><input data-k="price" type="number" min="0" step="any" inputmode="decimal" value="${esc(it.price)}"></div>
-      <div><label>${esc(t("lQty"))}</label><input data-k="qty" type="number" min="1" step="1" inputmode="numeric" value="${esc(it.qty)}"></div>
-      <div><label>${esc(t("lSize"))}</label><select data-k="size">${Z.map(z => `<option value="${z[0]}" ${z[0]===it.size?"selected":""}>${esc(t(z[1]))} · ${esc(t(z[2]))}</option>`).join("")}</select></div>
+      <div><label>${esc(t("lQty"))}</label><div class="step"><button type="button" data-a="dec" aria-label="${esc(t("less"))}">−</button><input data-k="qty" type="number" min="1" step="1" inputmode="numeric" value="${esc(it.qty)}" aria-label="${esc(t("lQty"))}"><button type="button" data-a="inc" aria-label="${esc(t("more"))}">+</button></div></div>
     </div>
+    <label>${esc(t("lSize"))}</label>
+    <div class="sz">${Z.map(z => `<button type="button" data-a="size" data-z="${z[0]}" aria-pressed="${z[0]===it.size}"><b>${esc(t(z[1]))}</b><span>${esc(t(z[2]))}</span></button>`).join("")}</div>
   </div>`).join("");
 }
 $("#items").addEventListener("input", e => {
@@ -195,10 +195,21 @@ $("#pasteB").addEventListener("click", () => {
   renderItems(); calc();
   if (added) { $("#done").classList.add("hide"); go("estimate"); setTimeout(() => $("#items").querySelector('input[data-k="price"][value=""]')?.focus(), 60); }
 });
+// The Paste button reads the link the buyer copied, so they don't need to know how to paste.
+$("#pasteNow").addEventListener("click", async () => {
+  let txt = "";
+  try { txt = await navigator.clipboard.readText(); } catch(e) {}
+  if (/https?:\/\//.test(txt)) { $("#paste").value = txt; $("#pasteB").click(); }
+  else { $("#paste").focus(); $("#pmsg").textContent = t("pasteHint"); }
+});
+$("#paste").addEventListener("paste", () => setTimeout(() => { if (/https?:\/\//.test($("#paste").value)) $("#pasteB").click(); }, 0));
 $("#items").addEventListener("change", e => { const f = e.target.closest("select[data-k]"); if (f) { items[+f.closest("[data-i]").dataset.i][f.dataset.k] = f.value; calc(); } });
 $("#items").addEventListener("click", e => {
   const b = e.target.closest("button[data-a]"); if (!b) return; const i = +b.closest("[data-i]").dataset.i;
   if (b.dataset.a === "rm") items.splice(i, 1);
+  if (b.dataset.a === "inc") items[i].qty = Math.min(99, (Math.floor(+items[i].qty) || 1) + 1);
+  if (b.dataset.a === "dec") items[i].qty = Math.max(1, (Math.floor(+items[i].qty) || 1) - 1);
+  if (b.dataset.a === "size") items[i].size = b.dataset.z;
   renderItems(); calc();
 });
 $("#add").addEventListener("click", () => {
@@ -210,7 +221,7 @@ $("#market").addEventListener("change", () => { const m = curMkt(); items.forEac
 
 function renderInfo(){
   // checks and tips
-  $("#checks").innerHTML = CHECKS.map((c,i) => { const x = lang==="am" ? c[1] : c[0]; return `<div class="tile"><span class="num">${i+1}</span><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`; }).join("");
+  $("#checks").innerHTML = CHECKS.map((c,i) => { const x = lang==="am" ? c[1] : c[0]; return `<li><span class="num">${i+1}</span><div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div></li>`; }).join("");
   // next bag
   const bc = S.bag_close ? new Date(S.bag_close + "T23:59:59") : null;
   if (bc && bc >= new Date()) {

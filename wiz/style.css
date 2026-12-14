@@ -132,7 +132,11 @@ button.go{width:100%;justify-content:space-between;padding:12px 15px;min-height:
 .tile p{margin:0;font-size:12.5px;color:var(--mute)}
 .tile .btn{margin-top:10px;min-height:38px;padding:6px 12px;font-size:13px;width:100%}
 .tile.off{opacity:.7}
-#mlist .grid2{margin-bottom:14px}
+.chk{list-style:none;margin:10px 0 0;padding:0}
+.chk li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.chk li:first-child{border-top:0}
+.chk .num{width:28px;height:28px;border-radius:99px;background:var(--soft);color:var(--acc2);display:grid;place-items:center;font-weight:800;font-size:13px}
+.chk h3{margin:2px 0 2px;font-size:15px}.chk p{margin:0;font-size:13.5px;color:var(--mute)}
 @media(max-width:360px){.grid2{grid-template-columns:1fr}}
 
 /* the total bar on the shop screen, sitting above the tabs */
@@ -152,10 +156,19 @@ button.go{width:100%;justify-content:space-between;padding:12px 15px;min-height:
 .item .ih .n{color:var(--mute);font-size:12px;margin-right:auto}
 .item .x{min-height:34px;min-width:34px;padding:0;border-radius:10px}
 .item .lk{font-size:14px;min-height:42px;margin-bottom:8px}
-.item .ir{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.6fr) minmax(0,1.4fr);gap:8px}
-.item .ir label{font-size:10px;margin-bottom:3px}
-.item .ir input,.item .ir select{min-height:42px;font-size:15px}
-@media(max-width:420px){.item .ir{grid-template-columns:minmax(0,1fr) minmax(0,.6fr)}.item .ir>div:last-child{grid-column:1/-1}}
+.item .ir{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:10px;margin-bottom:10px}
+.item .ir input{min-height:48px;font-size:17px}
+/* quantity: big - and + buttons around the number */
+.step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.step button{min-height:48px;padding:0;border:0;border-radius:0;font-size:22px;background:var(--chip)}
+.app .step input{border:0;border-radius:0;text-align:center;padding:0;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+/* size: 3 big buttons, the chosen one is lit */
+.sz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sz button{flex-direction:column;align-items:flex-start;gap:1px;padding:9px 10px;min-height:56px;border-radius:12px;text-align:left;font-weight:400}
+.sz button b{font-size:14px}.sz button span{font-size:11.5px;color:var(--mute);line-height:1.25}
+.sz button[aria-pressed=true]{background:var(--soft);border:2px solid var(--acc2)}
+.sz button[aria-pressed=true] span{color:var(--acc2)}
 .empty{background:var(--pan);border:1px dashed var(--sel);border-radius:16px;padding:14px 16px;color:var(--mute);font-size:13px;margin:0 0 10px}
 button.ghost{width:100%;border-style:dashed;background:transparent;margin-bottom:6px}
 #nudge{margin:0 0 4px;color:var(--acc2);font-weight:600}#nudge:empty{display:none}
@@ -234,3 +247,76 @@ nav.tabs a .ic{width:46px;height:30px;padding:5px 13px;border-radius:99px}
 nav.tabs a[aria-current=page]{color:var(--ink);font-weight:800}
 nav.tabs a[aria-current=page] .ic{background:var(--acc);color:var(--onacc)}
 @media(prefers-reduced-motion:no-preference){.route .line i,.route .plane{transition:all .6s ease}}
+
+/* ---------- Dec 14: simpler for people new to online shopping ----------
+   Bigger words, no small capital labels, both languages always visible,
+   a 3-step "How it works", one-tap Paste, and long parts folded away. */
+.app{font-size:16px}
+.app .small{font-size:13.5px}
+.app label{font-size:13.5px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink)}
+.app .lbl,.app .sl{font-size:12px}
+.app .hint{margin:6px 0 0}
+nav.tabs a{font-size:12.5px}
+
+/* language: both choices always on screen */
+.seg{display:inline-flex;background:var(--chip);border-radius:99px;padding:3px;gap:2px}
+.seg button{min-height:36px;padding:4px 12px;border:0;border-radius:99px;background:transparent;font-size:13.5px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--pan);color:var(--ink);box-shadow:0 1px 3px #0002}
+
+/* how it works */
+.how{margin:0 0 14px}
+.how h2{font-size:19px;margin:4px 0 10px}
+.how ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.how li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:11px 12px}
+.how .hn{width:26px;height:26px;border-radius:99px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.how .hi{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--acc2);display:grid;place-items:center}
+.how .hi .ic{width:21px;height:21px}
+.how b{display:block;font-size:15px}
+.how li span:not(.hn):not(.hi){display:block;font-size:13.5px;color:var(--mute);line-height:1.35}
+
+/* one-tap Paste inside the link box */
+.field{padding-right:5px}
+.pbtn{min-height:38px;padding:4px 12px;border-radius:10px;background:var(--navy);border-color:var(--navy);color:#fff;font-size:13.5px;flex:none}
+.pbtn .ic{width:15px;height:15px}
+
+/* folded parts: tap the row to open */
+.fold{padding:0}
+.fold summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none;min-height:56px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary b{display:block;font-size:16px}
+.fold summary .small{display:block}
+.fold summary .chev{margin-left:auto;transition:transform .2s;color:var(--mute)}
+.fold[open] summary .chev{transform:rotate(90deg)}
+.fold>:not(summary){margin-left:16px;margin-right:16px}
+.fold>:last-child{margin-bottom:14px}
+.fold>p.small{margin-top:0}
+
+/* computer screens: wider page, tabs at the top, two columns */
+@media(min-width:900px){
+  .app{max-width:1100px;padding:0 32px 48px}
+  .app .top{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 0 18px;padding:14px 0}
+  nav.tabs{top:14px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);border:1px solid var(--line);border-radius:99px;padding:4px;gap:2px;z-index:8;box-shadow:0 4px 18px -10px #0003}
+  nav.tabs a{flex-direction:row;max-width:none;flex:none;gap:6px;padding:4px 14px 4px 4px;font-size:14px;border-radius:99px}
+  nav.tabs a .ic{width:40px;height:28px;padding:5px 11px}
+  .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+  .colR>.sh:first-child{margin-top:4px}
+  .hero{padding:28px;grid-template-columns:minmax(0,1fr) 150px}
+  .hero h1{font-size:38px;line-height:42px}
+  .hero p{font-size:15px}
+  .hart{width:150px;height:150px}
+  .how ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .how li{grid-template-columns:auto minmax(0,1fr);align-items:start}
+  .how li .hi{display:none}
+  #v-est,#v-track,#v-acc{max-width:980px;margin:0 auto}
+  #v-track,#v-acc{max-width:680px}
+  #f{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:28px;align-items:start}
+  #f>.fL,#f>.fL2{grid-column:1}
+  #f>.fL2{grid-row:2}
+  #f>.fR{grid-column:2;grid-row:1/span 2;position:sticky;top:96px}
+  #f>.fR .navy{margin-top:0}
+  .obar{position:static;box-shadow:none}
+  .sbar{bottom:24px}
+  .app footer{padding-bottom:8px}
+}
+/* on a phone the estimate columns are just one list, so the order bar stays stuck to the bottom */
+@media(max-width:899px){#f>.fL,#f>.fR,#f>.fL2{display:contents}}
