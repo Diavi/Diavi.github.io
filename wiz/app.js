@@ -9,7 +9,7 @@ const T = {
   storesT:"የምናዝዝባቸው የኦንላይን ሱቆች", storesD:"ሱቁን ይክፈቱ፣ እቃዎችዎን ይምረጡ፣ ሊንካቸውን ኮፒ ያድርጉ፦",
   lPaste:"ሊንኮቹን እዚህ ያስገቡ", pasteD:"አንድ ወይም ብዙ ሊንክ። በሱቁ አፕ ላይ Share ተጭነው ሊንኩን ኮፒ ያድርጉ።", pasteB:"እቃዎቹን ይጨምሩ",
   s2:"ዋጋዎ በብር", s3:"የእርስዎ መረጃ",
-  pdT:"የዋጋ ዝርዝር ይመልከቱ", sgo:"አሁን ይዘዙ", statusL:"ሁኔታ", tcopy:"የመከታተያ ሊንኩን ኮፒ ያድርጉ", task:"በቴሌግራም ይጠይቁ", mineT:"ትዕዛዞችዎ፦", upd:"መጨረሻ የተቀየረው", noItems:"እቃዎችዎ እዚህ ይታያሉ። ዋጋው በሱቁ ላይ እንዳለው በታይ ባት ነው።",
+  pdT:"የዋጋ ዝርዝር ይመልከቱ", sgo:"አሁን ይዘዙ", statusL:"የትዕዛዝ ሁኔታ", tcopy:"የመከታተያ ሊንኩን ኮፒ ያድርጉ", task:"በቴሌግራም ይጠይቁ", mineT:"ትዕዛዞችዎ፦", upd:"መጨረሻ የተቀየረው", noItems:"እቃዎችዎ እዚህ ይታያሉ። ዋጋው በሱቁ ላይ እንዳለው በታይ ባት ነው።",
   nextS:["ቀጣይ፦ እቃዎችዎን ገዝተን ባንኮክ ወደሚገኘው WIZ ይመጣሉ።","ቀጣይ፦ አረጋግጠን ለቀጣዩ ሻንጣ እናሽጋቸዋለን።","ቀጣይ፦ እቃዎችዎ ወደ አዲስ አበባ ይበራሉ።","ቀጣይ፦ ለመረከብ ወይም ለማድረስ እናገኝዎታለን።","ትዕዛዝዎ ዝግጁ ነው። ለመረከብ ወይም ለማድረስ @WIZ_MARKET ያናግሩ።"],
   lMarket:"ገበያ", lShop:"ሱቅ", lLink:"የእቃው ሊንክ", lPrice:"በሱቁ ያለው ዋጋ", lQty:"ብዛት", lSize:"የእቃው መጠን",
   add:"+ በእጅ አንድ ይጨምሩ", remove:"ያስወግዱ", item:"እቃ",
@@ -35,9 +35,23 @@ const T = {
   pasteSoon:l=>`ገና አልተከፈተም፦ ${l}።`, pasteOther:n=>`${n} ሊንክ ከሌላ ሱቅ ነው። ለ @WIZ_MARKET ይላኩ፤ ልናመጣው እንደምንችል እንነግርዎታለን።`,
   bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", payT:"ቅድመ ክፍያውን እንዴት እንደሚከፍሉ", payWait:a=>`ቅድመ ክፍያ (50%)፦ ${a} ብር ገደማ። የመጨረሻውን ዋጋ በቴሌግራም እስክናረጋግጥልዎ ድረስ አይክፈሉ።`, payNow:a=>`አሁን የሚከፍሉት ቅድመ ክፍያ፦ ${a} ብር`, payProof:"ከከፈሉ በኋላ የክፍያውን ስክሪንሾት ከትዕዛዝ ኮድዎ ጋር ለ @WIZ_MARKET ይላኩ።", payNone:"የመክፈያ መንገዱን በቴሌግራም እንልክልዎታለን።", payDone:"ቅድመ ክፍያዎ ደርሶናል። እናመሰግናለን!", items:"እቃዎች", item1:"እቃ",
   nudgeMore:n=>`${n.need} ተጨማሪ እቃ ቢጨምሩ ${n.off}% ቅናሽ ያገኛሉ።`, nudgeEach:e=>`አሁን አንዱ እቃ በአማካይ ${e} ብር ነው።`,
+  hBadge:"እስከ ኢትዮጵያ እናደርሳለን", h1b:"ዓለምን ይሸምቱ። በብር ይክፈሉ።", leadb:"ከማዘዝዎ በፊት ሙሉ ዋጋውን በብር ይወቁ።",
+  estT:"ዋጋ ያስሉ", pastePh:"የእቃ ሊንኮችን እዚህ ያስገቡ", pasteB2:"ዋጋውን በብር ይመልከቱ", byMkt:"በሀገር ይሸምቱ", mktLink:"ሱቆችና ምክሮች",
+  ceT:"የዋጋ ግምት", doneB:"ትዕዛዝ ደርሷል", knowT:"ሙሉ ዋጋዎን ይወቁ።", knowL:"አዲስ አበባ ድረስ የሚደርስበትን ሙሉ ዋጋ በብር ይመልከቱ።", add2:"ሌላ እቃ ይጨምሩ",
+  totL:"ግምታዊ ጠቅላላ ዋጋ፣ አዲስ አበባ ድረስ", estB:"ግምት", brkT:"የዋጋ ዝርዝር", birrU:"ብር", obarN:"ከመክፈልዎ በፊት የመጨረሻውን ዋጋ እናረጋግጥልዎታለን።",
+  trT:"ትዕዛዝ መከታተያ", bagL:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ", arrL:"አዲስ አበባ የደረሰው", bagTbc:"ቀኑ በቅርቡ ይገለጻል", actT:"የትዕዛዙ ሂደት", localT:"የአካባቢ ሰዓት", helpT:"በዚህ ትዕዛዝ ላይ እርዳታ ይፈልጋሉ?",
+  accT:"መለያ", myT:"ትዕዛዞቼ", accL:"የትዕዛዝ ኮዶችዎ በዚህ ስልክ ላይ ተቀምጠዋል። ለመከታተል አንዱን ይንኩ።", accSoon:"በስም መግቢያ ያለው የገዢ መለያ በቅርቡ ይመጣል።", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", tapTrack:"ለመከታተል ይንኩ",
+  deskL:"የሱቅ ባለቤት ነዎት? የትዕዛዝ ዴስኩን ይክፈቱ", tShop:"ሸመታ", tEst:"ዋጋ", tTrack:"መከታተያ", tAcc:"መለያ", sgo2:"ዋጋዬን አሳዩኝ",
+  mktOpenL:"አሁን ክፍት ነው። አፑን ይክፈቱ፣ እቃዎችዎን ይምረጡ፣ ሊንካቸውን ኮፒ ያድርጉ።", mktSoonL:"በቅርቡ ይከፈታል። ሊንኩን ለ @WIZ_MARKET ይላኩ፤ ልናመጣው እንደምንችል እንነግርዎታለን።",
+  mktApps:n=>`በ${n} ያሉ የሸመታ አፖች`, openApp:n=>`${n} ይክፈቱ`,
+  titleS:["ትዕዛዝዎ ደርሶናል።","እቃዎችዎ ባንኮክ ደርሰዋል።","እቃዎችዎ ታሽገዋል።","እቃዎችዎ አዲስ አበባ ደርሰዋል።","ትዕዛዝዎ ዝግጁ ነው።"],
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ እቃዎች፦ ${t.off}% ቅናሽ`).join(" · ") + (w?` · ሱቆችና ነጋዴዎች ${w}+ እቃ ሲያዙ ለጅምላ ዋጋ @WIZ_MARKET ያናግሩ።`:"")
  },
- en: {soon:"Coming soon", open:"Open now", light:"Light", lightD:"Clothes, makeup", med:"Medium", medD:"Shoes, heavy dress", heavy:"Heavy", heavyD:"Bag, boots",
+ en: {arrL:"Arrived in Addis", bagTbc:"Date coming soon", accNone:"No orders on this phone yet.", tapTrack:"Tap to track",
+  mktOpenL:"Open now. Tap an app, pick your items and copy their links.", mktSoonL:"Coming soon. Send links to @WIZ_MARKET and we'll tell you if we can take them.",
+  mktApps:n=>`Shopping apps in ${n}`, openApp:n=>`Open ${n}`,
+  titleS:["We got your order.","Your items are in Bangkok.","Your items are packed.","Your items are in Addis.","Your order is ready."],
+  soon:"Coming soon", open:"Open now", light:"Light", lightD:"Clothes, makeup", med:"Medium", medD:"Shoes, heavy dress", heavy:"Heavy", heavyD:"Bag, boots",
   remove:"Remove", item:"Item", noItems:"Your items show here. Prices are in Thai baht, as on the store.", mineT:"Your orders:", upd:"Last updated",
   nextS:["Next: we buy your items and they travel to WIZ in Bangkok.","Next: we check them and pack them for the next bag to Addis.","Next: your items fly to Addis Ababa.","Next: we contact you to pick up or deliver.","Your order is ready. Message @WIZ_MARKET to pick it up or get it delivered."], lShop:"Shop", lLink:"Product link", lPrice:"Price at the shop", lQty:"Quantity", lSize:"Size",
   bItem:"Items, bought for you", bServ:"WIZ service (once per order)", bDel:"Delivery to Addis (once per order)", bSize:"Size and weight", bOff:"Bigger order discount", bEach:"Average per item",
@@ -81,6 +95,8 @@ const CHECKS = [
 ];
 let lang = "en"; try { lang = localStorage.getItem("wiz-lang") || "en"; } catch(e){}
 const EN = {}; document.querySelectorAll("[data-t]").forEach(e => { EN[e.dataset.t] = e.textContent; });
+document.querySelectorAll("[data-tp]").forEach(e => { EN[e.dataset.tp] = e.placeholder; });
+const D = () => T[lang === "am" ? "am" : "en"];
 const t = k => (lang === "am" ? T.am[k] : (T.en[k] ?? EN[k])) ?? T.en[k] ?? EN[k] ?? k;
 const L = (en, am) => lang === "am" ? am : en;
 let S, items = [], lastTrack = null;
@@ -89,30 +105,54 @@ const newItem = () => ({shop: W.market(S, $("#market").value).shops[0], link:"",
 function applyLang(){
   document.documentElement.lang = lang === "am" ? "am" : "en";
   document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
-  $("#lang").textContent = lang === "am" ? "English" : "አማርኛ";
+  document.querySelectorAll("[data-tp]").forEach(e => { e.placeholder = t(e.dataset.tp); });
+  $("#langT").textContent = lang === "am" ? "English" : "አማርኛ";
   renderMarkets(); renderItems(); renderInfo(); calc();
   if (lastTrack !== null) showTrack(lastTrack);
 }
 $("#lang").addEventListener("click", () => { lang = lang === "am" ? "en" : "am"; try { localStorage.setItem("wiz-lang", lang); } catch(e){} applyLang(); });
 
+// Countries we buy from. Each country has its own shopping apps.
+// USA isn't in the desk yet, so it's added here as coming soon.
+const EXTRA = [{id:"us", name:"USA", am:"አሜሪካ", cur:"USD", open:false, shops:["Amazon","Walmart"]}];
+let selMkt = "";
+const mname = m => L(m.name, m.am || m.name);
 function renderMarkets(){
   // The hidden market box still tells the price which currency and rate to use.
   const ms = S.markets, cur = $("#market").value || ms.find(m=>m.open)?.id || ms[0].id;
   $("#market").innerHTML = ms.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
   $("#market").value = cur;
-  const all = allShops(), open = all.filter(x => x.open), soon = all.filter(x => !x.open);
-  const box = x => { const i = sinfo(x.name), nm = ALIAS[x.name] || x.name;
-    return `<div class="store${x.open?"":" off"}"><b>${esc(nm)}${x.open?"":` <span class="tag soft">${esc(t("soon"))}</span>`}</b>${i.en ? `<span class="small">${esc(L(i.en, i.am))}</span>` : ""}${x.open && i.url ? `<a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(L("Open ","")+nm+L(""," ይክፈቱ"))} ↗</a>` : ""}</div>`; };
-  $("#stores").innerHTML = open.map(x => { const i = sinfo(x.name), nm = ALIAS[x.name] || x.name; return i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(T[lang==="am"?"am":"en"].openStore(nm))}</a>` : ""; }).join("");
-  const sn = [...new Set(soon.map(x => ALIAS[x.name] || x.name))];
-  $("#soonline").textContent = sn.length ? `${t("soonList")} ${sn.join(", ")}` : "";
-  $("#mlist").innerHTML = `<div class="stores wide">${open.concat(soon.filter((x,i,a) => a.findIndex(y => (ALIAS[y.name]||y.name) === (ALIAS[x.name]||x.name)) === i)).map(box).join("")}</div>`;
+  const all = ms.concat(EXTRA.filter(x => !ms.some(m => m.id === x.id)));
+  if (!all.some(m => m.id === selMkt)) selMkt = cur;
+  // 1. One card per country
+  $("#mkts").innerHTML = all.map(m => `<button type="button" class="mkt" data-m="${esc(m.id)}" aria-pressed="${m.id === selMkt}"><span class="mt">${esc(mname(m))}<span class="cur">${esc(m.cur)}</span></span><span class="ms">${esc(m.shops.map(s => ALIAS[s]||s).join(", "))}</span>${m.open ? "" : `<span class="soon">${esc(t("soon"))}</span>`}</button>`).join("");
+  // 2. The shopping apps of the chosen country
+  const sm = all.find(m => m.id === selMkt);
+  $("#mstores").innerHTML = `<h3>${esc(D().mktApps(mname(sm)))}</h3><p class="small">${esc(t(sm.open ? "mktOpenL" : "mktSoonL"))}</p>` + sm.shops.map(s => {
+    const i = sinfo(s), nm = ALIAS[s] || s;
+    const inner = `<span class="sq">${esc(nm[0])}</span><span><span class="sn">${esc(nm)}</span>${i.en ? `<span class="sd">${esc(L(i.en, i.am))}</span>` : ""}</span>`;
+    return sm.open && i.url ? `<a class="sto" href="${esc(i.url)}" target="_blank" rel="noopener" aria-label="${esc(D().openApp(nm))}">${inner}<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>`
+      : `<div class="sto off">${inner}<span class="tag soft">${esc(t("soon"))}</span></div>`;
+  }).join("");
+  // 3. Every store, lower on the page: open ones with a button, then the coming ones
+  const seen = new Set(), tiles = [];
+  all.forEach(m => m.shops.forEach(s => { const nm = ALIAS[s] || s; if (seen.has(nm)) return; seen.add(nm); tiles.push({nm, m, i: sinfo(s)}); }));
+  tiles.sort((a,b) => b.m.open - a.m.open);
+  $("#mlist").innerHTML = `<div class="grid2">${tiles.map(x => `<div class="tile${x.m.open ? "" : " off"}"><h3>${esc(x.nm)}${x.m.open ? "" : ` <span class="tag soft">${esc(t("soon"))}</span>`}</h3><p>${esc(x.i.en ? L(x.i.en, x.i.am) : mname(x.m))}</p>${x.m.open && x.i.url ? `<a class="btn p" href="${esc(x.i.url)}" target="_blank" rel="noopener">${esc(D().openApp(x.nm))} ↗</a>` : ""}</div>`).join("")}</div>`;
 }
+$("#mkts").addEventListener("click", e => {
+  const b = e.target.closest("[data-m]"); if (!b) return;
+  selMkt = b.dataset.m;
+  const m = S.markets.find(x => x.id === selMkt);
+  if (m && m.open && m.id !== $("#market").value) { $("#market").value = m.id; $("#market").dispatchEvent(new Event("change")); }
+  renderMarkets();
+  $(`#mkts [data-m="${selMkt}"]`)?.focus();
+});
 function renderItems(){
   const m = W.market(S, $("#market").value);
   const Z = [["s","light","lightD"],["m","med","medD"],["l","heavy","heavyD"]];
-  $("#items").innerHTML = !items.length ? `<p class="small" style="margin:0 0 10px">${esc(t("noItems"))}</p>` : items.map((it,i) => `<div class="item" data-i="${i}">
-    <div class="ih"><select data-k="shop" aria-label="${esc(t("lShop"))}">${m.shops.map(s=>`<option value="${esc(s)}" ${s===it.shop?"selected":""}>${esc(ALIAS[s]||s)}</option>`).join("")}</select><span class="n">${esc(t("item"))} ${i+1}</span><button type="button" class="x" data-a="rm" aria-label="${esc(t("remove"))}">✕</button></div>
+  $("#items").innerHTML = !items.length ? `<p class="empty">${esc(t("noItems"))}</p>` : items.map((it,i) => `<div class="item" data-i="${i}">
+    <div class="ih"><select data-k="shop" aria-label="${esc(t("lShop"))}">${m.shops.map(s=>`<option value="${esc(s)}" ${s===it.shop?"selected":""}>${esc(ALIAS[s]||s)}</option>`).join("")}</select><span class="n">${esc(t("item"))} ${i+1}</span><button type="button" class="x" data-a="rm" aria-label="${esc(t("remove"))}"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <input class="lk" data-k="link" type="url" inputmode="url" placeholder="${esc(t("lLink"))}: https://..." aria-label="${esc(t("lLink"))}" autocomplete="off" value="${esc(it.link)}">
     <div class="ir">
       <div><label>${esc(t("lPrice"))} (${esc(m.cur)})</label><input data-k="price" type="number" min="0" step="any" inputmode="decimal" value="${esc(it.price)}"></div>
@@ -147,7 +187,7 @@ $("#pasteB").addEventListener("click", () => {
   if (other) msg.push(D.pasteOther(other));
   $("#pmsg").textContent = msg.join(" ");
   renderItems(); calc();
-  if (added) $("#items").querySelector('input[data-k="price"][value=""]')?.focus();
+  if (added) { $("#done").classList.add("hide"); go("estimate"); setTimeout(() => $("#items").querySelector('input[data-k="price"][value=""]')?.focus(), 60); }
 });
 $("#items").addEventListener("change", e => { const f = e.target.closest("select[data-k]"); if (f) { items[+f.closest("[data-i]").dataset.i][f.dataset.k] = f.value; calc(); } });
 $("#items").addEventListener("click", e => {
@@ -157,19 +197,19 @@ $("#items").addEventListener("click", e => {
 });
 $("#add").addEventListener("click", () => {
   if (items.length >= 30) return;
-  items.push(newItem()); renderItems(); calc();
+  items.push(newItem()); $("#done").classList.add("hide"); renderItems(); calc();
   const last = $("#items").lastElementChild; last?.querySelector('[data-k="link"]')?.focus();
 });
 $("#market").addEventListener("change", () => { const m = W.market(S, $("#market").value); items.forEach(it => { if (!m.shops.includes(it.shop)) it.shop = m.shops[0]; }); renderItems(); calc(); });
 
 function renderInfo(){
   // checks and tips
-  $("#checks").innerHTML = CHECKS.map((c,i) => { const x = lang==="am" ? c[1] : c[0]; return `<div class="panel"><div class="k">${i+1}</div><h3>${esc(x[0])}</h3><p class="small" style="margin:0;font-size:15px">${esc(x[1])}</p></div>`; }).join("");
+  $("#checks").innerHTML = CHECKS.map((c,i) => { const x = lang==="am" ? c[1] : c[0]; return `<div class="tile"><span class="num">${i+1}</span><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`; }).join("");
   // next bag
   const bc = S.bag_close ? new Date(S.bag_close + "T23:59:59") : null;
   if (bc && bc >= new Date()) {
     const ds = bc.toLocaleDateString(lang==="am" ? "am-ET" : "en-GB", {weekday:"long", day:"numeric", month:"long"});
-    $("#bag").innerHTML = `<b>${esc(t("bag"))} ${esc(ds)}.</b>${S.bag_note ? `<div class="small" style="font-size:15px">${esc(S.bag_note)}</div>` : ""}`;
+    $("#bag").innerHTML = `<b>${esc(t("bag"))} ${esc(ds)}.</b>${S.bag_note ? `<div>${esc(S.bag_note)}</div>` : ""}`;
     $("#bag").classList.remove("hide");
   } else $("#bag").classList.add("hide");
   // bulk line
@@ -179,7 +219,7 @@ function renderInfo(){
   // partners
   const ps = S.partners || [];
   $("#partners").classList.toggle("hide", !ps.length);
-  $("#plist").innerHTML = ps.map(p => `<div class="panel"><h3>${esc(p.name)}</h3><p class="small" style="margin:0;font-size:15px">${esc(p.area||"")}${p.does ? ` · ${esc(p.does)}` : ""}</p></div>`).join("");
+  $("#plist").innerHTML = ps.map(p => `<div class="tile"><h3>${esc(p.name)}</h3><p>${esc(p.area||"")}${p.does ? ` · ${esc(p.does)}` : ""}</p></div>`).join("");
 }
 
 function calc(){
@@ -190,7 +230,10 @@ function calc(){
   $("#brk").innerHTML = rows.map(([k,v]) => `<li><span>${esc(t(k))}${k==="bOff"?` (${r.offPct}%)`:""}</span><span>${v<0?"−"+fmt(-v):fmt(v)}</span></li>`).join("")
     + (r.n > 1 ? `<li><span><b>${esc(t("bEach"))}</b></span><span><b>${fmt(r.each)}</b></span></li>` : "");
   $("#d1").textContent = fmt(r.half); $("#d2").textContent = fmt(r.rest);
-  $("#stot").textContent = fmt(r.total); $("#sbar").classList.toggle("hide", !r.total); document.body.classList.toggle("has-sbar", !!r.total);
+  const m = W.market(S, $("#market").value);
+  $("#rate").textContent = m.mult ? `1 ${m.cur} = ${m.mult} ${t("birr")}` : "";
+  $("#curpill").textContent = `${m.cur} → ${t("birr")}`;
+  $("#stot").textContent = fmt(r.total); $("#sbar").classList.toggle("hide", !r.total || view !== "shop");
   const nt = W.nextTier(S, r.n), D = T[lang==="am"?"am":"en"];
   $("#nudge").textContent = !r.n ? "" : nt ? D.nudgeMore({need: nt.min - r.n, off: nt.off}) : D.nudgeEach(fmt(r.each));
   return r;
@@ -203,7 +246,7 @@ $("#f").addEventListener("submit", async e => {
   const clean = items.map(it => ({shop: it.shop, link: String(it.link||"").trim(), price: +it.price || 0, qty: Math.max(1, Math.floor(+it.qty || 1)), size: it.size}));
   if (!clean.length || clean.some(it => !it.link || !it.price)) { $("#ferr").textContent = t("needLink"); return; }
   if (phone.replace(/\D/g,"").length < 9) { $("#ferr").textContent = t("needPhone"); return; }
-  const b = $("#send"); b.disabled = true; b.textContent = t("sending");
+  const b = $("#send"), bt = b.querySelector("span"); b.disabled = true; bt.textContent = t("sending");
   try {
     const o = {market:m.id, items:clean, item_count:r.n, currency:m.cur, estimate:r.total, name:$("#nm").value.trim(), phone, city:$("#city").value.trim()};
     const code = await W.createOrder(o);
@@ -215,10 +258,10 @@ $("#f").addEventListener("submit", async e => {
     $("#dtrack").href = "#" + code;
     $("#payinfo").innerHTML = payBox(null, r.total); $("#payinfo").classList.remove("hide");
     $("#done").classList.remove("hide");
-    $("#done").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+    scrollTo(0, 0);
     remember(code); items = []; $("#nm").value = ""; $("#ph").value = ""; renderItems(); calc();
   } catch(err) { $("#ferr").textContent = t("fail"); console.error(err); }
-  b.disabled = false; b.textContent = t("send");
+  b.disabled = false; bt.textContent = t("send");
 });
 $("#cp").addEventListener("click", () => {
   navigator.clipboard.writeText($("#dmsg").textContent).then(() => { $("#cpn").textContent = t("copied"); }, () => { $("#cpn").textContent = t("copyFail"); });
@@ -236,25 +279,36 @@ function payBox(final, estimate){
 const when = ts => { const d = new Date(ts); return isNaN(d) ? "" : d.toLocaleString(lang==="am" ? "am-ET" : "en-GB", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); };
 function showTrack(d){
   lastTrack = d;
-  if (!d) { $("#tinfo").innerHTML = `<p class="err" style="color:#ff8a70">${esc(t("notFound"))}</p>`; $("#tbox").classList.add("hide"); return; }
+  if (!d) {
+    $("#tinfo").innerHTML = `<p class="err">${esc(t("notFound"))}</p>`; $("#tbox").classList.add("hide"); $("#tcode").classList.add("hide");
+    $("#ttitle").textContent = t("trackT"); $("#tmeta").textContent = t("trackL"); return;
+  }
   $("#tinfo").innerHTML = ""; $("#tbox").classList.remove("hide"); remember(d.code);
   const st = W.STEPS[d.step], shops = [...new Set((d.items||[]).map(i => ALIAS[i.shop]||i.shop))].join(", "), times = d.step_times || {};
+  // 1. Big title and the line under it
+  $("#ttitle").textContent = D().titleS[d.step] || L(st.en[0], st.am[0]);
+  $("#tmeta").textContent = `${d.item_count || ""} ${t(d.item_count==1?"item1":"items")} · ${shops}${d.final_price ? ` · ${t("price")}: ${fmt(d.final_price)} ${t("birr")}` : ""}`;
+  $("#tcode").textContent = d.code; $("#tcode").classList.remove("hide");
+  // 2. Navy card: status, the plane between Bangkok and Addis, the bag date
   $("#tstatus").textContent = L(st.en[0], st.am[0]);
-  let next = t("nextS")[d.step] || "";
-  const bc = S.bag_close ? new Date(S.bag_close + "T23:59:59") : null;
-  if (d.step < 2 && bc && bc >= new Date()) next += " " + t("bag") + " " + bc.toLocaleDateString(lang==="am" ? "am-ET" : "en-GB", {weekday:"long", day:"numeric", month:"long"}) + ".";
-  $("#tnext").textContent = next;
-  $("#tmeta").textContent = `${d.code} · ${d.item_count || ""} ${t(d.item_count==1?"item1":"items")} · ${shops}${d.final_price ? ` · ${t("price")}: ${fmt(d.final_price)} ${t("birr")}` : ""}`;
+  const p = d.step / (W.STEPS.length - 1), pos = `calc(${p} * (100% - 30px) + 15px)`;
+  $("#tbar").style.width = pos; $("#tplane").style.left = pos;
+  const bc = S.bag_close ? new Date(S.bag_close + "T23:59:59") : null, day = x => x.toLocaleDateString(lang==="am" ? "am-ET" : "en-GB", {weekday:"short", day:"numeric", month:"short"});
+  if (d.step >= 3) { $("#tbagL").textContent = t("arrL"); $("#tbag").textContent = times[3] ? day(new Date(times[3])) : "✓"; }
+  else { $("#tbagL").textContent = t("bagL"); $("#tbag").textContent = bc && bc >= new Date() ? day(bc) : t("bagTbc"); }
+  $("#tnext").textContent = t("nextS")[d.step] || "";
   $("#tupd").textContent = d.updated_at ? `${t("upd")}: ${when(d.updated_at)}` : "";
   $("#tnote").textContent = d.note || ""; $("#tnote").classList.toggle("hide", !d.note);
   $("#tpay").innerHTML = d.deposit_paid === false ? payBox(d.final_price, d.estimate) : d.deposit_paid ? `<p style="margin:0">${esc(t("payDone"))}</p>` : "";
   $("#tpay").classList.toggle("hide", d.deposit_paid == null);
-  $("#tbar").style.width = ((d.step+1)/5*100) + "%";
   $("#tcopy").dataset.code = d.code;
-  $("#steps").innerHTML = W.STEPS.map((s,i) => {
-    const ps = d.photos.filter(p => p.step === i), cls = i < d.step ? "done" : i === d.step ? "now" : "";
-    const tm = i <= d.step && times[i] ? when(times[i]) : i === d.step + 1 ? t("next") : "";
-    return `<li class="${cls}"><span class="dot"></span><h3>${esc(L(s.en[0], s.am[0]))}</h3><div class="when">${esc(tm)}</div><div class="small">${esc(L(s.en[1], s.am[1]))}</div>${ps.length ? `<div class="pics">${ps.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="" loading="lazy"></a>`).join("")}</div>` : i <= d.step ? `<div class="when">${esc(t("noPhoto"))}</div>` : ""}</li>`;
+  // 3. Activity, newest first: the next step, the step now, then the done steps
+  const order = [d.step + 1, d.step, ...Array.from({length: d.step}, (_, k) => d.step - 1 - k)].filter(i => i >= 0 && i < W.STEPS.length);
+  $("#steps").innerHTML = order.map(i => {
+    const s = W.STEPS[i], ps = d.photos.filter(p => p.step === i), cls = i < d.step ? "done" : i === d.step ? "now" : "up";
+    const icon = cls === "done" ? "check" : cls === "now" ? "box" : "clock";
+    const tm = i <= d.step && times[i] ? when(times[i]) : i > d.step ? t("next") : "";
+    return `<li class="${cls}"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-${icon}"/></svg></span><div><h3>${esc(L(s.en[0], s.am[0]))}</h3><div class="when">${esc(tm)}</div><div class="small">${esc(L(s.en[1], s.am[1]))}</div>${ps.length ? `<div class="pics">${ps.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="" loading="lazy"></a>`).join("")}</div>` : i <= d.step ? `<div class="when">${esc(t("noPhoto"))}</div>` : ""}</div></li>`;
   }).join("");
 }
 // Codes this phone ordered or tracked, so buyers find them again without writing them down.
@@ -264,25 +318,41 @@ function renderMine(){
   const m = mine(), html = m.length ? `<span class="small" style="align-self:center">${esc(t("mineT"))}</span>` + m.map(c => `<button type="button" data-code="${esc(c)}">${esc(c)}</button>`).join("") : "";
   $("#recent").innerHTML = html;
   $("#mine").innerHTML = m.length ? `<a href="#${esc(m[0])}" class="btn">${esc(L("Track my order", "ትዕዛዜን ልከታተል"))} ${esc(m[0])}</a>` : ""; $("#mine").classList.toggle("hide", !m.length);
+  $("#accl").innerHTML = m.length ? m.map(c => `<a class="acco" href="#${esc(c)}"><span class="ici"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><span><b>${esc(c)}</b><span class="small">${esc(t("tapTrack"))}</span></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>`).join("") : `<p class="empty">${esc(t("accNone"))}</p>`;
 }
-$("#recent").addEventListener("click", e => { const b = e.target.closest("button[data-code]"); if (b) track(b.dataset.code); });
+$("#recent").addEventListener("click", e => { const b = e.target.closest("button[data-code]"); if (b) location.hash = "#" + b.dataset.code; });
 $("#tcopy").addEventListener("click", () => {
   const url = location.href.split("#")[0].split("?")[0] + "#" + $("#tcopy").dataset.code;
   navigator.clipboard.writeText(url).then(() => { $("#tcn").textContent = t("copied"); }, () => { $("#tcn").textContent = url; });
 });
-$("#sgo").addEventListener("click", () => { $("#nm").scrollIntoView({behavior:"smooth", block:"center"}); setTimeout(() => $("#nm").focus({preventScroll:true}), 400); });
+$("#sgo").addEventListener("click", () => go("estimate"));
 async function track(code){
   code = (code||"").trim().toUpperCase(); if (!code) return;
   $("#code").value = code;
   try { showTrack(await W.track(code)); } catch(e) { $("#tinfo").innerHTML = `<p class="err">${esc(t("fail"))}</p>`; console.error(e); }
 }
-$("#tf").addEventListener("submit", e => { e.preventDefault(); track($("#code").value); $("#track").scrollIntoView(); });
-function fromUrl(){
-  const q = new URLSearchParams(location.search).get("track"), h = decodeURIComponent(location.hash.slice(1));
-  const code = q || (/^WIZ-/i.test(h) ? h : "");
-  if (code) track(code).then(() => $("#track").scrollIntoView());
+$("#tf").addEventListener("submit", e => { e.preventDefault(); const c = $("#code").value.trim().toUpperCase(); if (!c) return; if (location.hash === "#" + c) track(c); else location.hash = "#" + c; });
+
+// The 4 screens. The part of the address after # says which screen shows:
+// #shop, #estimate, #track, #account, or an order code like #WIZ-AB12C (opens Track with that order).
+const VIEWS = {shop:"v-shop", estimate:"v-est", track:"v-track", account:"v-acc"}, TABS = {shop:"shop", estimate:"est", track:"track", account:"acc"};
+let view = "shop";
+const go = v => { if (location.hash === "#" + v) route(); else location.hash = "#" + v; };
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1)), q = new URLSearchParams(location.search).get("track");
+  let v = "shop", code = "", spot = null;
+  if (VIEWS[h]) v = h;
+  else if (/^WIZ-/i.test(h)) { v = "track"; code = h; }
+  else if (!h && q) { v = "track"; code = q; }
+  else if (h) { const el = document.getElementById(h); if (el && $("#v-shop").contains(el)) spot = el; }  // a link to a part of the Shop screen, like #shops
+  view = v;
+  Object.entries(VIEWS).forEach(([k, id]) => $("#" + id).classList.toggle("hide", k !== v));
+  document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.v === TABS[v]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  calc();
+  if (spot) spot.scrollIntoView(); else scrollTo(0, 0);
+  if (code) track(code);
 }
-addEventListener("hashchange", fromUrl);
+addEventListener("hashchange", route);
 
 (async () => {
   if (!W.live) $("#demo").classList.remove("hide");
@@ -290,6 +360,6 @@ addEventListener("hashchange", fromUrl);
   if (!S || !S.markets) { $("#ferr").textContent = t("fail"); S = {service:700, fee_s:0, fee_m:800, fee_l:2300, bulk:[], partners:[], markets:[{id:"th",name:"Thailand",am:"ታይላንድ",cur:"THB",mult:7.75,delivery:500,open:true,shops:["Lazada","Shopee","Shein","Temu"]}]}; }
   $("#market").innerHTML = ""; renderMarkets();
   items = [];
-  applyLang(); fromUrl(); renderMine();
+  applyLang(); renderMine(); route();
 })();
 }
