@@ -41,7 +41,7 @@ function card(o){
   const m = W.market(S, o.market), st = W.STEPS[o.step], d = new Date(o.created_at);
   const photos = o.photos.filter(p => p.step === o.step);
   return `<details class="panel ord" data-c="${esc(o.code)}" ${open.has(o.code)?"open":""}>
-  <summary><div><b>${esc(o.code)}</b> · ${esc(o.name||"No name")} · ${esc(o.item_count)} item${o.item_count==1?"":"s"}<div class="small">${d.toLocaleDateString()} · estimate ${fmt(o.estimate)} birr${o.final_price?` · final ${fmt(o.final_price)}`:""}${o.deposit_paid?" · deposit paid":""}</div></div>
+  <summary><div><b>${esc(o.code)}</b> · ${esc(o.name||"No name")} · ${esc(o.item_count)} item${o.item_count==1?"":"s"}<div class="small">${d.toLocaleDateString()} · estimate ${fmt(o.estimate)} birr${o.final_price?` · final ${fmt(o.final_price)}`:""}${o.deposit_paid?" · paid":""}</div></div>
   <span class="pill s${o.step}">${esc(st.en[0])}</span></summary>
   <div class="kv">
     <div><span>Phone</span><a href="tel:${esc(o.phone)}">${esc(o.phone||"-")}</a> ${esc(o.phone||"")}</div>
@@ -53,7 +53,7 @@ function card(o){
     <div><label>Final price (birr)</label><input data-f="final_price" type="number" inputmode="numeric" value="${esc(o.final_price ?? "")}" placeholder="${esc(o.estimate)}"></div>
     <div><label>Note the buyer sees</label><input data-f="note" value="${esc(o.note||"")}" placeholder="e.g. Flying on Tuesday's bag"></div>
   </div>
-  <label class="chk"><input data-f="deposit_paid" type="checkbox" ${o.deposit_paid?"checked":""}> Deposit received</label>
+  <label class="chk"><input data-f="deposit_paid" type="checkbox" ${o.deposit_paid?"checked":""}> Payment received</label>
   <div class="acts" style="margin:8px 0 18px"><button type="button" data-a="save">Save</button><span class="small" data-ok></span></div>
   <div class="stepper"><button type="button" data-a="back" ${o.step===0?"disabled":""}>Back</button>
     <b>Step ${o.step+1} of 5: ${esc(st.en[0])}</b>

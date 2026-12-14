@@ -184,6 +184,8 @@ button.ghost{width:100%;border-style:dashed;background:transparent;margin-bottom
 .navy .dep{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--navy2)}
 .navy .dep span{display:block;font-size:11px;color:var(--nmute)}
 .navy .dep b{font-size:20px}
+.navy .dep1{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--navy2);font-size:13.5px;color:var(--nmute)}
+.navy .dep1 .ic{flex:none;width:18px;height:18px;color:var(--acc)}
 
 /* cost breakdown */
 .ch2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}.ch2 h2{margin:0}
@@ -322,3 +324,8 @@ nav.tabs a{font-size:12.5px}
 }
 /* on a phone the estimate columns are just one list, so the order bar stays stuck to the bottom */
 @media(max-width:899px){#f>.fL,#f>.fR,#f>.fL2{display:contents}}
+
+/* Dec 14: trust list (why paying in full is safe) */
+.how.trust ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.how.trust li{grid-template-columns:auto minmax(0,1fr)}
+@media(min-width:900px){.how.trust li{align-items:center}.how.trust li .hi{display:grid}}
