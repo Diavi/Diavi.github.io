@@ -41,7 +41,7 @@ function card(o){
   const m = W.market(S, o.market), st = W.STEPS[o.step], d = new Date(o.created_at);
   const photos = o.photos.filter(p => p.step === o.step);
   return `<details class="panel ord" data-c="${esc(o.code)}" ${open.has(o.code)?"open":""}>
-  <summary><div><b>${esc(o.code)}</b> · ${esc(o.name||"No name")} · ${esc(o.item_count)} item${o.item_count==1?"":"s"}<div class="small">${d.toLocaleDateString()} · estimate ${fmt(o.estimate)} birr${o.final_price?` · final ${fmt(o.final_price)}`:""}${o.deposit_paid?" · deposit paid":o.pay_ref?" · <b>paid? check number</b>":""}</div></div>
+  <summary><div><b>${esc(o.code)}</b> · ${esc(o.name||"No name")} · ${esc(o.item_count)} item${o.item_count==1?"":"s"}<div class="small">${d.toLocaleDateString()} · estimate ${fmt(o.estimate)} birr${o.final_price?` · final ${fmt(o.final_price)}`:""}${o.deposit_paid?" · paid":o.pay_ref?" · <b>paid? check number</b>":""}</div></div>
   <span class="pill s${o.step}">${esc(st.en[0])}</span></summary>
   <div class="kv">
     <div><span>Phone</span><a href="tel:${esc(o.phone)}">${esc(o.phone||"-")}</a> ${esc(o.phone||"")}</div>
@@ -55,7 +55,7 @@ function card(o){
   </div>
   ${o.pay_ref ? `<div class="kv"><div><span>Transaction no.</span><b style="overflow-wrap:anywhere">${esc(o.pay_ref)}</b></div></div>` : ""}
   ${o.pay_ref && !o.deposit_paid ? `<p class="small" style="margin:0 0 8px">The buyer says they paid. Find this number in your telebirr or bank app, check the amount, then press Mark paid.</p><div class="acts" style="margin:0 0 12px"><button type="button" class="p" data-a="paid">Mark paid</button></div>` : ""}
-  <label class="chk"><input data-f="deposit_paid" type="checkbox" ${o.deposit_paid?"checked":""}> Deposit received</label>
+  <label class="chk"><input data-f="deposit_paid" type="checkbox" ${o.deposit_paid?"checked":""}> Payment received</label>
   <div class="acts" style="margin:8px 0 18px"><button type="button" data-a="save">Save</button><span class="small" data-ok></span></div>
   <div class="stepper"><button type="button" data-a="back" ${o.step===0?"disabled":""}>Back</button>
     <b>Step ${o.step+1} of 5: ${esc(st.en[0])}</b>

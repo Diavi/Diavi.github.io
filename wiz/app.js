@@ -5,27 +5,27 @@ const T = {
   demo:"የሙከራ ገጽ፦ ዳታቤዙ እስኪገናኝ ድረስ ትዕዛዞች በዚህ ብራውዘር ብቻ ይቀመጣሉ።",
   nOrder:"ይዘዙ", nShops:"ሱቆች", nGuide:"እንዴት እንደሚያረጋግጡ", nTrack:"ይከታተሉ",
   h1:"ዓለምን ይሸምቱ፣ በብር ይክፈሉ",
-  lead:"በትላልቅ የኦንላይን ሱቆች እቃዎችዎን ይምረጡ፣ ሊንኮቹን እዚህ ያስገቡ፣ አዲስ አበባ ድረስ የሚደርስበትን ሙሉ ዋጋ በብር ይመልከቱ። ግማሹን ሲያዙ፣ ቀሪውን እቃው እጅዎ ሲገባ ይከፍላሉ።",
+  lead:"በትላልቅ የኦንላይን ሱቆች እቃዎችዎን ይምረጡ፣ ሊንኮቹን እዚህ ያስገቡ፣ አዲስ አበባ ድረስ የሚደርስበትን ሙሉ ዋጋ በብር ይመልከቱ። የመጨረሻውን ዋጋ ካረጋገጥንልዎ በኋላ በብር ይከፍላሉ።",
   storesT:"የምናዝዝባቸው የኦንላይን ሱቆች", storesD:"ሱቁን ይክፈቱ፣ እቃዎችዎን ይምረጡ፣ ሊንካቸውን ኮፒ ያድርጉ፦",
   lPaste:"ሊንኮቹን እዚህ ያስገቡ", pasteD:"አንድ ወይም ብዙ ሊንክ። በሱቁ አፕ ላይ Share ተጭነው ሊንኩን ኮፒ ያድርጉ።", pasteB:"እቃዎቹን ይጨምሩ",
   s2:"ዋጋዎ በብር", s3:"የእርስዎ መረጃ",
   pdT:"የዋጋ ዝርዝር ይመልከቱ", sgo:"አሁን ይዘዙ", statusL:"የትዕዛዝ ሁኔታ", tcopy:"የመከታተያ ሊንኩን ኮፒ ያድርጉ", task:"በቴሌግራም ይጠይቁ", mineT:"ትዕዛዞችዎ፦", upd:"መጨረሻ የተቀየረው", noItems:"እቃዎችዎ እዚህ ይታያሉ። ዋጋውን በሱቁ ላይ እንዳለው ያስገቡ።",
   nextS:["ቀጣይ፦ እቃዎችዎን ገዝተን ባንኮክ ወደሚገኘው WIZ ይመጣሉ።","ቀጣይ፦ አረጋግጠን ለቀጣዩ ሻንጣ እናሽጋቸዋለን።","ቀጣይ፦ እቃዎችዎ ወደ አዲስ አበባ ይበራሉ።","ቀጣይ፦ ለመረከብ ወይም ለማድረስ እናገኝዎታለን።","ትዕዛዝዎ ዝግጁ ነው። ለመረከብ ወይም ለማድረስ @WIZ_MARKET ያናግሩ።"],
   lMarket:"ገበያ", lShop:"ሱቅ", lLink:"የእቃው ሊንክ", lPrice:"በሱቁ ያለው ዋጋ", lQty:"ብዛት", lSize:"ክብደቱ ምን ያህል ነው?", lNote:"መጠንና ቀለም", notePh:"ለምሳሌ፦ M፣ ጥቁር",
-  proofT:"የደረሱ እውነተኛ ትዕዛዞች", catT:"ለማዘዝ ዝግጁ", catD:"WIZ ከይፋዊና ከታመኑ ሱቆች የመረጣቸው። ዋጋው እስከ አዲስ አበባ ማድረሻን ያካትታል።", catAll:"ሁሉንም ይመልከቱ", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ተሽጧል`, catPhotos:"የገዢዎች ፎቶ አለው", catAddis:"አዲስ አበባ ሱቆች፦ ወደ", tProd:"እቃዎች", catNone:"ተጨማሪ እቃዎች በቅርቡ ይመጣሉ። በመነሻ ገጹ ላይ ማንኛውንም ሊንክ መለጠፍ ይችላሉ።", cAll:"ሁሉም", cDress:"ቀሚሶች", cSet:"ሙሉ ልብሶች", cSleep:"የመኝታ ልብስ", cBeauty:"ውበት", cBag:"ቦርሳዎች", catBtn:"ይህን እዘዝ", catSeen:"ዋጋ የታየው", catOpen:"በሱቁ ይመልከቱ", promT2:"WIZ ቃል የሚገባው", pr1:"በሊንክዎ ያለውን እቃ ብቻ በትክክል እንገዛለን።", pr2:"ምንም ከመክፈልዎ በፊት የመጨረሻውን ዋጋ ያያሉ።", pr3:"በየደረጃው የእቃዎን እውነተኛ ፎቶ ያገኛሉ።", pr4:"በቴሌግራም @WIZ_MARKET እውነተኛ ሰዎች ይመልሱልዎታል።",
+  proofT:"የደረሱ እውነተኛ ትዕዛዞች", catT:"ለማዘዝ ዝግጁ", catD:"WIZ ከይፋዊና ከታመኑ ሱቆች የመረጣቸው። ዋጋው እስከ አዲስ አበባ ማድረሻን ያካትታል።", catAll:"ሁሉንም ይመልከቱ", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ተሽጧል`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ግምገማዎች`, catPhotos:"የገዢዎች ፎቶ አለው", catAddis:"አዲስ አበባ ሱቆች፦ ወደ", tProd:"እቃዎች", catNone:"ተጨማሪ እቃዎች በቅርቡ ይመጣሉ። በመነሻ ገጹ ላይ ማንኛውንም ሊንክ መለጠፍ ይችላሉ።", cAll:"ሁሉም", cDress:"ቀሚሶች", cSet:"ሙሉ ልብሶች", cSleep:"የመኝታ ልብስ", cBeauty:"ውበት", cBag:"ቦርሳዎች", catBtn:"ይህን እዘዝ", catSeen:"ዋጋ የታየው", catOpen:"በሱቁ ይመልከቱ", promT2:"WIZ ቃል የሚገባው", pr1:"በሊንክዎ ያለውን እቃ ብቻ በትክክል እንገዛለን።", pr2:"ምንም ከመክፈልዎ በፊት የመጨረሻውን ዋጋ ያያሉ።", pr3:"በየደረጃው የእቃዎን እውነተኛ ፎቶ ያገኛሉ።", pr4:"በቴሌግራም @WIZ_MARKET እውነተኛ ሰዎች ይመልሱልዎታል።",
   prYou:"እቃውን የሚመርጡት እርስዎ ስለሆኑ WIZ ጥራቱን ቃል መግባት አይችልም። መጀመሪያ የሱቁን አስተያየቶችና የገዢዎች ፎቶ ይመልከቱ።", prChecks:"6ቱን ፈጣን ማረጋገጫዎች ይመልከቱ",
   add:"+ በእጅ አንድ ይጨምሩ", remove:"ያስወግዱ", item:"እቃ",
-  tot:"አዲስ አበባ ድረስ", birr:"ብር", d1:"ሲያዙ የሚከፍሉት (50%)", d2:"ሲረከቡ የሚከፍሉት",
+  tot:"አዲስ አበባ ድረስ", birr:"ብር",
   est:"ይህ ግምታዊ ዋጋ ነው። ምንም ከመክፈልዎ በፊት WIZ የመጨረሻውን ዋጋ ያረጋግጥልዎታል።",
   lName:"ስምዎ", lPhone:"ስልክ", lCity:"ከተማ", send:"ትዕዛዝ ይላኩ",
   doneT:"ትዕዛዝዎ ደርሶናል። ኮድዎ፦",
-  doneL:"ይህንን መልዕክት ኮፒ አድርገው በቴሌግራም ለ @WIZ_MARKET ይላኩ። እቃዎቹን፣ የመጨረሻውን ዋጋና ቅድመ ክፍያውን እዚያ እናረጋግጣለን።",
+  doneL:"ይህንን መልዕክት ኮፒ አድርገው በቴሌግራም ለ @WIZ_MARKET ይላኩ። እቃዎቹን፣ የመጨረሻውን ዋጋና የመክፈያ መንገዱን እዚያ እናረጋግጣለን።",
   copy:"መልዕክቱን ኮፒ ያድርጉ", keep:"ኮድዎን ይያዙ። ትዕዛዝዎን ለመከታተል ያስፈልግዎታል።",
   shopsT:"የምናዝዝባቸው ሱቆች", shopsL:"ይፋዊ ሱቆች ካሏቸው ትላልቅ ድረ-ገጾች እናዝዛለን፤ ሻጩን፣ አስተያየቶቹንና የመመለሻ ደንቡን ራስዎ ማየት ይችላሉ።",
   promT:"ምርጫው የእርስዎ፣ ማድረሱ የእኛ", prom:"እቃውን የሚመርጡት እርስዎ ስለሆኑ ከማዘዝዎ በፊት በደንብ ያረጋግጡ። WIZ የመረጡትን እቃ በትክክል ገዝቶ አዲስ አበባ ያደርሳል፤ በየደረጃው ፎቶ ያሳይዎታል። የመረጡትን እቃ ጥራት አንረጋግጥም።",
   other:"በሌላ ሱቅ ላይ ያዩት እቃ አለ? ሊንኩን ለ @WIZ_MARKET ይላኩ፤ ልናመጣው እንደምንችል እንነግርዎታለን።",
   guideT:"ከማዘዝዎ በፊት ያረጋግጡ", guideL:"እቃውን የሚመርጡት እርስዎ ስለሆኑ ማረጋገጡም የእርስዎ ነው። እነዚህ ስድስት ነገሮች ጥቂት ደቂቃ ይወስዳሉ፤ ከመጥፎ አጋጣሚ ያድኑዎታል።",
-  partT:"በአቅራቢያዎ ባለ ሱቅ ይክፈሉና ይረከቡ", partL:"እነዚህ አዲስ አበባ ያሉ ሱቆች ከWIZ ጋር ይሰራሉ። ቅድመ ክፍያዎን እዚያ መክፈልና ትዕዛዝዎን መረከብ ይችላሉ።",
+  partT:"በአቅራቢያዎ ባለ ሱቅ ይክፈሉና ይረከቡ", partL:"እነዚህ አዲስ አበባ ያሉ ሱቆች ከWIZ ጋር ይሰራሉ። እዚያ መክፈልና ትዕዛዝዎን መረከብ ይችላሉ።",
   trackT:"ትዕዛዝዎ የት ደረሰ?", trackL:"የትዕዛዝ ኮድዎን ያስገቡ። በየደረጃው የእቃዎ እውነተኛ ፎቶ አለ።", trackB:"ይከታተሉ",
   foot:"ከውጭ ከታመኑ ሱቆች፣ እስከ አዲስ አበባ",
   soon:"በቅርቡ", open:"ክፍት", light:"ቀላል", lightD:"ልብስ፣ ሜካፕ", med:"መካከለኛ", medD:"ጫማ፣ ወፍራም ልብስ", heavy:"ከባድ", heavyD:"ቦርሳ፣ ቡትስ",
@@ -35,16 +35,16 @@ const T = {
   price:"የመጨረሻ ዋጋ", copied:"ኮፒ ተደርጓል።", copyFail:"ጽሑፉን መርጠው ኮፒ ያድርጉ።", sending:"በመላክ ላይ…", fail:"አልተላከም። እንደገና ይሞክሩ።",
   openStore:s=>`${s} ↗`, soonList:"በቅርቡ፦", pasteOk:n=>`${n} እቃ ተጨምሯል። አሁን የእያንዳንዱን ዋጋ ያስገቡ።`, pasteNone:"ሊንክ አልተገኘም። በhttps:// የሚጀምር ሊንክ ያስገቡ።",
   pasteSoon:l=>`ገና አልተከፈተም፦ ${l}።`, noRate:c=>`${c} በቅርቡ ይከፈታል፤ የብር ዋጋ ገና የለም። ሊንኩን ለ @WIZ_MARKET ይላኩ።`, pasteOther:n=>`${n} ሊንክ ከሌላ ሱቅ ነው። ለ @WIZ_MARKET ይላኩ፤ ልናመጣው እንደምንችል እንነግርዎታለን።`,
-  bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", days:(a,b)=>`ሻንጣው ከተነሳ በኋላ ከ${a} እስከ ${b} ቀናት ውስጥ አዲስ አበባ ይደርሳል።`, whenT:"መቼ ይደርሳል?", ex:(a,b)=>`ለምሳሌ፦ ฿390 የሆነ ቀሚስ አዲስ አበባ ድረስ ወደ ${a} ብር ይደርሳል። ሁለት ካዘዙ እያንዳንዱ ወደ ${b} ብር።`, payT:"ቅድመ ክፍያውን እንዴት እንደሚከፍሉ", payWait:a=>`ቅድመ ክፍያ (50%)፦ ${a} ብር ገደማ። የመጨረሻውን ዋጋ በቴሌግራም እስክናረጋግጥልዎ ድረስ አይክፈሉ።`, payNow:a=>`አሁን የሚከፍሉት ቅድመ ክፍያ፦ ${a} ብር`, payProof:"ከከፈሉ በኋላ የክፍያውን ስክሪንሾት ከትዕዛዝ ኮድዎ ጋር ለ @WIZ_MARKET ይላኩ።", payNone:"የመክፈያ መንገዱን በቴሌግራም እንልክልዎታለን።", payDone:"ቅድመ ክፍያዎ ደርሶናል። እናመሰግናለን!", refT:"ከፍለዋል? የክፍያውን ቁጥር (Transaction ID) እዚህ ያስገቡ", refPh:"ለምሳሌ ከቴሌብር ወይም ከባንክ መልዕክት የመጣው ቁጥር", refB:"ላክ", refSent:a=>`የክፍያ ቁጥርዎ ${a} ደርሶናል። አረጋግጠን ቅድመ ክፍያውን እናፀድቃለን።`, refChange:"ቁጥሩን ይቀይሩ", refShort:"እባክዎ ሙሉውን ቁጥር ያስገቡ።", items:"እቃዎች", item1:"እቃ",
+  bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", days:(a,b)=>`ሻንጣው ከተነሳ በኋላ ከ${a} እስከ ${b} ቀናት ውስጥ አዲስ አበባ ይደርሳል።`, whenT:"መቼ ይደርሳል?", ex:(a,b)=>`ለምሳሌ፦ ฿390 የሆነ ቀሚስ አዲስ አበባ ድረስ ወደ ${a} ብር ይደርሳል። ሁለት ካዘዙ እያንዳንዱ ወደ ${b} ብር።`, payT:"እንዴት እንደሚከፍሉ", payWait:a=>`ግምታዊ ዋጋ፦ ${a} ብር ገደማ። የመጨረሻውን ዋጋ በቴሌግራም እስክናረጋግጥልዎ ድረስ አይክፈሉ።`, payNow:a=>`የሚከፍሉት የመጨረሻ ዋጋ፦ ${a} ብር`, payProof:"ከከፈሉ በኋላ የክፍያውን ስክሪንሾት ከትዕዛዝ ኮድዎ ጋር ለ @WIZ_MARKET ይላኩ።", payNone:"የመክፈያ መንገዱን በቴሌግራም እንልክልዎታለን።", payDone:"ክፍያዎ ደርሶናል። እናመሰግናለን!", refT:"ከፍለዋል? የክፍያውን ቁጥር (Transaction ID) እዚህ ያስገቡ", refPh:"ለምሳሌ ከቴሌብር ወይም ከባንክ መልዕክት የመጣው ቁጥር", refB:"ላክ", refSent:a=>`የክፍያ ቁጥርዎ ${a} ደርሶናል። አረጋግጠን ክፍያዎን እናፀድቃለን።`, refChange:"ቁጥሩን ይቀይሩ", refShort:"እባክዎ ሙሉውን ቁጥር ያስገቡ።", items:"እቃዎች", item1:"እቃ",
   nudgeMore:n=>`${n.need} ተጨማሪ እቃ ቢጨምሩ ${n.off}% ቅናሽ ያገኛሉ።`, nudgeEach:e=>`አሁን አንዱ እቃ በአማካይ ${e} ብር ነው።`,
-  hBadge:"እስከ ኢትዮጵያ እናደርሳለን", h1b:"ዓለምን ይሸምቱ። በብር ይክፈሉ።", leadb:"ሲያዙ ግማሹን ይከፍላሉ። ቀሪውን እቃው እጅዎ ሲገባ ይከፍላሉ።",
+  hBadge:"እስከ ኢትዮጵያ እናደርሳለን", h1b:"ዓለምን ይሸምቱ። በብር ይክፈሉ።", leadb:"መጀመሪያ የመጨረሻውን ዋጋ ከእርስዎ ጋር እናረጋግጣለን። ከዚያ በብር ይከፍላሉ።",
   howT:"እንዴት ይሰራል", h1T:"ሊንኩን ኮፒ ያድርጉ", h1D:"በLazada፣ Shopee፣ Shein ወይም Temu ላይ እቃውን ይክፈቱ፣ Share ይንኩ፣ ከዚያ Copy link ይንኩ።",
   h2T:"እዚህ ይለጥፉ", h2D:"እስከ አዲስ አበባ ያለውን ሙሉ ዋጋ በብር ያያሉ።", h3T:"አዲስ አበባ ይረከቡ", h3D:"እኛ ገዝተን አዲስ አበባ እናመጣዋለን። በየደረጃው ፎቶ ይደርስዎታል።",
   pasteNow:"ለጥፍ", pasteHint:"ሳጥኑን ተጭነው ይያዙ፣ ከዚያ Paste ይንኩ።", askT:"ጥያቄ አለዎት? በቴሌግራም ያናግሩን", guideS:"6 ቀላል ማረጋገጫዎች",
   phH:"ትዕዛዝዎን ለማረጋገጥ በዚህ ቁጥር እንደውላለን ወይም በቴሌግራም እንጽፍልዎታለን።", less:"ቀንስ", more:"ጨምር",
   estT:"ዋጋ ያስሉ", pastePh:"የእቃ ሊንኮችን እዚህ ያስገቡ", pasteB2:"ዋጋውን በብር ይመልከቱ", byMkt:"በሀገር ይሸምቱ", mktLink:"ክፍያዎች",
   ceT:"ዋጋዎ በብር", doneB:"ትዕዛዝ ደርሷል", knowT:"ሙሉ ዋጋዎን ይወቁ።", knowL:"አዲስ አበባ ድረስ የሚደርስበትን ሙሉ ዋጋ በብር ይመልከቱ።", add2:"ሌላ እቃ ይጨምሩ",
-  totL:"ግምታዊ ጠቅላላ ዋጋ፣ አዲስ አበባ ድረስ", estB:"ግምት", brkT:"ዋጋው እንዴት እንደተሰላ", birrU:"ብር", obTot:"ጠቅላላ", obNow:"አሁን የሚከፍሉት", obarN:"ከመክፈልዎ በፊት የመጨረሻውን ዋጋ እናረጋግጥልዎታለን።",
+  totL:"ግምታዊ ጠቅላላ ዋጋ፣ አዲስ አበባ ድረስ", estB:"ግምት", brkT:"ዋጋው እንዴት እንደተሰላ", birrU:"ብር", obTot:"ጠቅላላ", obarN:"ከመክፈልዎ በፊት የመጨረሻውን ዋጋ እናረጋግጥልዎታለን።",
   trT:"ትዕዛዝ መከታተያ", bagL:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ", arrL:"አዲስ አበባ የደረሰው", bagTbc:"ቀኑ በቅርቡ ይገለጻል", actT:"የትዕዛዙ ሂደት", localT:"የአካባቢ ሰዓት", helpT:"በዚህ ትዕዛዝ ላይ እርዳታ ይፈልጋሉ?",
   accT:"ትዕዛዞቼ", myT:"ትዕዛዞችዎ", accL:"የትዕዛዝ ኮዶችዎ በዚህ ስልክ ላይ ተቀምጠዋል። ለመከታተል አንዱን ይንኩ።", accSoon:"በስም መግቢያ ያለው የገዢ መለያ በቅርቡ ይመጣል።", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", tapTrack:"ለመከታተል ይንኩ",
   deskL:"የሱቅ ባለቤት ነዎት? የትዕዛዝ ዴስኩን ይክፈቱ", tShop:"መነሻ", tEst:"ዋጋ", tTrack:"መከታተያ", tAcc:"ትዕዛዞቼ", sgo2:"ዋጋዬን አሳዩኝ",
@@ -60,13 +60,13 @@ const T = {
   soon:"Coming soon", open:"Open now", light:"Light", lightD:"Clothes, makeup", med:"Medium", medD:"Shoes, heavy dress", heavy:"Heavy", heavyD:"Bag, boots",
   remove:"Remove", item:"Item", noItems:"Your items show here. Type each price as the shop shows it.", pasteHint:"Tap and hold in the box, then tap Paste.", less:"Less", more:"More", mineT:"Your orders:", upd:"Last updated",
   nextS:["Next: we buy your items and they travel to WIZ in Bangkok.","Next: we check them and pack them for the next bag to Addis.","Next: your items fly to Addis Ababa.","Next: we contact you to pick up or deliver.","Your order is ready. Message @WIZ_MARKET to pick it up or get it delivered."], lShop:"Shop", lLink:"Product link", lPrice:"Price at the shop", lQty:"Quantity", lSize:"How heavy is it?", lNote:"Size and colour", notePh:"e.g. M, black",
-  bItem:"Items, bought for you", bServ:"WIZ service (once per order)", bDel:"Delivery to Addis (once per order)", bSize:"Weight fee", bOff:"Bigger order discount", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} sold`, catPhotos:"Buyer photos in reviews", catAddis:"In Addis shops: about", cAll:"All", cDress:"Dresses", cSet:"Sets", cSleep:"Sleepwear", cBeauty:"Beauty", cBag:"Bags", catBtn:"Order this", catSeen:"Price checked", catOpen:"See it in the shop", bEach:"Average per item",
+  bItem:"Items, bought for you", bServ:"WIZ service (once per order)", bDel:"Delivery to Addis (once per order)", bSize:"Weight fee", bOff:"Bigger order discount", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} sold`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} reviews`, catPhotos:"Buyer photos in reviews", catAddis:"In Addis shops: about", cAll:"All", cDress:"Dresses", cSet:"Sets", cSleep:"Sleepwear", cBeauty:"Beauty", cBag:"Bags", catBtn:"Order this", catSeen:"Price checked", catOpen:"See it in the shop", bEach:"Average per item",
   needLink:"Add a link and a price for each item.", needPhone:"Add your full phone number.", soonMsg:"This market opens soon. Send the link to @WIZ_MARKET.",
   notFound:"No order found with that code. Check it and try again.", done:"Done", now:"Now", next:"Next", noPhoto:"Photo coming",
   price:"Final price", copied:"Copied.", copyFail:"Select the text and copy it.", sending:"Sending…", fail:"Not sent. Please try again.",
   openStore:s=>`${s} ↗`, soonList:"Coming soon:", pasteOk:n=>`Added ${n} item${n>1?"s":""}. Now type the price of each.`, pasteNone:"No links found. Paste links that start with https://",
   pasteSoon:l=>`Not open yet: ${l}.`, noRate:c=>`${c} opens soon, so there is no birr price yet. Send your links to @WIZ_MARKET.`, pasteOther:n=>`${n} link${n>1?"s are":" is"} from another shop. Send ${n>1?"them":"it"} to @WIZ_MARKET and we'll tell you if we can take ${n>1?"them":"it"}.`,
-  bag:"Next bag to Addis: orders close", days:(a,b)=>`It reaches Addis about ${a} to ${b} days after the bag leaves.`, whenT:"When will it arrive?", ex:(a,b)=>`Example: a ฿390 dress comes to about ${a} birr, delivered to Addis. Order two and each is about ${b} birr.`, payT:"How to pay the deposit", payWait:a=>`Deposit (50%): about ${a} birr. Please wait until we confirm the final price on Telegram before you pay.`, payNow:a=>`Deposit to pay now: ${a} birr`, payProof:"After you pay, send a screenshot of the payment with your order code to @WIZ_MARKET.", payNone:"We'll send you how to pay on Telegram.", payDone:"We received your deposit. Thank you!", refT:"Paid? Type the transaction number here", refPh:"The number in your telebirr or bank message", refB:"Send", refSent:a=>`We got your transaction number ${a}. We'll check it and confirm your deposit.`, refChange:"Change number", refShort:"Please type the full number.", items:"items", item1:"item",
+  bag:"Next bag to Addis: orders close", days:(a,b)=>`It reaches Addis about ${a} to ${b} days after the bag leaves.`, whenT:"When will it arrive?", ex:(a,b)=>`Example: a ฿390 dress comes to about ${a} birr, delivered to Addis. Order two and each is about ${b} birr.`, payT:"How to pay", payWait:a=>`Estimate: about ${a} birr. Please wait until we confirm the final price on Telegram before you pay.`, payNow:a=>`Final price to pay: ${a} birr`, payProof:"After you pay, send a screenshot of the payment with your order code to @WIZ_MARKET.", payNone:"We'll send you how to pay on Telegram.", payDone:"We received your payment. Thank you!", refT:"Paid? Type the transaction number here", refPh:"The number in your telebirr or bank message", refB:"Send", refSent:a=>`We got your transaction number ${a}. We'll check it and confirm your payment.`, refChange:"Change number", refShort:"Please type the full number.", items:"items", item1:"item",
   nudgeMore:n=>`Add ${n.need} more item${n.need>1?"s":""} and get ${n.off}% off.`, nudgeEach:e=>`Each item now costs about ${e} birr.`,
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ items: ${t.off}% off`).join(" · ") + (w?` · Shops and resellers ordering ${w}+ items: message @WIZ_MARKET for wholesale prices.`:"")}
 };
@@ -226,6 +226,8 @@ $("#market").addEventListener("change", () => { const m = curMkt(); items.forEac
 // Products: the full list on its own screen (2 a row on phones), and a short sideways row on Home
 let catSel = "all";
 const CATS = [["all","cAll"],["dress","cDress"],["set","cSet"],["sleep","cSleep"],["beauty","cBeauty"],["bag","cBag"]];
+// how many bought it: the sold count when we know it, otherwise the number of reviews (a lower bound)
+const cnt = p => +p.sold ? t("catSold")(+p.sold) : +p.reviews ? t("catRev")(+p.reviews) : "";
 const birrOne = p => W.price(S, p.market || "th", [{price:p.price, qty:1, size:p.size || "s"}]).total;
 function renderCat(){
   const cat = W.products ? W.products() : [];
@@ -240,15 +242,16 @@ function renderCat(){
       <b class="pn">${esc(L(p.en||"", p.am||p.en||""))}</b>
       <span class="pp">${fmt(birrOne(p))} <small>${esc(t("birr"))}</small></span>
       ${+p.addis > birrOne(p) ? `<span class="pad">${esc(t("catAddis"))} ${fmt(+p.addis)} ${esc(t("birr"))}</span>` : ""}
-      ${+p.rating || +p.sold ? `<span class="prs">${+p.rating ? `<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc((+p.rating).toFixed(1))}` : ""}${+p.rating && +p.sold ? " · " : ""}${+p.sold ? esc(t("catSold")(+p.sold)) : ""}</span>` : ""}
+      ${+p.rating || cnt(p) ? `<span class="prs">${+p.rating ? `<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc((+p.rating).toFixed(1))}` : ""}${+p.rating && cnt(p) ? " · " : ""}${esc(cnt(p))}</span>` : ""}
       ${p.photos ? `<span class="pph"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("catPhotos"))}</span>` : ""}
       <span class="pst">${esc(p.seller||p.shop)}</span>
       ${seen ? `<span class="pck">${esc(t("catSeen"))} ${esc(seen)}</span>` : ""}
+      ${/^https:\/\//.test(p.link||"") ? `<a class="pln" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t("catOpen"))}</a>` : ""}
       <button type="button" class="p" data-p="${i}">${esc(t("catBtn"))}</button>
     </div></article>`;
   }).join("");
   $("#cnone").classList.toggle("hide", list.length > 0);
-  $("#crow").innerHTML = cat.slice(0, 8).map((p, i) => `<a class="rc" href="#products" data-p="${i}"><img src="${esc(p.img||"")}" alt="" loading="lazy" width="140" height="140"><span class="pn">${esc(L(p.en||"", p.am||p.en||""))}</span><b>${fmt(birrOne(p))} ${esc(t("birr"))}</b>${+p.rating ? `<span class="prs"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc((+p.rating).toFixed(1))}${+p.sold ? " · " + esc(t("catSold")(+p.sold)) : ""}</span>` : ""}</a>`).join("");
+  $("#crow").innerHTML = cat.slice(0, 8).map((p, i) => `<a class="rc" href="#products" data-p="${i}"><img src="${esc(p.img||"")}" alt="" loading="lazy" width="140" height="140"><span class="pn">${esc(L(p.en||"", p.am||p.en||""))}</span><b>${fmt(birrOne(p))} ${esc(t("birr"))}</b>${+p.rating ? `<span class="prs"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc((+p.rating).toFixed(1))}${cnt(p) ? " · " + esc(cnt(p)) : ""}</span>` : ""}</a>`).join("");
   $("#cat").classList.toggle("hide", !cat.length);
   // no items yet: hide the Products tab too, so buyers never see an empty screen
   document.querySelectorAll('nav.tabs a[data-v="prod"]').forEach(a => a.classList.toggle("hide", !cat.length));
@@ -296,10 +299,10 @@ function calc(){
   if (r.off) rows.push(["bOff", -r.off]);
   $("#brk").innerHTML = rows.map(([k,v]) => `<li><span>${esc(t(k))}${k==="bOff"?` (${r.offPct}%)`:""}</span><span>${v<0?"−"+fmt(-v):fmt(v)}</span></li>`).join("")
     + (r.n > 1 ? `<li><span><b>${esc(t("bEach"))}</b></span><span><b>${fmt(r.each)}</b></span></li>` : "");
-  $("#d1").textContent = fmt(r.half); $("#d2").textContent = fmt(r.rest); $("#obTot").textContent = fmt(r.total); $("#obNow").textContent = fmt(r.half);
+  $("#obTot").textContent = fmt(r.total);
   const m = curMkt();
   $("#rate").textContent = m.mult ? `1 ${m.cur} = ${m.mult} ${t("birr")}` : T[lang==="am"?"am":"en"].noRate(mname(m));
-  if (!m.mult) { $("#obTot").textContent = "—"; $("#obNow").textContent = "—"; $("#tot").textContent = "—"; $("#d1").textContent = "—"; $("#d2").textContent = "—"; }
+  if (!m.mult) { $("#obTot").textContent = "—"; $("#tot").textContent = "—"; }
   $("#curpill").textContent = `${m.cur} → ${t("birr")}`;
   $("#stot").textContent = fmt(r.total); $("#sbar").classList.toggle("hide", !r.total || view !== "shop");
   const nt = W.nextTier(S, r.n), D = T[lang==="am"?"am":"en"];
@@ -321,7 +324,7 @@ $("#f").addEventListener("submit", async e => {
     const site = location.href.split("#")[0].split("?")[0];
     $("#dcode").textContent = code;
     const lines = clean.map((it,i) => `${i+1}. ${ALIAS[it.shop]||it.shop} · ${it.price} ${m.cur} × ${it.qty}${it.note ? ` · ${it.note}` : ""}\n   ${it.link}`).join("\n");
-    $("#dmsg").textContent = `WIZ order ${code} (${[...new Set(clean.map(i => ALIAS[i.shop]||i.shop))].join(", ")}, ${r.n} ${t(r.n==1?"item1":"items")})\n${lines}\n${L("Estimate","ግምታዊ ዋጋ")}: ${fmt(r.total)} ${t("birr")} (50%: ${fmt(r.half)})\n${o.name || "-"} · ${phone}\n${L("Track","ይከታተሉ")}: ${site}#${code}`;
+    $("#dmsg").textContent = `WIZ order ${code} (${[...new Set(clean.map(i => ALIAS[i.shop]||i.shop))].join(", ")}, ${r.n} ${t(r.n==1?"item1":"items")})\n${lines}\n${L("Estimate","ግምታዊ ዋጋ")}: ${fmt(r.total)} ${t("birr")}\n${o.name || "-"} · ${phone}\n${L("Track","ይከታተሉ")}: ${site}#${code}`;
     $("#tglink").href = "https://t.me/" + encodeURIComponent(W.tg);
     $("#dtrack").href = "#" + code;
     $("#payinfo").innerHTML = payBox(null, r.total); $("#payinfo").classList.remove("hide");
@@ -338,7 +341,7 @@ $("#cp").addEventListener("click", () => {
 // How to pay: the amount, the account details and the QR picture from the desk.
 function payBox(final, estimate, code, ref){
   const D = T[lang==="am"?"am":"en"];
-  const amt = final ? `<p style="margin:0 0 8px"><b>${esc(D.payNow(fmt(W.up50(final/2))))}</b></p>` : `<p class="small" style="margin:0 0 8px;font-size:15px">${esc(D.payWait(fmt(W.up50((estimate||0)/2))))}</p>`;
+  const amt = final ? `<p style="margin:0 0 8px"><b>${esc(D.payNow(fmt(final)))}</b></p>` : `<p class="small" style="margin:0 0 8px;font-size:15px">${esc(D.payWait(fmt(estimate||0)))}</p>`;
   const has = S.pay_info || S.pay_qr;
   return `<h3>${esc(t("payT"))}</h3>${amt}${S.pay_info ? `<div style="white-space:pre-wrap;font-weight:600">${esc(S.pay_info)}</div>` : ""}`
     + (S.pay_qr ? `<img src="${esc(W.fileUrl(S.pay_qr))}" alt="QR" style="width:200px;max-width:100%;background:#fff;border-radius:10px;padding:8px;margin-top:10px;display:block">` : "")

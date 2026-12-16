@@ -54,7 +54,7 @@ if (C.SUPABASE_URL && !LIVE) {
       d.photos = (d.photos||[]).map(p => ({...p, url: pub(p.path)}));
       return d;
     },
-    // The buyer types the transaction number of their deposit. Only works while the deposit isn't confirmed yet.
+    // The buyer types the transaction number of their payment. Only works while the payment isn't confirmed yet.
     async sendPayRef(code, ref){ ok(await sb.rpc("submit_pay_ref", {p_code: code, p_ref: ref})); },
     async login(email, password){ ok(await sb.auth.signInWithPassword({email, password})); },
     async logout(){ await sb.auth.signOut(); },
@@ -141,7 +141,7 @@ api.price = (s, market, items) => {
 // What the next tier would give, to nudge bigger orders.
 api.nextTier = (s, n) => (s.bulk || []).filter(t => t.min > n).sort((a,b) => a.min - b.min)[0] || null;
 api.STEPS = [
-  {en:["Ordered","Order and deposit confirmed"], am:["ታዟል","ትዕዛዙ እና ቅድመ ክፍያው ተረጋግጧል"]},
+  {en:["Ordered","Order and payment confirmed"], am:["ታዟል","ትዕዛዙ እና ክፍያው ተረጋግጧል"]},
   {en:["In Bangkok","Your item reached WIZ in Bangkok"], am:["ባንኮክ ደርሷል","እቃዎ ባንኮክ ውስጥ WIZ ጋር ደርሷል"]},
   {en:["Packed","Packed for the flight to Addis"], am:["ታሽጓል","ወደ አዲስ አበባ ለሚሄደው በረራ ታሽጓል"]},
   {en:["In Addis","Landed in Addis Ababa"], am:["አዲስ አበባ ደርሷል","አዲስ አበባ ገብቷል"]},

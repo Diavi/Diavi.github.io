@@ -368,6 +368,7 @@ nav.tabs a{font-size:12.5px}
 .app .pc .pp{font-size:19px;margin-top:2px}
 .app .pc .pst{font-size:13px;font-weight:500;color:var(--mute)}
 .app .pc .pck{font-size:13px;color:var(--mute)}
+.app .pc .pln{font-size:13px;font-weight:600;color:var(--acc2);text-decoration:underline}
 .app .pc button{margin-top:auto;font-size:15px}
 .app .pb{gap:3px}
 
