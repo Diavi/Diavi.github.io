@@ -12,7 +12,7 @@ const T = {
   pdT:"የዋጋ ዝርዝር ይመልከቱ", sgo:"አሁን ይዘዙ", statusL:"የትዕዛዝ ሁኔታ", tcopy:"የመከታተያ ሊንኩን ኮፒ ያድርጉ", task:"በቴሌግራም ይጠይቁ", mineT:"ትዕዛዞችዎ፦", upd:"መጨረሻ የተቀየረው", noItems:"እቃዎችዎ እዚህ ይታያሉ። ዋጋውን በሱቁ ላይ እንዳለው ያስገቡ።",
   nextS:["ቀጣይ፦ እቃዎችዎን ገዝተን ባንኮክ ወደሚገኘው WIZ ይመጣሉ።","ቀጣይ፦ አረጋግጠን ለቀጣዩ ሻንጣ እናሽጋቸዋለን።","ቀጣይ፦ እቃዎችዎ ወደ አዲስ አበባ ይበራሉ።","ቀጣይ፦ ለመረከብ ወይም ለማድረስ እናገኝዎታለን።","ትዕዛዝዎ ዝግጁ ነው። ለመረከብ ወይም ለማድረስ @WIZ_MARKET ያናግሩ።"],
   lMarket:"ገበያ", lShop:"ሱቅ", lLink:"የእቃው ሊንክ", lPrice:"በሱቁ ያለው ዋጋ", lQty:"ብዛት", lSize:"ክብደቱ ምን ያህል ነው?", lNote:"መጠንና ቀለም", notePh:"ለምሳሌ፦ M፣ ጥቁር",
-  proofT:"የደረሱ እውነተኛ ትዕዛዞች", catT:"ለማዘዝ ዝግጁ", catD:"WIZ ከይፋዊና ከታመኑ ሱቆች የመረጣቸው። ዋጋው እስከ አዲስ አበባ ማድረሻን ያካትታል።", catAll:"ሁሉንም ይመልከቱ", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ተሽጧል`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ግምገማዎች`, catPhotos:"የገዢዎች ፎቶ አለው", catAddis:"አዲስ አበባ ሱቆች፦ ወደ", tProd:"እቃዎች", catNone:"ተጨማሪ እቃዎች በቅርቡ ይመጣሉ። በመነሻ ገጹ ላይ ማንኛውንም ሊንክ መለጠፍ ይችላሉ።", cAll:"ሁሉም", cDress:"ቀሚሶች", cSet:"ሙሉ ልብሶች", cSleep:"የመኝታ ልብስ", cBeauty:"ውበት", cBag:"ቦርሳዎች", cShoes:"ጫማዎች", cSport:"የስፖርት ልብስ", cBrands:"ብራንዶች", cBrandAll:"ሁሉም ብራንዶች", brandOff:b=>`ይፋዊ የ${b} ሱቅ`, brandD:"ከብራንዱ ይፋዊ ሱቅ ብቻ። ኦሪጅናል ነው።", catBtn:"ይህን እዘዝ", catSeen:"ዋጋ የታየው", catOpen:"በሱቁ ይመልከቱ", promT2:"WIZ ቃል የሚገባው", pr1:"በሊንክዎ ያለውን እቃ ብቻ በትክክል እንገዛለን።", pr2:"ምንም ከመክፈልዎ በፊት የመጨረሻውን ዋጋ ያያሉ።", pr3:"በየደረጃው የእቃዎን እውነተኛ ፎቶ ያገኛሉ።", pr4:"በቴሌግራም @WIZ_MARKET እውነተኛ ሰዎች ይመልሱልዎታል።",
+  revT:"የገዢዎች አስተያየት", rvAsk:"እቃዎ ደርሷል። እንዴት ነበር?", rvStars:"ኮከቦች", rvBody:"አጭር አስተያየት (አማራጭ)", rvName:"ስምዎ (አማራጭ፣ የመጀመሪያ ስም ብቻ)", rvSend:"አስተያየት ላክ", rvPick:"እባክዎ ኮከብ ይምረጡ።", rvWait:"እናመሰግናለን! አስተያየትዎ ካየነው በኋላ ይታያል።", rvDone:"እናመሰግናለን! አስተያየትዎ በገጹ ላይ ይታያል።", rvEdit:"አስተያየቴን ልቀይር", rvAnon:"የWIZ ገዢ", proofT:"የደረሱ እውነተኛ ትዕዛዞች", catT:"ለማዘዝ ዝግጁ", catD:"WIZ ከይፋዊና ከታመኑ ሱቆች የመረጣቸው። ዋጋው እስከ አዲስ አበባ ማድረሻን ያካትታል።", catAll:"ሁሉንም ይመልከቱ", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ተሽጧል`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ግምገማዎች`, catPhotos:"የገዢዎች ፎቶ አለው", catAddis:"አዲስ አበባ ሱቆች፦ ወደ", tProd:"እቃዎች", catNone:"ተጨማሪ እቃዎች በቅርቡ ይመጣሉ። በመነሻ ገጹ ላይ ማንኛውንም ሊንክ መለጠፍ ይችላሉ።", cAll:"ሁሉም", cDress:"ቀሚሶች", cSet:"ሙሉ ልብሶች", cSleep:"የመኝታ ልብስ", cBeauty:"ውበት", cBag:"ቦርሳዎች", cShoes:"ጫማዎች", cSport:"የስፖርት ልብስ", cBrands:"ብራንዶች", cBrandAll:"ሁሉም ብራንዶች", brandOff:b=>`ይፋዊ የ${b} ሱቅ`, brandD:"ከብራንዱ ይፋዊ ሱቅ ብቻ። ኦሪጅናል ነው።", catBtn:"ይህን እዘዝ", catSeen:"ዋጋ የታየው", catOpen:"በሱቁ ይመልከቱ", promT2:"WIZ ቃል የሚገባው", pr1:"በሊንክዎ ያለውን እቃ ብቻ በትክክል እንገዛለን።", pr2:"ምንም ከመክፈልዎ በፊት የመጨረሻውን ዋጋ ያያሉ።", pr3:"በየደረጃው የእቃዎን እውነተኛ ፎቶ ያገኛሉ።", pr4:"በቴሌግራም @WIZ_MARKET እውነተኛ ሰዎች ይመልሱልዎታል።",
   prYou:"እቃውን የሚመርጡት እርስዎ ስለሆኑ WIZ ጥራቱን ቃል መግባት አይችልም። መጀመሪያ የሱቁን አስተያየቶችና የገዢዎች ፎቶ ይመልከቱ።", prChecks:"6ቱን ፈጣን ማረጋገጫዎች ይመልከቱ",
   add:"+ በእጅ አንድ ይጨምሩ", remove:"ያስወግዱ", item:"እቃ",
   tot:"አዲስ አበባ ድረስ", birr:"ብር",
@@ -66,7 +66,7 @@ const T = {
   price:"Final price", copied:"Copied.", copyFail:"Select the text and copy it.", sending:"Sending…", fail:"Not sent. Please try again.",
   openStore:s=>`${s} ↗`, soonList:"Coming soon:", pasteOk:n=>`Added ${n} item${n>1?"s":""}. Now type the price of each.`, pasteNone:"No links found. Paste links that start with https://",
   pasteSoon:l=>`Not open yet: ${l}.`, noRate:c=>`${c} opens soon, so there is no birr price yet. Send your links to @WIZ_MARKET.`, pasteOther:n=>`${n} link${n>1?"s are":" is"} from another shop. Send ${n>1?"them":"it"} to @WIZ_MARKET and we'll tell you if we can take ${n>1?"them":"it"}.`,
-  bag:"Next bag to Addis: orders close", days:(a,b)=>`It reaches Addis about ${a} to ${b} days after the bag leaves.`, whenT:"When will it arrive?", ex:(a,b)=>`Example: a ฿390 dress comes to about ${a} birr, delivered to Addis. Order two and each is about ${b} birr.`, payT:"How to pay", payWait:a=>`Estimate: about ${a} birr. Please wait until we confirm the final price on Telegram before you pay.`, payNow:a=>`Final price to pay: ${a} birr`, payProof:"After you pay, send a screenshot of the payment with your order code to @WIZ_MARKET.", payNone:"We'll send you how to pay on Telegram.", payDone:"We received your payment. Thank you!", refT:"Paid? Type the transaction number here", refPh:"The number in your telebirr or bank message", refB:"Send", refSent:a=>`We got your transaction number ${a}. We'll check it and confirm your payment.`, refChange:"Change number", refShort:"Please type the full number.", items:"items", item1:"item",
+  bag:"Next bag to Addis: orders close", days:(a,b)=>`It reaches Addis about ${a} to ${b} days after the bag leaves.`, whenT:"When will it arrive?", ex:(a,b)=>`Example: a ฿390 dress comes to about ${a} birr, delivered to Addis. Order two and each is about ${b} birr.`, payT:"How to pay", payWait:a=>`Estimate: about ${a} birr. Please wait until we confirm the final price on Telegram before you pay.`, payNow:a=>`Final price to pay: ${a} birr`, payProof:"After you pay, send a screenshot of the payment with your order code to @WIZ_MARKET.", payNone:"We'll send you how to pay on Telegram.", rvAsk:"Your order arrived. How was it?", rvStars:"stars", rvBody:"A short review (optional)", rvName:"Your name (optional, first name only)", rvSend:"Send review", rvPick:"Please pick the stars.", rvWait:"Thank you! Your review shows after we check it.", rvDone:"Thank you! Your review is on the site.", rvEdit:"Change my review", rvAnon:"WIZ buyer", payDone:"We received your payment. Thank you!", refT:"Paid? Type the transaction number here", refPh:"The number in your telebirr or bank message", refB:"Send", refSent:a=>`We got your transaction number ${a}. We'll check it and confirm your payment.`, refChange:"Change number", refShort:"Please type the full number.", items:"items", item1:"item",
   nudgeMore:n=>`Add ${n.need} more item${n.need>1?"s":""} and get ${n.off}% off.`, nudgeEach:e=>`Each item now costs about ${e} birr.`,
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ items: ${t.off}% off`).join(" · ") + (w?` · Shops and resellers ordering ${w}+ items: message @WIZ_MARKET for wholesale prices.`:"")}
 };
@@ -121,6 +121,7 @@ function applyLang(){
   document.querySelectorAll("#lang [data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
   renderMarkets(); renderItems(); renderInfo(); calc();
   if (lastTrack !== null) showTrack(lastTrack);
+  drawReviews();
 }
 $("#lang").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (!b || b.dataset.l === lang) return; lang = b.dataset.l; try { localStorage.setItem("wiz-lang", lang); } catch(e){} applyLang(); });
 
@@ -377,6 +378,33 @@ document.addEventListener("click", e => {
   b.closest(".refok").outerHTML = refBox(lastTrack.code, "");
   const i = document.querySelector("#refin"); if (i) i.focus();
 });
+// Reviews. A buyer can review a delivered order. It shows on Home only after staff approve it on the desk.
+const starLine = n => "★".repeat(n) + "☆".repeat(5 - n);
+function revBox(d, edit){
+  const r = d.review;
+  if (r && !edit) return `<p style="margin:0"><span class="stars" aria-label="${r.stars} ${esc(t("rvStars"))}">${starLine(r.stars)}</span> ${esc(t(r.approved ? "rvDone" : "rvWait"))}</p>${r.approved ? "" : `<button type="button" class="ghost" data-rv-edit>${esc(t("rvEdit"))}</button>`}`;
+  return `<form id="rvf" data-code="${esc(d.code)}"><h2>${esc(t("rvAsk"))}</h2>
+    <div class="starpick" role="radiogroup" aria-label="${esc(t("rvStars"))}">${[1,2,3,4,5].map(n => `<label><input type="radio" name="rvs" value="${n}"${r && r.stars === n ? " checked" : ""}><span aria-hidden="true">★</span><span class="vh">${n} ${esc(t("rvStars"))}</span></label>`).join("")}</div>
+    <textarea id="rvb" maxlength="300" rows="3" aria-label="${esc(t("rvBody"))}" placeholder="${esc(t("rvBody"))}"></textarea>
+    <input id="rvn" maxlength="40" autocomplete="given-name" aria-label="${esc(t("rvName"))}" placeholder="${esc(t("rvName"))}">
+    <p class="err" id="rverr"></p><button class="p" type="submit">${esc(t("rvSend"))}</button></form>`;
+}
+document.addEventListener("submit", async e => {
+  const f = e.target.closest("#rvf"); if (!f) return; e.preventDefault();
+  const stars = +(f.querySelector('input[name="rvs"]:checked') || {}).value || 0, err = f.querySelector("#rverr"), b = f.querySelector("button[type=submit]");
+  if (!stars) { err.textContent = t("rvPick"); return; }
+  b.disabled = true;
+  try { await W.submitReview(f.dataset.code, stars, f.querySelector("#rvb").value.trim(), f.querySelector("#rvn").value.trim()); await track(f.dataset.code); }
+  catch(x) { err.textContent = t("fail"); console.error(x); b.disabled = false; }
+});
+document.addEventListener("click", e => { if (e.target.closest("[data-rv-edit]") && lastTrack) $("#trev").innerHTML = revBox(lastTrack, true); });
+var revList = [];
+async function loadReviews(){ try { revList = await W.reviews(); } catch(e) { console.error(e); } drawReviews(); }
+function drawReviews(){
+  const rs = revList || [];
+  $("#rvrow").innerHTML = rs.slice(0, 12).map(r => `<figure class="rv"><div class="stars" aria-label="${r.stars} ${esc(t("rvStars"))}">${starLine(r.stars)}</div>${r.body ? `<p>${esc(r.body)}</p>` : ""}<figcaption>${esc(r.name || t("rvAnon"))}${(r.shops||[]).length ? " · " + esc(r.shops.map(x => ALIAS[x]||x).join(", ")) : ""}</figcaption></figure>`).join("");
+  $("#revs").classList.toggle("hide", !rs.length);
+}
 const when = ts => { const d = new Date(ts); return isNaN(d) ? "" : d.toLocaleString(lang==="am" ? "am-ET" : "en-GB", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); };
 function showTrack(d){
   lastTrack = d;
@@ -403,6 +431,8 @@ function showTrack(d){
   $("#tpay").innerHTML = d.deposit_paid === false ? payBox(d.final_price, d.estimate, d.code, d.pay_ref) : d.deposit_paid ? `<p style="margin:0">${esc(t("payDone"))}</p>` : "";
   $("#tpay").classList.toggle("hide", d.deposit_paid == null);
   $("#tcopy").dataset.code = d.code;
+  const delivered = d.step === W.STEPS.length - 1;
+  $("#trev").innerHTML = delivered ? revBox(d) : ""; $("#trev").classList.toggle("hide", !delivered);
   // 3. Activity, newest first: the step now, then the done steps, and at the bottom where it ends (Ready in Addis)
   const last = W.STEPS.length - 1, order = [d.step, ...Array.from({length: d.step}, (_, k) => d.step - 1 - k)];
   if (d.step < last) order.push(last);
@@ -479,6 +509,6 @@ $("#toGuide").addEventListener("click", e => { e.preventDefault(); const g = $("
   if (!S || !S.markets) { $("#ferr").textContent = t("fail"); S = {service:700, fee_s:0, fee_m:800, fee_l:2300, bulk:[], partners:[], markets:[{id:"th",name:"Thailand",am:"ታይላንድ",cur:"THB",mult:7.75,delivery:500,open:true,shops:["Lazada","Shopee","Shein","Temu"]}]}; }
   $("#market").innerHTML = ""; renderMarkets();
   items = [];
-  applyLang(); renderMine(); route();
+  applyLang(); renderMine(); route(); loadReviews();
 })();
 }

@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261217b">
+<link rel="stylesheet" href="style.css?v=20261217c">
 <style>
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
 .tabs button{flex:none;font-weight:500}
@@ -33,7 +33,7 @@
 <body>
 <div id="demo" class="demo hide">Demo mode: any email and password signs in, and changes stay in this browser.</div>
 <header><div class="w"><a class="logo" href="index.html">WIZ <b>desk</b></a>
-  <nav><a href="#orders">Orders</a><a href="#settings">Prices and markets</a><a href="index.html">Shop</a><button type="button" id="out" class="hide" style="min-height:40px;padding:6px 12px">Sign out</button></nav>
+  <nav><a href="#orders">Orders</a><a href="#reviews">Reviews</a><a href="#settings">Prices and markets</a><a href="index.html">Shop</a><button type="button" id="out" class="hide" style="min-height:40px;padding:6px 12px">Sign out</button></nav>
 </div></header>
 
 <section class="band" id="login" style="border:0"><div class="w" style="max-width:440px">
@@ -51,6 +51,12 @@
   <div class="row" style="grid-template-columns:minmax(0,1fr) auto;margin-top:12px"><input id="q" placeholder="Search code, name or phone" aria-label="Search orders"><button type="button" id="reload">Refresh</button></div>
   <div class="tabs" id="tabs"></div>
   <div id="list"></div>
+</div></section>
+
+<section class="band" id="reviews"><div class="w" style="max-width:900px">
+  <h2 id="rvhead">Reviews</h2>
+  <p class="small">Buyers can review an order once it is at Ready. A review shows on the shop only after you approve it. Approve honest reviews, good or bad. Delete only spam or rude ones.</p>
+  <div id="rvlist"></div>
 </div></section>
 
 <section class="band" id="settings"><div class="w" style="max-width:900px">
@@ -84,9 +90,9 @@
 </div></section>
 </main>
 
-<script src="config.js?v=20261217b"></script>
+<script src="config.js?v=20261217c"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="db.js?v=20261217b"></script>
-<script src="admin.js?v=20261217b"></script>
+<script src="db.js?v=20261217c"></script>
+<script src="admin.js?v=20261217c"></script>
 </body>
 </html>

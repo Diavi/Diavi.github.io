@@ -31,7 +31,7 @@ let api;
 if (C.SUPABASE_URL && !LIVE) {
   // Settings are filled in but the database library didn't load (bad connection). Never fall back to demo here.
   const fail = async () => { throw new Error("Connection problem. Please try again."); };
-  api = {live:true, sendPayRef:fail, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail};
+  api = {live:true, sendPayRef:fail, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail, submitReview:fail, reviews:async()=>[], allReviews:fail, updateReview:fail, deleteReview:fail};
 } else if (LIVE) {
   const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
   const pub = p => sb.storage.from("photos").getPublicUrl(p).data.publicUrl;
@@ -56,6 +56,12 @@ if (C.SUPABASE_URL && !LIVE) {
     },
     // The buyer types the transaction number of their payment. Only works while the payment isn't confirmed yet.
     async sendPayRef(code, ref){ ok(await sb.rpc("submit_pay_ref", {p_code: code, p_ref: ref})); },
+    // Reviews: a buyer can review only a delivered order. It shows to others only after staff approve it on the desk.
+    async submitReview(code, stars, body, name){ ok(await sb.rpc("submit_review", {p_code: code, p_stars: stars, p_body: body, p_name: name})); },
+    async reviews(){ const r = await sb.rpc("list_reviews"); return r.error ? [] : (r.data || []); },
+    async allReviews(){ return ok(await sb.from("reviews").select("*").order("created_at",{ascending:false}).limit(200)); },
+    async updateReview(id, patch){ ok(await sb.from("reviews").update(patch).eq("id", id)); },
+    async deleteReview(id){ ok(await sb.from("reviews").delete().eq("id", id)); },
     async login(email, password){ ok(await sb.auth.signInWithPassword({email, password})); },
     async logout(){ await sb.auth.signOut(); },
     async me(){ const r = await sb.auth.getSession(); return r.data.session?.user || null; },
@@ -100,9 +106,21 @@ if (C.SUPABASE_URL && !LIVE) {
     async createOrder(o){ const code = newCode(); const now = new Date().toISOString(); st.orders.unshift({...o, code, created_at:now, updated_at:now, step_times:{"0":now}, step:0, final_price:null, deposit_paid:false, note:""}); save(); return code; },
     async track(code){
       const o = st.orders.find(x => x.code === code.trim().toUpperCase()); if (!o) return null;
-      return {code:o.code, market:o.market, estimate:o.estimate, deposit_paid:o.deposit_paid, pay_ref:o.pay_ref||"", items:o.items.map(i=>({shop:i.shop, qty:i.qty})), item_count:o.item_count, created_at:o.created_at, step:o.step, final_price:o.final_price, note:o.note, step_times:o.step_times||{"0":o.created_at}, updated_at:o.updated_at||o.created_at, photos: st.photos.filter(p=>p.code===o.code)};
+      const rv = (st.reviews||[]).find(r => r.code === o.code);
+      return {review: rv ? {stars:rv.stars, approved:rv.approved} : null, code:o.code, market:o.market, estimate:o.estimate, deposit_paid:o.deposit_paid, pay_ref:o.pay_ref||"", items:o.items.map(i=>({shop:i.shop, qty:i.qty})), item_count:o.item_count, created_at:o.created_at, step:o.step, final_price:o.final_price, note:o.note, step_times:o.step_times||{"0":o.created_at}, updated_at:o.updated_at||o.created_at, photos: st.photos.filter(p=>p.code===o.code)};
     },
     async sendPayRef(code, ref){ const o = st.orders.find(x => x.code === code); if (!o || o.deposit_paid) throw new Error("Not allowed"); o.pay_ref = ref; o.updated_at = new Date().toISOString(); save(); },
+    async submitReview(code, stars, body, name){
+      const o = st.orders.find(x => x.code === code); if (!o || o.step !== 4) throw new Error("Not allowed");
+      st.reviews = st.reviews || []; const old = st.reviews.find(r => r.code === code);
+      if (old && old.approved) throw new Error("Already published");
+      const r = {id: old ? old.id : Date.now(), code, stars, body: String(body||"").slice(0,300), name: String(name||"").slice(0,40), approved:false, created_at:new Date().toISOString()};
+      st.reviews = st.reviews.filter(x => x.code !== code).concat(r); save();
+    },
+    async reviews(){ return (st.reviews||[]).filter(r => r.approved).map(r => ({stars:r.stars, body:r.body, name:r.name, created_at:r.created_at, shops:[...new Set((st.orders.find(o=>o.code===r.code)?.items||[]).map(i=>i.shop))]})).reverse(); },
+    async allReviews(){ return (st.reviews||[]).slice().reverse(); },
+    async updateReview(id, patch){ const r = (st.reviews||[]).find(x => x.id === id); if (r) Object.assign(r, patch); save(); },
+    async deleteReview(id){ st.reviews = (st.reviews||[]).filter(x => x.id !== id); save(); },
     async login(){ user = {email:"demo"}; },
     async logout(){ user = null; },
     async me(){ return user; },
@@ -130,13 +148,13 @@ api.price = (s, market, items) => {
     if (!p) continue;
     item += p * q * mult; fee += (+s["fee_" + (it.size || "s")] || 0) * q; n += q;
   }
-  if (!n || !mult) return {item:0, fee:0, delivery:0, service:0, off:0, offPct:0, total:0, half:0, rest:0, n:0, each:0, cur:m.cur};
+  if (!n || !mult) return {item:0, fee:0, delivery:0, service:0, off:0, offPct:0, total:0, n:0, each:0, cur:m.cur};
   const tiers = (s.bulk || []).filter(t => n >= t.min).sort((a,b) => b.min - a.min);
   const offPct = tiers[0] ? +tiers[0].off || 0 : 0;
   const sub = item + fee + (+s.service || 0) + (+m.delivery || 0);
   const off = Math.floor(sub * offPct / 100);
-  const total = api.up50(sub - off), half = api.up50(total / 2);
-  return {item, fee, delivery:+m.delivery || 0, service:+s.service || 0, off, offPct, total, half, rest: total - half, n, each: Math.round(total / n), cur:m.cur};
+  const total = api.up50(sub - off);
+  return {item, fee, delivery:+m.delivery || 0, service:+s.service || 0, off, offPct, total, n, each: Math.round(total / n), cur:m.cur};
 };
 // What the next tier would give, to nudge bigger orders.
 api.nextTier = (s, n) => (s.bulk || []).filter(t => t.min > n).sort((a,b) => a.min - b.min)[0] || null;

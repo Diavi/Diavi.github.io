@@ -334,6 +334,21 @@ nav.tabs a{font-size:12.5px}
 .app .prow figure{margin:0;flex:0 0 150px;scroll-snap-align:start;background:var(--pan);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .app .prow img{display:block;width:150px;height:150px;object-fit:cover;background:var(--soft)}
 .app .prow figcaption{font-size:12.5px;padding:7px 9px;line-height:1.35}
+/* Reviews: approved buyer reviews on Home, and the review form on Track once an order is delivered */
+.app .revs h2{font-size:17px;margin:0 0 8px}
+.app .rvrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin:0 0 14px;scroll-snap-type:x mandatory}
+.app .rv{margin:0;flex:0 0 220px;scroll-snap-align:start;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px}
+.app .rv p{margin:6px 0;font-size:13.5px;line-height:1.4}
+.app .rv figcaption{font-size:12.5px;color:var(--mute)}
+.app .stars{color:#b37f00;letter-spacing:1px}
+.app .starpick{display:flex;gap:2px;margin:8px 0}
+.app .starpick label{display:inline-block;margin:0;font-size:34px;font-weight:400;text-transform:none;line-height:1;color:var(--line);cursor:pointer;padding:4px;position:relative}
+.app .starpick input{position:absolute;opacity:0;width:1px;height:1px}
+.app .starpick label:has(~ label input:checked),.app .starpick label:has(input:checked){color:#e0a100}
+.app .starpick input:focus-visible + span{outline:2px solid var(--acc2);border-radius:6px}
+.app #rvf h2{font-size:17px;margin:0}
+.app #rvf textarea,.app #rvf input#rvn{width:100%;margin:0 0 8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .app .promise h3{margin:0 0 8px;font-size:16px}
 .app .promise ul{list-style:none;margin:0 0 10px;padding:0}
 .app .promise li{display:flex;gap:8px;align-items:flex-start;margin:0 0 7px;font-size:14px}

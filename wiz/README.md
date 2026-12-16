@@ -1,32 +1,31 @@
 # WIZ Market website
 
-Buyer site: index.html. Your private desk: admin.html.
-Without settings in config.js the site runs in demo mode (orders stay in one browser).
+Live shop: https://diavi.github.io/wiz/ . Order desk (staff only): https://diavi.github.io/wiz/admin.html
 
-## Put it online (about 30 minutes, free)
+## What each file does
+- index.html: the shop's screens (Home, Products, Price, Track, My orders).
+- style.css: all the looks: colours, sizes, phone and computer layouts.
+- app.js: what the shop does: prices, the order form, tracking, reviews, English and Amharic words.
+- admin.html and admin.js: the order desk: orders, photos, payments, reviews, prices.
+- db.js: talks to the database (Supabase). Without settings it runs a demo that stays in one browser.
+- config.js: your settings, the Telegram name and the product list (PRODUCTS). Read its top comment before adding items.
+- schema.sql: a record of the database tables and rules.
+- products/: the product photos, 600 pixels wide.
 
-### 1. Database (Supabase)
-1. Go to supabase.com and sign in with your GitHub account.
-2. New project: name it wiz-order, choose a strong database password (keep it private), region Frankfurt (Central EU).
-3. SQL Editor > New query > paste everything in schema.sql > Run.
-4. Authentication > Users > Add user > Create new user: your email and a password, tick "Auto Confirm User".
-5. SQL Editor > New query > run this with your own email:
-   insert into admins select id from auth.users where email = 'YOUR EMAIL';
-6. Authentication > Sign In / Providers: turn off "Allow new users to sign up".
-7. Project Settings > API: copy the Project URL and the anon public key into config.js.
-   Only the anon key goes in config.js. Never the database password or the service_role key.
+## After every change
+Change the number after ?v= in index.html and admin.html (for example v=20261217c), so phones load the new files.
 
-### 2. Website (GitHub Pages)
-1. On github.com: New repository, name it wiz, Public, Create.
-2. "uploading an existing file": drag in every file from this folder (with your edited config.js), then Commit.
-3. Settings > Pages > Branch: main, folder / (root) > Save.
-4. After a minute or two: shop at https://YOUR-NAME.github.io/wiz/ and desk at https://YOUR-NAME.github.io/wiz/admin.html
+## Before launch
+1. Desk > Prices and markets: fill in how buyers pay (and the QR picture), and the next bag date.
+2. config.js: check DELIVERY_DAYS matches how long a bag really takes.
+3. Place one test order end to end: order, set the price, mark paid, move through every step with a photo, leave a review, approve it. Then delete it in Supabase > Table Editor.
+4. Check a few product prices against Addis shops, and re-check Shopee prices (many were a 16 to 24 Dec sale).
+5. Have an Amharic speaker read every screen.
+6. Add a short terms and privacy page: what WIZ does, what it doesn't guarantee, refunds, what we do with phone numbers.
+7. Supabase > Authentication > turn on leaked password protection, and use a strong desk password.
+8. Telegram order alerts: make the bot with @BotFather. The token goes only in Supabase Vault, never in a chat or a file here.
+9. Later: Chapa payments (needs a trade licence and TIN), your own domain, a preview picture for links (og:image), visit counts.
 
-### 3. Test it
-Place a test order on the shop, sign in on the desk, set the price, move it a step, add a photo,
-then track the code on the shop. Delete the test order in Supabase > Table Editor > orders.
-
-### Later
-- Your own address (for example a .com) can be connected in GitHub > Settings > Pages > Custom domain.
-- Before Facebook ads, add a picture for link previews (og:image in index.html).
+## Good to know
 - Free Supabase projects pause after a week with no use; daily orders keep it awake.
+- Product photos are the sellers' own. Keep the link back to the shop, and remove a photo if a seller asks.

@@ -131,3 +131,24 @@ end $$;
 revoke all on function public.submit_pay_ref(text, text) from public;
 grant execute on function public.submit_pay_ref(text, text) to anon, authenticated;
 -- track(p_code) also returns pay_ref.
+
+-- Dec 17: buyer reviews. A buyer can review an order once it reaches Ready (step 4).
+-- A review shows on the shop only after staff approve it on the desk. Buyers never read the table directly.
+create table public.reviews (
+  id bigint generated always as identity primary key,
+  code text not null unique references public.orders(code) on delete cascade,
+  stars smallint not null check (stars between 1 and 5),
+  body text not null default '' check (char_length(body) <= 300),
+  name text not null default '' check (char_length(name) <= 40),
+  approved boolean not null default false,
+  created_at timestamptz not null default now()
+);
+alter table public.reviews enable row level security;
+revoke all on public.reviews from anon;
+create policy reviews_staff_select on public.reviews for select to authenticated using ((select public.is_admin()));
+create policy reviews_staff_update on public.reviews for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+create policy reviews_staff_delete on public.reviews for delete to authenticated using ((select public.is_admin()));
+-- submit_review(code, stars, text, name): only for a delivered order; once approved it is locked.
+-- list_reviews(): approved reviews only, newest 40, with the shops of that order. No phone, no code.
+-- track(p_code) also returns review: {stars, approved}.
+-- The full function bodies are in the live database (Supabase > Database > Functions).

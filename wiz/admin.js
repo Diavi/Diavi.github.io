@@ -8,7 +8,7 @@ async function start(){
   if (!W.live) $("#demo").classList.remove("hide");
   const u = await W.me().catch(() => null);
   $("#login").classList.toggle("hide", !!u); $("#app").classList.toggle("hide", !u); $("#out").classList.toggle("hide", !u);
-  if (u) { await loadSettings(); await load(); }
+  if (u) { await loadSettings(); await load(); await loadReviews(); }
 }
 $("#lf").addEventListener("submit", async e => {
   e.preventDefault(); $("#lerr").textContent = "";
@@ -21,7 +21,34 @@ async function load(){
   try { orders = await W.orders(); } catch(e) { $("#list").innerHTML = `<p class="err">Could not load orders. ${esc(e.message||"")}</p>`; return; }
   render();
 }
-$("#reload").addEventListener("click", load);
+$("#reload").addEventListener("click", () => { load(); loadReviews(); });
+
+// Reviews: new ones wait here until staff approve them. Only approved ones show on the shop.
+let reviews = [];
+async function loadReviews(){
+  try { reviews = await W.allReviews(); } catch(e) { $("#rvlist").innerHTML = `<p class="err">Could not load reviews. ${esc(e.message||"")}</p>`; return; }
+  const waiting = reviews.filter(r => !r.approved).length;
+  $("#rvhead").textContent = waiting ? `Reviews: ${waiting} waiting for you` : "Reviews";
+  $("#rvlist").innerHTML = reviews.length ? reviews.map(r => `<div class="panel" style="margin-top:10px">
+    <div><b>${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</b> · ${esc(r.name || "No name")} · <a href="#" data-find="${esc(r.code)}">${esc(r.code)}</a> · ${esc(new Date(r.created_at).toLocaleDateString("en-GB"))}${r.approved ? ' · <span class="small">On the shop</span>' : ' · <b>Waiting</b>'}</div>
+    ${r.body ? `<p style="margin:6px 0">${esc(r.body)}</p>` : ""}
+    <div class="acts">${r.approved ? `<button type="button" data-rv="hide" data-id="${r.id}">Hide from shop</button>` : `<button type="button" class="p" data-rv="ok" data-id="${r.id}">Approve</button>`}<button type="button" data-rv="del" data-id="${r.id}">Delete</button></div>
+  </div>`).join("") : `<p class="small">No reviews yet.</p>`;
+}
+$("#rvlist").addEventListener("click", async e => {
+  const f = e.target.closest("[data-find]");
+  if (f) { e.preventDefault(); tab = "all"; $("#q").value = f.dataset.find; render(); $("#orders").scrollIntoView(); return; }
+  const b = e.target.closest("button[data-rv]"); if (!b) return;
+  const id = +b.dataset.id;
+  // Delete takes two taps, so a slip of the finger never removes a review.
+  if (b.dataset.rv === "del" && !b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to delete"; return; }
+  b.disabled = true;
+  try {
+    if (b.dataset.rv === "del") await W.deleteReview(id);
+    else await W.updateReview(id, {approved: b.dataset.rv === "ok"});
+  } catch(x) { b.disabled = false; b.insertAdjacentHTML("afterend", ` <span class="err">${esc(x.message || "Failed")}</span>`); return; }
+  loadReviews();
+});
 $("#q").addEventListener("input", render);
 
 function render(){
