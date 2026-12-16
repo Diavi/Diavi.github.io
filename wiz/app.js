@@ -11,7 +11,9 @@ const T = {
   s2:"ዋጋዎ በብር", s3:"የእርስዎ መረጃ",
   pdT:"የዋጋ ዝርዝር ይመልከቱ", sgo:"አሁን ይዘዙ", statusL:"የትዕዛዝ ሁኔታ", tcopy:"የመከታተያ ሊንኩን ኮፒ ያድርጉ", task:"በቴሌግራም ይጠይቁ", mineT:"ትዕዛዞችዎ፦", upd:"መጨረሻ የተቀየረው", noItems:"እቃዎችዎ እዚህ ይታያሉ። ዋጋውን በሱቁ ላይ እንዳለው ያስገቡ።",
   nextS:["ቀጣይ፦ እቃዎችዎን ገዝተን ባንኮክ ወደሚገኘው WIZ ይመጣሉ።","ቀጣይ፦ አረጋግጠን ለቀጣዩ ሻንጣ እናሽጋቸዋለን።","ቀጣይ፦ እቃዎችዎ ወደ አዲስ አበባ ይበራሉ።","ቀጣይ፦ ለመረከብ ወይም ለማድረስ እናገኝዎታለን።","ትዕዛዝዎ ዝግጁ ነው። ለመረከብ ወይም ለማድረስ @WIZ_MARKET ያናግሩ።"],
-  lMarket:"ገበያ", lShop:"ሱቅ", lLink:"የእቃው ሊንክ", lPrice:"በሱቁ ያለው ዋጋ", lQty:"ብዛት", lSize:"የእቃው መጠን",
+  lMarket:"ገበያ", lShop:"ሱቅ", lLink:"የእቃው ሊንክ", lPrice:"በሱቁ ያለው ዋጋ", lQty:"ብዛት", lSize:"ክብደቱ ምን ያህል ነው?", lNote:"መጠንና ቀለም", notePh:"ለምሳሌ፦ M፣ ጥቁር",
+  proofT:"የደረሱ እውነተኛ ትዕዛዞች", catT:"ለማዘዝ ዝግጁ", catD:"WIZ ከይፋዊና ከታመኑ ሱቆች የመረጣቸው። ዋጋው እስከ አዲስ አበባ ማድረሻን ያካትታል።", catAll:"ሁሉንም ይመልከቱ", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ተሽጧል`, catPhotos:"የገዢዎች ፎቶ አለው", catAddis:"አዲስ አበባ ሱቆች፦ ወደ", tProd:"እቃዎች", catNone:"ተጨማሪ እቃዎች በቅርቡ ይመጣሉ። በመነሻ ገጹ ላይ ማንኛውንም ሊንክ መለጠፍ ይችላሉ።", cAll:"ሁሉም", cDress:"ቀሚሶች", cSet:"ሙሉ ልብሶች", cSleep:"የመኝታ ልብስ", cBeauty:"ውበት", cBag:"ቦርሳዎች", catBtn:"ይህን እዘዝ", catSeen:"ዋጋ የታየው", catOpen:"በሱቁ ይመልከቱ", promT2:"WIZ ቃል የሚገባው", pr1:"በሊንክዎ ያለውን እቃ ብቻ በትክክል እንገዛለን።", pr2:"ምንም ከመክፈልዎ በፊት የመጨረሻውን ዋጋ ያያሉ።", pr3:"በየደረጃው የእቃዎን እውነተኛ ፎቶ ያገኛሉ።", pr4:"በቴሌግራም @WIZ_MARKET እውነተኛ ሰዎች ይመልሱልዎታል።",
+  prYou:"እቃውን የሚመርጡት እርስዎ ስለሆኑ WIZ ጥራቱን ቃል መግባት አይችልም። መጀመሪያ የሱቁን አስተያየቶችና የገዢዎች ፎቶ ይመልከቱ።", prChecks:"6ቱን ፈጣን ማረጋገጫዎች ይመልከቱ",
   add:"+ በእጅ አንድ ይጨምሩ", remove:"ያስወግዱ", item:"እቃ",
   tot:"አዲስ አበባ ድረስ", birr:"ብር", d1:"ሲያዙ የሚከፍሉት (50%)", d2:"ሲረከቡ የሚከፍሉት",
   est:"ይህ ግምታዊ ዋጋ ነው። ምንም ከመክፈልዎ በፊት WIZ የመጨረሻውን ዋጋ ያረጋግጥልዎታል።",
@@ -27,17 +29,17 @@ const T = {
   trackT:"ትዕዛዝዎ የት ደረሰ?", trackL:"የትዕዛዝ ኮድዎን ያስገቡ። በየደረጃው የእቃዎ እውነተኛ ፎቶ አለ።", trackB:"ይከታተሉ",
   foot:"ከውጭ ከታመኑ ሱቆች፣ እስከ አዲስ አበባ",
   soon:"በቅርቡ", open:"ክፍት", light:"ቀላል", lightD:"ልብስ፣ ሜካፕ", med:"መካከለኛ", medD:"ጫማ፣ ወፍራም ልብስ", heavy:"ከባድ", heavyD:"ቦርሳ፣ ቡትስ",
-  bItem:"የእቃዎቹ ዋጋ", bServ:"የWIZ አገልግሎት (አንድ ጊዜ)", bDel:"እስከ አዲስ አበባ ማድረሻ (አንድ ጊዜ)", bSize:"መጠንና ክብደት", bOff:"የብዛት ቅናሽ", bEach:"የአንዱ እቃ ዋጋ በአማካይ",
+  bItem:"የእቃዎቹ ዋጋ", bServ:"የWIZ አገልግሎት (አንድ ጊዜ)", bDel:"እስከ አዲስ አበባ ማድረሻ (አንድ ጊዜ)", bSize:"የክብደት ክፍያ", bOff:"የብዛት ቅናሽ", bEach:"የአንዱ እቃ ዋጋ በአማካይ",
   needLink:"ለእያንዳንዱ እቃ ሊንክና ዋጋ ያስገቡ።", needPhone:"ሙሉ ስልክ ቁጥርዎን ያስገቡ።", soonMsg:"ይህ ገበያ በቅርቡ ይከፈታል። ሊንኩን ለ @WIZ_MARKET ይላኩ።",
   notFound:"በዚህ ኮድ ትዕዛዝ አልተገኘም። ኮዱን ደግመው ይመልከቱ።", done:"ተጠናቋል", now:"አሁን", next:"ቀጣይ", noPhoto:"ፎቶ በቅርቡ",
   price:"የመጨረሻ ዋጋ", copied:"ኮፒ ተደርጓል።", copyFail:"ጽሑፉን መርጠው ኮፒ ያድርጉ።", sending:"በመላክ ላይ…", fail:"አልተላከም። እንደገና ይሞክሩ።",
   openStore:s=>`${s} ↗`, soonList:"በቅርቡ፦", pasteOk:n=>`${n} እቃ ተጨምሯል። አሁን የእያንዳንዱን ዋጋ ያስገቡ።`, pasteNone:"ሊንክ አልተገኘም። በhttps:// የሚጀምር ሊንክ ያስገቡ።",
   pasteSoon:l=>`ገና አልተከፈተም፦ ${l}።`, noRate:c=>`${c} በቅርቡ ይከፈታል፤ የብር ዋጋ ገና የለም። ሊንኩን ለ @WIZ_MARKET ይላኩ።`, pasteOther:n=>`${n} ሊንክ ከሌላ ሱቅ ነው። ለ @WIZ_MARKET ይላኩ፤ ልናመጣው እንደምንችል እንነግርዎታለን።`,
-  bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", payT:"ቅድመ ክፍያውን እንዴት እንደሚከፍሉ", payWait:a=>`ቅድመ ክፍያ (50%)፦ ${a} ብር ገደማ። የመጨረሻውን ዋጋ በቴሌግራም እስክናረጋግጥልዎ ድረስ አይክፈሉ።`, payNow:a=>`አሁን የሚከፍሉት ቅድመ ክፍያ፦ ${a} ብር`, payProof:"ከከፈሉ በኋላ የክፍያውን ስክሪንሾት ከትዕዛዝ ኮድዎ ጋር ለ @WIZ_MARKET ይላኩ።", payNone:"የመክፈያ መንገዱን በቴሌግራም እንልክልዎታለን።", payDone:"ቅድመ ክፍያዎ ደርሶናል። እናመሰግናለን!", items:"እቃዎች", item1:"እቃ",
+  bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", days:(a,b)=>`ሻንጣው ከተነሳ በኋላ ከ${a} እስከ ${b} ቀናት ውስጥ አዲስ አበባ ይደርሳል።`, whenT:"መቼ ይደርሳል?", ex:(a,b)=>`ለምሳሌ፦ ฿390 የሆነ ቀሚስ አዲስ አበባ ድረስ ወደ ${a} ብር ይደርሳል። ሁለት ካዘዙ እያንዳንዱ ወደ ${b} ብር።`, payT:"ቅድመ ክፍያውን እንዴት እንደሚከፍሉ", payWait:a=>`ቅድመ ክፍያ (50%)፦ ${a} ብር ገደማ። የመጨረሻውን ዋጋ በቴሌግራም እስክናረጋግጥልዎ ድረስ አይክፈሉ።`, payNow:a=>`አሁን የሚከፍሉት ቅድመ ክፍያ፦ ${a} ብር`, payProof:"ከከፈሉ በኋላ የክፍያውን ስክሪንሾት ከትዕዛዝ ኮድዎ ጋር ለ @WIZ_MARKET ይላኩ።", payNone:"የመክፈያ መንገዱን በቴሌግራም እንልክልዎታለን።", payDone:"ቅድመ ክፍያዎ ደርሶናል። እናመሰግናለን!", items:"እቃዎች", item1:"እቃ",
   nudgeMore:n=>`${n.need} ተጨማሪ እቃ ቢጨምሩ ${n.off}% ቅናሽ ያገኛሉ።`, nudgeEach:e=>`አሁን አንዱ እቃ በአማካይ ${e} ብር ነው።`,
   hBadge:"እስከ ኢትዮጵያ እናደርሳለን", h1b:"ዓለምን ይሸምቱ። በብር ይክፈሉ።", leadb:"ሲያዙ ግማሹን ይከፍላሉ። ቀሪውን እቃው እጅዎ ሲገባ ይከፍላሉ።",
   howT:"እንዴት ይሰራል", h1T:"ሊንኩን ኮፒ ያድርጉ", h1D:"በLazada፣ Shopee፣ Shein ወይም Temu ላይ እቃውን ይክፈቱ፣ Share ይንኩ፣ ከዚያ Copy link ይንኩ።",
-  h2T:"እዚህ ይለጥፉ", h2D:"እስከ አዲስ አበባ ያለውን ሙሉ ዋጋ በብር ያያሉ።", h3T:"ግማሹን ይክፈሉ፣ አዲስ አበባ ይረከቡ", h3D:"ቀሪውን እቃው እጅዎ ሲገባ ይከፍላሉ። በየደረጃው ፎቶ ይደርስዎታል።",
+  h2T:"እዚህ ይለጥፉ", h2D:"እስከ አዲስ አበባ ያለውን ሙሉ ዋጋ በብር ያያሉ።", h3T:"አዲስ አበባ ይረከቡ", h3D:"እኛ ገዝተን አዲስ አበባ እናመጣዋለን። በየደረጃው ፎቶ ይደርስዎታል።",
   pasteNow:"ለጥፍ", pasteHint:"ሳጥኑን ተጭነው ይያዙ፣ ከዚያ Paste ይንኩ።", askT:"ጥያቄ አለዎት? በቴሌግራም ያናግሩን", guideS:"6 ቀላል ማረጋገጫዎች",
   phH:"ትዕዛዝዎን ለማረጋገጥ በዚህ ቁጥር እንደውላለን ወይም በቴሌግራም እንጽፍልዎታለን።", less:"ቀንስ", more:"ጨምር",
   estT:"ዋጋ ያስሉ", pastePh:"የእቃ ሊንኮችን እዚህ ያስገቡ", pasteB2:"ዋጋውን በብር ይመልከቱ", byMkt:"በሀገር ይሸምቱ", mktLink:"ክፍያዎች",
@@ -45,7 +47,7 @@ const T = {
   totL:"ግምታዊ ጠቅላላ ዋጋ፣ አዲስ አበባ ድረስ", estB:"ግምት", brkT:"ዋጋው እንዴት እንደተሰላ", birrU:"ብር", obTot:"ጠቅላላ", obNow:"አሁን የሚከፍሉት", obarN:"ከመክፈልዎ በፊት የመጨረሻውን ዋጋ እናረጋግጥልዎታለን።",
   trT:"ትዕዛዝ መከታተያ", bagL:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ", arrL:"አዲስ አበባ የደረሰው", bagTbc:"ቀኑ በቅርቡ ይገለጻል", actT:"የትዕዛዙ ሂደት", localT:"የአካባቢ ሰዓት", helpT:"በዚህ ትዕዛዝ ላይ እርዳታ ይፈልጋሉ?",
   accT:"ትዕዛዞቼ", myT:"ትዕዛዞችዎ", accL:"የትዕዛዝ ኮዶችዎ በዚህ ስልክ ላይ ተቀምጠዋል። ለመከታተል አንዱን ይንኩ።", accSoon:"በስም መግቢያ ያለው የገዢ መለያ በቅርቡ ይመጣል።", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", tapTrack:"ለመከታተል ይንኩ",
-  deskL:"የሱቅ ባለቤት ነዎት? የትዕዛዝ ዴስኩን ይክፈቱ", tShop:"ሸመታ", tEst:"ዋጋ", tTrack:"መከታተያ", tAcc:"ትዕዛዞቼ", sgo2:"ዋጋዬን አሳዩኝ",
+  deskL:"የሱቅ ባለቤት ነዎት? የትዕዛዝ ዴስኩን ይክፈቱ", tShop:"መነሻ", tEst:"ዋጋ", tTrack:"መከታተያ", tAcc:"ትዕዛዞቼ", sgo2:"ዋጋዬን አሳዩኝ",
   mktOpenL:"አሁን ክፍት ነው። አፑን ይክፈቱ፣ እቃዎችዎን ይምረጡ፣ ሊንካቸውን ኮፒ ያድርጉ።", mktSoonL:"በቅርቡ ይከፈታል። ሊንኩን ለ @WIZ_MARKET ይላኩ፤ ልናመጣው እንደምንችል እንነግርዎታለን።",
   mktApps:n=>`በ${n} ያሉ የሸመታ አፖች`, openApp:n=>`${n} ይክፈቱ`,
   titleS:["ትዕዛዝዎ ደርሶናል።","እቃዎችዎ ባንኮክ ደርሰዋል።","እቃዎችዎ ታሽገዋል።","እቃዎችዎ አዲስ አበባ ደርሰዋል።","ትዕዛዝዎ ዝግጁ ነው።"],
@@ -57,14 +59,14 @@ const T = {
   titleS:["We got your order.","Your items are in Bangkok.","Your items are packed.","Your items are in Addis.","Your order is ready."],
   soon:"Coming soon", open:"Open now", light:"Light", lightD:"Clothes, makeup", med:"Medium", medD:"Shoes, heavy dress", heavy:"Heavy", heavyD:"Bag, boots",
   remove:"Remove", item:"Item", noItems:"Your items show here. Type each price as the shop shows it.", pasteHint:"Tap and hold in the box, then tap Paste.", less:"Less", more:"More", mineT:"Your orders:", upd:"Last updated",
-  nextS:["Next: we buy your items and they travel to WIZ in Bangkok.","Next: we check them and pack them for the next bag to Addis.","Next: your items fly to Addis Ababa.","Next: we contact you to pick up or deliver.","Your order is ready. Message @WIZ_MARKET to pick it up or get it delivered."], lShop:"Shop", lLink:"Product link", lPrice:"Price at the shop", lQty:"Quantity", lSize:"Size",
-  bItem:"Items, bought for you", bServ:"WIZ service (once per order)", bDel:"Delivery to Addis (once per order)", bSize:"Size and weight", bOff:"Bigger order discount", bEach:"Average per item",
+  nextS:["Next: we buy your items and they travel to WIZ in Bangkok.","Next: we check them and pack them for the next bag to Addis.","Next: your items fly to Addis Ababa.","Next: we contact you to pick up or deliver.","Your order is ready. Message @WIZ_MARKET to pick it up or get it delivered."], lShop:"Shop", lLink:"Product link", lPrice:"Price at the shop", lQty:"Quantity", lSize:"How heavy is it?", lNote:"Size and colour", notePh:"e.g. M, black",
+  bItem:"Items, bought for you", bServ:"WIZ service (once per order)", bDel:"Delivery to Addis (once per order)", bSize:"Weight fee", bOff:"Bigger order discount", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} sold`, catPhotos:"Buyer photos in reviews", catAddis:"In Addis shops: about", cAll:"All", cDress:"Dresses", cSet:"Sets", cSleep:"Sleepwear", cBeauty:"Beauty", cBag:"Bags", catBtn:"Order this", catSeen:"Price checked", catOpen:"See it in the shop", bEach:"Average per item",
   needLink:"Add a link and a price for each item.", needPhone:"Add your full phone number.", soonMsg:"This market opens soon. Send the link to @WIZ_MARKET.",
   notFound:"No order found with that code. Check it and try again.", done:"Done", now:"Now", next:"Next", noPhoto:"Photo coming",
   price:"Final price", copied:"Copied.", copyFail:"Select the text and copy it.", sending:"Sending…", fail:"Not sent. Please try again.",
   openStore:s=>`${s} ↗`, soonList:"Coming soon:", pasteOk:n=>`Added ${n} item${n>1?"s":""}. Now type the price of each.`, pasteNone:"No links found. Paste links that start with https://",
   pasteSoon:l=>`Not open yet: ${l}.`, noRate:c=>`${c} opens soon, so there is no birr price yet. Send your links to @WIZ_MARKET.`, pasteOther:n=>`${n} link${n>1?"s are":" is"} from another shop. Send ${n>1?"them":"it"} to @WIZ_MARKET and we'll tell you if we can take ${n>1?"them":"it"}.`,
-  bag:"Next bag to Addis: orders close", payT:"How to pay the deposit", payWait:a=>`Deposit (50%): about ${a} birr. Please wait until we confirm the final price on Telegram before you pay.`, payNow:a=>`Deposit to pay now: ${a} birr`, payProof:"After you pay, send a screenshot of the payment with your order code to @WIZ_MARKET.", payNone:"We'll send you how to pay on Telegram.", payDone:"We received your deposit. Thank you!", items:"items", item1:"item",
+  bag:"Next bag to Addis: orders close", days:(a,b)=>`It reaches Addis about ${a} to ${b} days after the bag leaves.`, whenT:"When will it arrive?", ex:(a,b)=>`Example: a ฿390 dress comes to about ${a} birr, delivered to Addis. Order two and each is about ${b} birr.`, payT:"How to pay the deposit", payWait:a=>`Deposit (50%): about ${a} birr. Please wait until we confirm the final price on Telegram before you pay.`, payNow:a=>`Deposit to pay now: ${a} birr`, payProof:"After you pay, send a screenshot of the payment with your order code to @WIZ_MARKET.", payNone:"We'll send you how to pay on Telegram.", payDone:"We received your deposit. Thank you!", items:"items", item1:"item",
   nudgeMore:n=>`Add ${n.need} more item${n.need>1?"s":""} and get ${n.off}% off.`, nudgeEach:e=>`Each item now costs about ${e} birr.`,
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ items: ${t.off}% off`).join(" · ") + (w?` · Shops and resellers ordering ${w}+ items: message @WIZ_MARKET for wholesale prices.`:"")}
 };
@@ -110,7 +112,7 @@ const D = () => T[lang === "am" ? "am" : "en"];
 const t = k => (lang === "am" ? T.am[k] : (T.en[k] ?? EN[k])) ?? T.en[k] ?? EN[k] ?? k;
 const L = (en, am) => lang === "am" ? am : en;
 let S, items = [], lastTrack = null;
-const newItem = () => ({shop: curMkt().shops[0], link:"", price:"", qty:1, size:"s"});
+const newItem = () => ({shop: curMkt().shops[0], link:"", price:"", qty:1, size:"s", note:""});
 
 function applyLang(){
   document.documentElement.lang = lang === "am" ? "am" : "en";
@@ -156,6 +158,8 @@ function renderItems(){
   $("#items").innerHTML = !items.length ? `<p class="empty">${esc(t("noItems"))}</p>` : items.map((it,i) => `<div class="item" data-i="${i}">
     <div class="ih"><select data-k="shop" aria-label="${esc(t("lShop"))}">${m.shops.map(s=>`<option value="${esc(s)}" ${s===it.shop?"selected":""}>${esc(ALIAS[s]||s)}</option>`).join("")}</select><span class="n">${esc(t("item"))} ${i+1}</span><button type="button" class="x" data-a="rm" aria-label="${esc(t("remove"))}"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <input class="lk" data-k="link" type="url" inputmode="url" placeholder="${esc(t("lLink"))}: https://..." aria-label="${esc(t("lLink"))}" autocomplete="off" value="${esc(it.link)}">
+    <label>${esc(t("lNote"))}</label>
+    <input data-k="note" maxlength="120" placeholder="${esc(t("notePh"))}" aria-label="${esc(t("lNote"))}" autocomplete="off" value="${esc(it.note||"")}">
     <div class="ir">
       <div><label>${esc(t("lPrice"))} (${esc(m.cur)})</label><input data-k="price" type="number" min="0" step="any" inputmode="decimal" value="${esc(it.price)}"></div>
       <div><label>${esc(t("lQty"))}</label><div class="step"><button type="button" data-a="dec" aria-label="${esc(t("less"))}">−</button><input data-k="qty" type="number" min="1" step="1" inputmode="numeric" value="${esc(it.qty)}" aria-label="${esc(t("lQty"))}"><button type="button" data-a="inc" aria-label="${esc(t("more"))}">+</button></div></div>
@@ -186,7 +190,7 @@ $("#pasteB").addEventListener("click", () => {
     if (!st) { other++; continue; }
     if (!st.open || st.market !== cur) { soon.add(ALIAS[st.name] || st.name); continue; }
     if (items.length >= 30) break;
-    items.push({shop: st.name, link: u, price: "", qty: 1, size: "s"}); added++;
+    items.push({shop: st.name, link: u, price: "", qty: 1, size: "s", note: ""}); added++;
   }
   if (added) { msg.push(D.pasteOk(added)); $("#paste").value = ""; }
   if (soon.size) msg.push(D.pasteSoon([...soon].join(", ")));
@@ -219,16 +223,62 @@ $("#add").addEventListener("click", () => {
 });
 $("#market").addEventListener("change", () => { const m = curMkt(); items.forEach(it => { if (!m.shops.includes(it.shop)) it.shop = m.shops[0]; }); renderItems(); calc(); });
 
+// Products: the full list on its own screen (2 a row on phones), and a short sideways row on Home
+let catSel = "all";
+const CATS = [["all","cAll"],["dress","cDress"],["set","cSet"],["sleep","cSleep"],["beauty","cBeauty"],["bag","cBag"]];
+const birrOne = p => W.price(S, p.market || "th", [{price:p.price, qty:1, size:p.size || "s"}]).total;
+function renderCat(){
+  const cat = W.products ? W.products() : [];
+  const have = new Set(cat.map(p => p.cat));
+  const chips = CATS.filter(([k]) => k === "all" || have.has(k));
+  if (!chips.some(([k]) => k === catSel)) catSel = "all";
+  $("#cchips").innerHTML = chips.length > 2 ? chips.map(([k, tk]) => `<button type="button" data-c="${k}" aria-pressed="${k === catSel}">${esc(t(tk))}</button>`).join("") : "";
+  const list = cat.map((p, i) => [p, i]).filter(([p]) => catSel === "all" || p.cat === catSel);
+  $("#cgrid").innerHTML = list.map(([p, i]) => {
+    const seen = p.checked ? new Date(p.checked + "T12:00:00").toLocaleDateString(lang==="am" ? "am-ET" : "en-GB", {day:"numeric", month:"short"}) : "";
+    return `<article class="pc" id="p${i}"><img src="${esc(p.img||"")}" alt="" loading="lazy" width="300" height="300"><div class="pb">
+      <b class="pn">${esc(L(p.en||"", p.am||p.en||""))}</b>
+      <span class="pp">${fmt(birrOne(p))} <small>${esc(t("birr"))}</small></span>
+      ${+p.addis > birrOne(p) ? `<span class="pad">${esc(t("catAddis"))} ${fmt(+p.addis)} ${esc(t("birr"))}</span>` : ""}
+      ${+p.rating || +p.sold ? `<span class="prs">${+p.rating ? `<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc((+p.rating).toFixed(1))}` : ""}${+p.rating && +p.sold ? " · " : ""}${+p.sold ? esc(t("catSold")(+p.sold)) : ""}</span>` : ""}
+      ${p.photos ? `<span class="pph"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("catPhotos"))}</span>` : ""}
+      <span class="pst">${esc(p.seller||p.shop)}</span>
+      ${seen ? `<span class="pck">${esc(t("catSeen"))} ${esc(seen)}</span>` : ""}
+      <button type="button" class="p" data-p="${i}">${esc(t("catBtn"))}</button>
+    </div></article>`;
+  }).join("");
+  $("#cnone").classList.toggle("hide", list.length > 0);
+  $("#crow").innerHTML = cat.slice(0, 8).map((p, i) => `<a class="rc" href="#products" data-p="${i}"><img src="${esc(p.img||"")}" alt="" loading="lazy" width="140" height="140"><span class="pn">${esc(L(p.en||"", p.am||p.en||""))}</span><b>${fmt(birrOne(p))} ${esc(t("birr"))}</b>${+p.rating ? `<span class="prs"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc((+p.rating).toFixed(1))}${+p.sold ? " · " + esc(t("catSold")(+p.sold)) : ""}</span>` : ""}</a>`).join("");
+  $("#cat").classList.toggle("hide", !cat.length);
+  // no items yet: hide the Products tab too, so buyers never see an empty screen
+  document.querySelectorAll('nav.tabs a[data-v="prod"]').forEach(a => a.classList.toggle("hide", !cat.length));
+}
 function renderInfo(){
   // checks and tips
   $("#checks").innerHTML = CHECKS.map((c,i) => { const x = lang==="am" ? c[1] : c[0]; return `<li><span class="num">${i+1}</span><div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div></li>`; }).join("");
   // next bag
-  const bc = S.bag_close ? new Date(S.bag_close + "T23:59:59") : null;
-  if (bc && bc >= new Date()) {
-    const ds = bc.toLocaleDateString(lang==="am" ? "am-ET" : "en-GB", {weekday:"long", day:"numeric", month:"long"});
-    $("#bag").innerHTML = `<b>${esc(t("bag"))} ${esc(ds)}.</b>${S.bag_note ? `<div>${esc(S.bag_note)}</div>` : ""}`;
-    $("#bag").classList.remove("hide");
-  } else $("#bag").classList.add("hide");
+  // Fix 2: when it arrives = next bag date (desk) + days to Addis (config.js). Shown on Shop and Price.
+  const bc = S.bag_close ? new Date(S.bag_close + "T23:59:59") : null, D2 = T[lang==="am"?"am":"en"];
+  const days = (window.WIZ_CONFIG||{}).DELIVERY_DAYS || [];
+  const lines = [];
+  if (bc && bc >= new Date()) lines.push(`<b>${esc(t("bag"))} ${esc(bc.toLocaleDateString(lang==="am" ? "am-ET" : "en-GB", {weekday:"long", day:"numeric", month:"long"}))}.</b>`);
+  if (days.length === 2) lines.push(`<span>${esc(D2.days(days[0], days[1]))}</span>`);
+  if (lines.length && S.bag_note) lines.push(`<span>${esc(S.bag_note)}</span>`);
+  const wh = lines.length ? `<span class="ici"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><div><h3>${esc(t("whenT"))}</h3>${lines.join("")}</div>` : "";
+  ["#bag", "#bag2"].forEach(id => { $(id).innerHTML = wh; $(id).classList.toggle("hide", !wh); });
+  // Fix 3: real orders strip
+  const proof = ((window.WIZ_CONFIG||{}).PROOF || []).filter(p => p && p.img);
+  $("#prow").innerHTML = proof.map(p => `<figure><img src="${esc(p.img)}" alt="" loading="lazy" width="160" height="160"><figcaption>${esc(L(p.en||"", p.am||p.en||""))}</figcaption></figure>`).join("");
+  $("#proof").classList.toggle("hide", !proof.length);
+  // Products list: each card shows the birr price for one, worked out with the same formula as the price screen
+  renderCat();
+  // Fix 5: example price from today's rate and fees
+  const mk = (S.markets||[]).find(m => m.open && +m.mult && m.cur === "THB");
+  if (mk) {
+    const one = W.price(S, mk.id, [{price:390, qty:1, size:"s"}]), two = W.price(S, mk.id, [{price:390, qty:2, size:"s"}]);
+    $("#example").textContent = D2.ex(fmt(one.total), fmt(W.up50(two.total / 2)));
+  }
+  $("#example").classList.toggle("hide", !mk);
   // bulk line
   const tiers = (S.bulk||[]).filter(x => x.min > 1 && x.off > 0).sort((a,b) => a.min - b.min);
   const bl = tiers.length || S.wholesale_min ? T[lang==="am"?"am":"en"].bulk(tiers, S.wholesale_min) : "";
@@ -261,7 +311,7 @@ $("#f").addEventListener("submit", async e => {
   e.preventDefault(); $("#ferr").textContent = "";
   const m = curMkt(), r = calc(), phone = $("#ph").value.trim();
   if (!m.open) { $("#ferr").textContent = t("soonMsg"); return; }
-  const clean = items.map(it => ({shop: it.shop, link: String(it.link||"").trim(), price: +it.price || 0, qty: Math.max(1, Math.floor(+it.qty || 1)), size: it.size}));
+  const clean = items.map(it => ({shop: it.shop, link: String(it.link||"").trim(), price: +it.price || 0, qty: Math.max(1, Math.floor(+it.qty || 1)), size: it.size, note: String(it.note||"").trim().slice(0,120)}));
   if (!clean.length || clean.some(it => !it.link || !it.price)) { $("#ferr").textContent = t("needLink"); return; }
   if (phone.replace(/\D/g,"").length < 9) { $("#ferr").textContent = t("needPhone"); return; }
   const b = $("#send"), bt = b.querySelector("span"); b.disabled = true; bt.textContent = t("sending");
@@ -270,7 +320,7 @@ $("#f").addEventListener("submit", async e => {
     const code = await W.createOrder(o);
     const site = location.href.split("#")[0].split("?")[0];
     $("#dcode").textContent = code;
-    const lines = clean.map((it,i) => `${i+1}. ${ALIAS[it.shop]||it.shop} · ${it.price} ${m.cur} × ${it.qty}\n   ${it.link}`).join("\n");
+    const lines = clean.map((it,i) => `${i+1}. ${ALIAS[it.shop]||it.shop} · ${it.price} ${m.cur} × ${it.qty}${it.note ? ` · ${it.note}` : ""}\n   ${it.link}`).join("\n");
     $("#dmsg").textContent = `WIZ order ${code} (${[...new Set(clean.map(i => ALIAS[i.shop]||i.shop))].join(", ")}, ${r.n} ${t(r.n==1?"item1":"items")})\n${lines}\n${L("Estimate","ግምታዊ ዋጋ")}: ${fmt(r.total)} ${t("birr")} (50%: ${fmt(r.half)})\n${o.name || "-"} · ${phone}\n${L("Track","ይከታተሉ")}: ${site}#${code}`;
     $("#tglink").href = "https://t.me/" + encodeURIComponent(W.tg);
     $("#dtrack").href = "#" + code;
@@ -354,7 +404,7 @@ $("#tf").addEventListener("submit", e => { e.preventDefault(); const c = $("#cod
 
 // The 4 screens. The part of the address after # says which screen shows:
 // #shop, #estimate, #track, #account, or an order code like #WIZ-AB12C (opens Track with that order).
-const VIEWS = {shop:"v-shop", estimate:"v-est", track:"v-track", account:"v-acc"}, TABS = {shop:"shop", estimate:"est", track:"track", account:"acc"};
+const VIEWS = {shop:"v-shop", products:"v-prod", estimate:"v-est", track:"v-track", account:"v-acc"}, TABS = {shop:"shop", products:"prod", estimate:"est", track:"track", account:"acc"};
 let view = "shop";
 const go = v => { if (location.hash === "#" + v) route(); else location.hash = "#" + v; };
 function route(){
@@ -372,6 +422,22 @@ function route(){
   if (code) track(code);
 }
 addEventListener("hashchange", route);
+$("#cchips").addEventListener("click", e => { const b = e.target.closest("button[data-c]"); if (b) { catSel = b.dataset.c; renderCat(); } });
+// A tap on a Home card opens the Products screen at that item
+$("#crow").addEventListener("click", e => { const a = e.target.closest("a[data-p]"); if (!a) return; e.preventDefault(); catSel = "all"; renderCat(); go("products"); setTimeout(() => $("#p" + a.dataset.p)?.scrollIntoView({block:"center"}), 60); });
+// Products: "Order this" puts the item on the order form, then opens the price screen to add size and colour
+$("#cgrid").addEventListener("click", e => {
+  const b = e.target.closest("button[data-p]"); if (!b) return;
+  const p = (W.products ? W.products() : [])[+b.dataset.p]; if (!p) return;
+  if ($("#market").value !== (p.market || "th")) { $("#market").value = p.market || "th"; $("#market").dispatchEvent(new Event("change")); }
+  if (items.length >= 30) return;
+  items = items.filter(it => it.link || it.price);
+  items.push({shop: p.shop, link: p.link || "", price: String(p.price), qty: 1, size: p.size || "s", note: ""});
+  renderItems(); calc(); go("estimate");
+  setTimeout(() => $("#items").querySelectorAll('input[data-k="note"]')[items.length-1]?.focus(), 60);
+});
+// Fix 4: "See the 6 quick checks" opens the checks box and scrolls to it
+$("#toGuide").addEventListener("click", e => { e.preventDefault(); const g = $("#guide"); g.open = true; g.scrollIntoView({behavior:"smooth", block:"start"}); });
 
 (async () => {
   if (!W.live) $("#demo").classList.remove("hide");

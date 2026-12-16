@@ -48,7 +48,7 @@ function card(o){
     <div><span>City</span>${esc(o.city||"-")}</div>
     <div><span>Market</span>${esc(m.name)}</div>
   </div>
-  <ol style="margin:0 0 16px;padding-left:22px">${(o.items||[]).map(it => `<li style="margin-bottom:6px">${esc(it.shop)} · ${esc(it.price)} ${esc(o.currency||m.cur)} × ${esc(it.qty)} · ${esc(sizeName[it.size]||it.size||"")} · <a href="${esc(/^https?:\/\//i.test(it.link)?it.link:"#")}" rel="noopener">Open</a><div class="small" style="overflow-wrap:anywhere">${esc(it.link)}</div></li>`).join("")}</ol>
+  <ol style="margin:0 0 16px;padding-left:22px">${(o.items||[]).map(it => `<li style="margin-bottom:6px">${esc(it.shop)} · ${esc(it.price)} ${esc(o.currency||m.cur)} × ${esc(it.qty)} · ${esc(sizeName[it.size]||it.size||"")}${it.note ? ` · <b>${esc(it.note)}</b>` : ""} · <a href="${esc(/^https?:\/\//i.test(it.link)?it.link:"#")}" rel="noopener">Open</a><div class="small" style="overflow-wrap:anywhere">${esc(it.link)}</div></li>`).join("")}</ol>
   <div class="row">
     <div><label>Final price (birr)</label><input data-f="final_price" type="number" inputmode="numeric" value="${esc(o.final_price ?? "")}" placeholder="${esc(o.estimate)}"></div>
     <div><label>Note the buyer sees</label><input data-f="note" value="${esc(o.note||"")}" placeholder="e.g. Flying on Tuesday's bag"></div>

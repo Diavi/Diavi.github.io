@@ -116,6 +116,8 @@ if (C.SUPABASE_URL && !LIVE) {
 // Shared helpers
 api.market = (s, id) => (s.markets || []).find(m => m.id === id) || s.markets[0];
 api.up50 = n => Math.ceil(n / 50) * 50;
+// Products list. For now it comes from config.js (PRODUCTS). Later it comes from a "products" table that only staff can edit from the desk.
+api.products = () => (C.PRODUCTS || []).filter(p => p && p.active !== false && +p.price > 0 && p.img);
 // One order = one market, many items. Service and delivery are paid once per order, so each item gets cheaper as the order grows.
 api.price = (s, market, items) => {
   const m = api.market(s, market), mult = +m.mult || 0;
