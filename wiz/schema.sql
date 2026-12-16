@@ -116,3 +116,18 @@ end $$;
 drop trigger if exists orders_stamp on public.orders;
 create trigger orders_stamp before insert or update on public.orders for each row execute function public.orders_stamp();
 -- track(p_code) also returns step_times and updated_at (the later of the order and its newest photo).
+
+-- Dec 16: buyers can type the transaction number of their deposit (telebirr or bank).
+-- It is saved on the order. You check it in your app and press Mark paid on the desk.
+alter table public.orders add column if not exists pay_ref text not null default '' check (char_length(pay_ref) <= 40);
+create or replace function public.submit_pay_ref(p_code text, p_ref text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if char_length(trim(coalesce(p_ref,''))) not between 4 and 40 then raise exception 'bad number'; end if;
+  update public.orders set pay_ref = trim(p_ref)
+   where code = upper(trim(p_code)) and deposit_paid = false and final_price is not null;
+  if not found then raise exception 'order not open for payment'; end if;
+end $$;
+revoke all on function public.submit_pay_ref(text, text) from public;
+grant execute on function public.submit_pay_ref(text, text) to anon, authenticated;
+-- track(p_code) also returns pay_ref.

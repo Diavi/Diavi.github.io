@@ -35,7 +35,7 @@ const T = {
   price:"የመጨረሻ ዋጋ", copied:"ኮፒ ተደርጓል።", copyFail:"ጽሑፉን መርጠው ኮፒ ያድርጉ።", sending:"በመላክ ላይ…", fail:"አልተላከም። እንደገና ይሞክሩ።",
   openStore:s=>`${s} ↗`, soonList:"በቅርቡ፦", pasteOk:n=>`${n} እቃ ተጨምሯል። አሁን የእያንዳንዱን ዋጋ ያስገቡ።`, pasteNone:"ሊንክ አልተገኘም። በhttps:// የሚጀምር ሊንክ ያስገቡ።",
   pasteSoon:l=>`ገና አልተከፈተም፦ ${l}።`, noRate:c=>`${c} በቅርቡ ይከፈታል፤ የብር ዋጋ ገና የለም። ሊንኩን ለ @WIZ_MARKET ይላኩ።`, pasteOther:n=>`${n} ሊንክ ከሌላ ሱቅ ነው። ለ @WIZ_MARKET ይላኩ፤ ልናመጣው እንደምንችል እንነግርዎታለን።`,
-  bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", days:(a,b)=>`ሻንጣው ከተነሳ በኋላ ከ${a} እስከ ${b} ቀናት ውስጥ አዲስ አበባ ይደርሳል።`, whenT:"መቼ ይደርሳል?", ex:(a,b)=>`ለምሳሌ፦ ฿390 የሆነ ቀሚስ አዲስ አበባ ድረስ ወደ ${a} ብር ይደርሳል። ሁለት ካዘዙ እያንዳንዱ ወደ ${b} ብር።`, payT:"ቅድመ ክፍያውን እንዴት እንደሚከፍሉ", payWait:a=>`ቅድመ ክፍያ (50%)፦ ${a} ብር ገደማ። የመጨረሻውን ዋጋ በቴሌግራም እስክናረጋግጥልዎ ድረስ አይክፈሉ።`, payNow:a=>`አሁን የሚከፍሉት ቅድመ ክፍያ፦ ${a} ብር`, payProof:"ከከፈሉ በኋላ የክፍያውን ስክሪንሾት ከትዕዛዝ ኮድዎ ጋር ለ @WIZ_MARKET ይላኩ።", payNone:"የመክፈያ መንገዱን በቴሌግራም እንልክልዎታለን።", payDone:"ቅድመ ክፍያዎ ደርሶናል። እናመሰግናለን!", items:"እቃዎች", item1:"እቃ",
+  bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", days:(a,b)=>`ሻንጣው ከተነሳ በኋላ ከ${a} እስከ ${b} ቀናት ውስጥ አዲስ አበባ ይደርሳል።`, whenT:"መቼ ይደርሳል?", ex:(a,b)=>`ለምሳሌ፦ ฿390 የሆነ ቀሚስ አዲስ አበባ ድረስ ወደ ${a} ብር ይደርሳል። ሁለት ካዘዙ እያንዳንዱ ወደ ${b} ብር።`, payT:"ቅድመ ክፍያውን እንዴት እንደሚከፍሉ", payWait:a=>`ቅድመ ክፍያ (50%)፦ ${a} ብር ገደማ። የመጨረሻውን ዋጋ በቴሌግራም እስክናረጋግጥልዎ ድረስ አይክፈሉ።`, payNow:a=>`አሁን የሚከፍሉት ቅድመ ክፍያ፦ ${a} ብር`, payProof:"ከከፈሉ በኋላ የክፍያውን ስክሪንሾት ከትዕዛዝ ኮድዎ ጋር ለ @WIZ_MARKET ይላኩ።", payNone:"የመክፈያ መንገዱን በቴሌግራም እንልክልዎታለን።", payDone:"ቅድመ ክፍያዎ ደርሶናል። እናመሰግናለን!", refT:"ከፍለዋል? የክፍያውን ቁጥር (Transaction ID) እዚህ ያስገቡ", refPh:"ለምሳሌ ከቴሌብር ወይም ከባንክ መልዕክት የመጣው ቁጥር", refB:"ላክ", refSent:a=>`የክፍያ ቁጥርዎ ${a} ደርሶናል። አረጋግጠን ቅድመ ክፍያውን እናፀድቃለን።`, refChange:"ቁጥሩን ይቀይሩ", refShort:"እባክዎ ሙሉውን ቁጥር ያስገቡ።", items:"እቃዎች", item1:"እቃ",
   nudgeMore:n=>`${n.need} ተጨማሪ እቃ ቢጨምሩ ${n.off}% ቅናሽ ያገኛሉ።`, nudgeEach:e=>`አሁን አንዱ እቃ በአማካይ ${e} ብር ነው።`,
   hBadge:"እስከ ኢትዮጵያ እናደርሳለን", h1b:"ዓለምን ይሸምቱ። በብር ይክፈሉ።", leadb:"ሲያዙ ግማሹን ይከፍላሉ። ቀሪውን እቃው እጅዎ ሲገባ ይከፍላሉ።",
   howT:"እንዴት ይሰራል", h1T:"ሊንኩን ኮፒ ያድርጉ", h1D:"በLazada፣ Shopee፣ Shein ወይም Temu ላይ እቃውን ይክፈቱ፣ Share ይንኩ፣ ከዚያ Copy link ይንኩ።",
@@ -66,7 +66,7 @@ const T = {
   price:"Final price", copied:"Copied.", copyFail:"Select the text and copy it.", sending:"Sending…", fail:"Not sent. Please try again.",
   openStore:s=>`${s} ↗`, soonList:"Coming soon:", pasteOk:n=>`Added ${n} item${n>1?"s":""}. Now type the price of each.`, pasteNone:"No links found. Paste links that start with https://",
   pasteSoon:l=>`Not open yet: ${l}.`, noRate:c=>`${c} opens soon, so there is no birr price yet. Send your links to @WIZ_MARKET.`, pasteOther:n=>`${n} link${n>1?"s are":" is"} from another shop. Send ${n>1?"them":"it"} to @WIZ_MARKET and we'll tell you if we can take ${n>1?"them":"it"}.`,
-  bag:"Next bag to Addis: orders close", days:(a,b)=>`It reaches Addis about ${a} to ${b} days after the bag leaves.`, whenT:"When will it arrive?", ex:(a,b)=>`Example: a ฿390 dress comes to about ${a} birr, delivered to Addis. Order two and each is about ${b} birr.`, payT:"How to pay the deposit", payWait:a=>`Deposit (50%): about ${a} birr. Please wait until we confirm the final price on Telegram before you pay.`, payNow:a=>`Deposit to pay now: ${a} birr`, payProof:"After you pay, send a screenshot of the payment with your order code to @WIZ_MARKET.", payNone:"We'll send you how to pay on Telegram.", payDone:"We received your deposit. Thank you!", items:"items", item1:"item",
+  bag:"Next bag to Addis: orders close", days:(a,b)=>`It reaches Addis about ${a} to ${b} days after the bag leaves.`, whenT:"When will it arrive?", ex:(a,b)=>`Example: a ฿390 dress comes to about ${a} birr, delivered to Addis. Order two and each is about ${b} birr.`, payT:"How to pay the deposit", payWait:a=>`Deposit (50%): about ${a} birr. Please wait until we confirm the final price on Telegram before you pay.`, payNow:a=>`Deposit to pay now: ${a} birr`, payProof:"After you pay, send a screenshot of the payment with your order code to @WIZ_MARKET.", payNone:"We'll send you how to pay on Telegram.", payDone:"We received your deposit. Thank you!", refT:"Paid? Type the transaction number here", refPh:"The number in your telebirr or bank message", refB:"Send", refSent:a=>`We got your transaction number ${a}. We'll check it and confirm your deposit.`, refChange:"Change number", refShort:"Please type the full number.", items:"items", item1:"item",
   nudgeMore:n=>`Add ${n.need} more item${n.need>1?"s":""} and get ${n.off}% off.`, nudgeEach:e=>`Each item now costs about ${e} birr.`,
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ items: ${t.off}% off`).join(" · ") + (w?` · Shops and resellers ordering ${w}+ items: message @WIZ_MARKET for wholesale prices.`:"")}
 };
@@ -336,14 +336,38 @@ $("#cp").addEventListener("click", () => {
 });
 
 // How to pay: the amount, the account details and the QR picture from the desk.
-function payBox(final, estimate){
+function payBox(final, estimate, code, ref){
   const D = T[lang==="am"?"am":"en"];
   const amt = final ? `<p style="margin:0 0 8px"><b>${esc(D.payNow(fmt(W.up50(final/2))))}</b></p>` : `<p class="small" style="margin:0 0 8px;font-size:15px">${esc(D.payWait(fmt(W.up50((estimate||0)/2))))}</p>`;
   const has = S.pay_info || S.pay_qr;
   return `<h3>${esc(t("payT"))}</h3>${amt}${S.pay_info ? `<div style="white-space:pre-wrap;font-weight:600">${esc(S.pay_info)}</div>` : ""}`
     + (S.pay_qr ? `<img src="${esc(W.fileUrl(S.pay_qr))}" alt="QR" style="width:200px;max-width:100%;background:#fff;border-radius:10px;padding:8px;margin-top:10px;display:block">` : "")
-    + `<p class="small" style="margin:10px 0 0">${esc(has ? t("payProof") : t("payNone"))}</p>`;
+    + `<p class="small" style="margin:10px 0 0">${esc(has ? t("payProof") : t("payNone"))}</p>`
+    + (final && code ? refBox(code, ref) : "");
 }
+// The box where buyers type the transaction number after they pay. It goes to the order, and you check it on the desk.
+function refBox(code, ref){
+  const D = T[lang==="am"?"am":"en"];
+  if (ref) return `<div class="refok"><p style="margin:0">${esc(D.refSent(ref))}</p><button type="button" class="ghost" data-ref-edit>${esc(t("refChange"))}</button></div>`;
+  return `<form class="reff" data-code="${esc(code)}"><label for="refin">${esc(t("refT"))}</label>`
+    + `<div class="refrow"><input id="refin" name="ref" maxlength="40" autocomplete="off" placeholder="${esc(t("refPh"))}"><button type="submit" class="p">${esc(t("refB"))}</button></div>`
+    + `<p class="err" data-referr></p></form>`;
+}
+document.addEventListener("submit", async e => {
+  const f = e.target.closest("form.reff"); if (!f) return;
+  e.preventDefault();
+  const ref = f.ref.value.trim().replace(/\s+/g, " "), err = f.querySelector("[data-referr]"), b = f.querySelector("button");
+  err.textContent = "";
+  if (ref.replace(/\W/g, "").length < 6) { err.textContent = t("refShort"); return; }
+  b.disabled = true;
+  try { await W.sendPayRef(f.dataset.code, ref); await track(f.dataset.code); }
+  catch(x) { err.textContent = t("fail"); console.error(x); b.disabled = false; }
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ref-edit]"); if (!b || !lastTrack) return;
+  b.closest(".refok").outerHTML = refBox(lastTrack.code, "");
+  const i = document.querySelector("#refin"); if (i) i.focus();
+});
 const when = ts => { const d = new Date(ts); return isNaN(d) ? "" : d.toLocaleString(lang==="am" ? "am-ET" : "en-GB", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); };
 function showTrack(d){
   lastTrack = d;
@@ -367,7 +391,7 @@ function showTrack(d){
   $("#tnext").textContent = t("nextS")[d.step] || "";
   $("#tupd").textContent = d.updated_at ? `${t("upd")}: ${when(d.updated_at)}` : "";
   $("#tnote").textContent = d.note || ""; $("#tnote").classList.toggle("hide", !d.note);
-  $("#tpay").innerHTML = d.deposit_paid === false ? payBox(d.final_price, d.estimate) : d.deposit_paid ? `<p style="margin:0">${esc(t("payDone"))}</p>` : "";
+  $("#tpay").innerHTML = d.deposit_paid === false ? payBox(d.final_price, d.estimate, d.code, d.pay_ref) : d.deposit_paid ? `<p style="margin:0">${esc(t("payDone"))}</p>` : "";
   $("#tpay").classList.toggle("hide", d.deposit_paid == null);
   $("#tcopy").dataset.code = d.code;
   // 3. Activity, newest first: the step now, then the done steps, and at the bottom where it ends (Ready in Addis)

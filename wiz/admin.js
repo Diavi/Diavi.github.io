@@ -32,7 +32,7 @@ function render(){
   $("#tabs").innerHTML = T.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${k===tab}">${esc(l)}</button>`).join("");
   const q = $("#q").value.trim().toLowerCase();
   const show = orders.filter(o => (tab === "all" || String(o.step) === tab) &&
-    (!q || [o.code, o.name, o.phone, ...(o.items||[]).map(i=>i.link)].some(v => String(v||"").toLowerCase().includes(q))));
+    (!q || [o.code, o.name, o.phone, o.pay_ref, ...(o.items||[]).map(i=>i.link)].some(v => String(v||"").toLowerCase().includes(q))));
   $("#list").innerHTML = show.length ? show.map(card).join("") : `<p class="small" style="margin-top:14px">No orders here yet.</p>`;
 }
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.k; render(); } });
@@ -41,7 +41,7 @@ function card(o){
   const m = W.market(S, o.market), st = W.STEPS[o.step], d = new Date(o.created_at);
   const photos = o.photos.filter(p => p.step === o.step);
   return `<details class="panel ord" data-c="${esc(o.code)}" ${open.has(o.code)?"open":""}>
-  <summary><div><b>${esc(o.code)}</b> · ${esc(o.name||"No name")} · ${esc(o.item_count)} item${o.item_count==1?"":"s"}<div class="small">${d.toLocaleDateString()} · estimate ${fmt(o.estimate)} birr${o.final_price?` · final ${fmt(o.final_price)}`:""}${o.deposit_paid?" · deposit paid":""}</div></div>
+  <summary><div><b>${esc(o.code)}</b> · ${esc(o.name||"No name")} · ${esc(o.item_count)} item${o.item_count==1?"":"s"}<div class="small">${d.toLocaleDateString()} · estimate ${fmt(o.estimate)} birr${o.final_price?` · final ${fmt(o.final_price)}`:""}${o.deposit_paid?" · deposit paid":o.pay_ref?" · <b>paid? check number</b>":""}</div></div>
   <span class="pill s${o.step}">${esc(st.en[0])}</span></summary>
   <div class="kv">
     <div><span>Phone</span><a href="tel:${esc(o.phone)}">${esc(o.phone||"-")}</a> ${esc(o.phone||"")}</div>
@@ -53,6 +53,8 @@ function card(o){
     <div><label>Final price (birr)</label><input data-f="final_price" type="number" inputmode="numeric" value="${esc(o.final_price ?? "")}" placeholder="${esc(o.estimate)}"></div>
     <div><label>Note the buyer sees</label><input data-f="note" value="${esc(o.note||"")}" placeholder="e.g. Flying on Tuesday's bag"></div>
   </div>
+  ${o.pay_ref ? `<div class="kv"><div><span>Transaction no.</span><b style="overflow-wrap:anywhere">${esc(o.pay_ref)}</b></div></div>` : ""}
+  ${o.pay_ref && !o.deposit_paid ? `<p class="small" style="margin:0 0 8px">The buyer says they paid. Find this number in your telebirr or bank app, check the amount, then press Mark paid.</p><div class="acts" style="margin:0 0 12px"><button type="button" class="p" data-a="paid">Mark paid</button></div>` : ""}
   <label class="chk"><input data-f="deposit_paid" type="checkbox" ${o.deposit_paid?"checked":""}> Deposit received</label>
   <div class="acts" style="margin:8px 0 18px"><button type="button" data-a="save">Save</button><span class="small" data-ok></span></div>
   <div class="stepper"><button type="button" data-a="back" ${o.step===0?"disabled":""}>Back</button>
@@ -83,6 +85,7 @@ $("#list").addEventListener("click", async e => {
       await W.updateOrder(code, {final_price: fp === "" ? null : Math.round(+fp), note: box.querySelector('[data-f="note"]').value.trim(), deposit_paid: box.querySelector('[data-f="deposit_paid"]').checked});
       await load(); return;
     }
+    if (a === "paid") { await W.updateOrder(code, {deposit_paid: true}); await load(); return; }
     if (a === "next" || a === "back") { await W.updateOrder(code, {step: o.step + (a === "next" ? 1 : -1)}); await load(); return; }
     if (a === "delp") { const p = o.photos.find(x => String(x.id) === b.dataset.id); if (p) await W.deletePhoto(p); await load(); return; }
     if (a === "msg") {

@@ -378,3 +378,12 @@ nav.tabs a{font-size:12.5px}
 .app .pph .ic{width:14px;height:14px}
 .app .pad{color:var(--ink)}
 .app .rc .prs{padding:0 9px 9px;margin-top:-6px}
+
+/* Transaction number box under "How to pay" */
+.reff{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.reff label{display:block;font-weight:700;margin-bottom:6px}
+.refrow{display:flex;gap:8px}
+.refrow input{flex:1;min-width:0}
+.refrow button{flex:none;min-height:46px;padding:0 18px}
+.refok{margin-top:14px;padding:12px;border-radius:12px;background:var(--chip)}
+.refok button{margin-top:8px;min-height:40px}

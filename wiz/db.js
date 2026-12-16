@@ -31,7 +31,7 @@ let api;
 if (C.SUPABASE_URL && !LIVE) {
   // Settings are filled in but the database library didn't load (bad connection). Never fall back to demo here.
   const fail = async () => { throw new Error("Connection problem. Please try again."); };
-  api = {live:true, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail};
+  api = {live:true, sendPayRef:fail, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail};
 } else if (LIVE) {
   const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
   const pub = p => sb.storage.from("photos").getPublicUrl(p).data.publicUrl;
@@ -54,6 +54,8 @@ if (C.SUPABASE_URL && !LIVE) {
       d.photos = (d.photos||[]).map(p => ({...p, url: pub(p.path)}));
       return d;
     },
+    // The buyer types the transaction number of their deposit. Only works while the deposit isn't confirmed yet.
+    async sendPayRef(code, ref){ ok(await sb.rpc("submit_pay_ref", {p_code: code, p_ref: ref})); },
     async login(email, password){ ok(await sb.auth.signInWithPassword({email, password})); },
     async logout(){ await sb.auth.signOut(); },
     async me(){ const r = await sb.auth.getSession(); return r.data.session?.user || null; },
@@ -98,8 +100,9 @@ if (C.SUPABASE_URL && !LIVE) {
     async createOrder(o){ const code = newCode(); const now = new Date().toISOString(); st.orders.unshift({...o, code, created_at:now, updated_at:now, step_times:{"0":now}, step:0, final_price:null, deposit_paid:false, note:""}); save(); return code; },
     async track(code){
       const o = st.orders.find(x => x.code === code.trim().toUpperCase()); if (!o) return null;
-      return {code:o.code, market:o.market, estimate:o.estimate, deposit_paid:o.deposit_paid, items:o.items.map(i=>({shop:i.shop, qty:i.qty})), item_count:o.item_count, created_at:o.created_at, step:o.step, final_price:o.final_price, note:o.note, step_times:o.step_times||{"0":o.created_at}, updated_at:o.updated_at||o.created_at, photos: st.photos.filter(p=>p.code===o.code)};
+      return {code:o.code, market:o.market, estimate:o.estimate, deposit_paid:o.deposit_paid, pay_ref:o.pay_ref||"", items:o.items.map(i=>({shop:i.shop, qty:i.qty})), item_count:o.item_count, created_at:o.created_at, step:o.step, final_price:o.final_price, note:o.note, step_times:o.step_times||{"0":o.created_at}, updated_at:o.updated_at||o.created_at, photos: st.photos.filter(p=>p.code===o.code)};
     },
+    async sendPayRef(code, ref){ const o = st.orders.find(x => x.code === code); if (!o || o.deposit_paid) throw new Error("Not allowed"); o.pay_ref = ref; o.updated_at = new Date().toISOString(); save(); },
     async login(){ user = {email:"demo"}; },
     async logout(){ user = null; },
     async me(){ return user; },
