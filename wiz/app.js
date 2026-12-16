@@ -12,7 +12,7 @@ const T = {
   pdT:"የዋጋ ዝርዝር ይመልከቱ", sgo:"አሁን ይዘዙ", statusL:"የትዕዛዝ ሁኔታ", tcopy:"የመከታተያ ሊንኩን ኮፒ ያድርጉ", task:"በቴሌግራም ይጠይቁ", mineT:"ትዕዛዞችዎ፦", upd:"መጨረሻ የተቀየረው", noItems:"እቃዎችዎ እዚህ ይታያሉ። ዋጋውን በሱቁ ላይ እንዳለው ያስገቡ።",
   nextS:["ቀጣይ፦ እቃዎችዎን ገዝተን ባንኮክ ወደሚገኘው WIZ ይመጣሉ።","ቀጣይ፦ አረጋግጠን ለቀጣዩ ሻንጣ እናሽጋቸዋለን።","ቀጣይ፦ እቃዎችዎ ወደ አዲስ አበባ ይበራሉ።","ቀጣይ፦ ለመረከብ ወይም ለማድረስ እናገኝዎታለን።","ትዕዛዝዎ ዝግጁ ነው። ለመረከብ ወይም ለማድረስ @WIZ_MARKET ያናግሩ።"],
   lMarket:"ገበያ", lShop:"ሱቅ", lLink:"የእቃው ሊንክ", lPrice:"በሱቁ ያለው ዋጋ", lQty:"ብዛት", lSize:"ክብደቱ ምን ያህል ነው?", lNote:"መጠንና ቀለም", notePh:"ለምሳሌ፦ M፣ ጥቁር",
-  proofT:"የደረሱ እውነተኛ ትዕዛዞች", catT:"ለማዘዝ ዝግጁ", catD:"WIZ ከይፋዊና ከታመኑ ሱቆች የመረጣቸው። ዋጋው እስከ አዲስ አበባ ማድረሻን ያካትታል።", catAll:"ሁሉንም ይመልከቱ", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ተሽጧል`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ግምገማዎች`, catPhotos:"የገዢዎች ፎቶ አለው", catAddis:"አዲስ አበባ ሱቆች፦ ወደ", tProd:"እቃዎች", catNone:"ተጨማሪ እቃዎች በቅርቡ ይመጣሉ። በመነሻ ገጹ ላይ ማንኛውንም ሊንክ መለጠፍ ይችላሉ።", cAll:"ሁሉም", cDress:"ቀሚሶች", cSet:"ሙሉ ልብሶች", cSleep:"የመኝታ ልብስ", cBeauty:"ውበት", cBag:"ቦርሳዎች", catBtn:"ይህን እዘዝ", catSeen:"ዋጋ የታየው", catOpen:"በሱቁ ይመልከቱ", promT2:"WIZ ቃል የሚገባው", pr1:"በሊንክዎ ያለውን እቃ ብቻ በትክክል እንገዛለን።", pr2:"ምንም ከመክፈልዎ በፊት የመጨረሻውን ዋጋ ያያሉ።", pr3:"በየደረጃው የእቃዎን እውነተኛ ፎቶ ያገኛሉ።", pr4:"በቴሌግራም @WIZ_MARKET እውነተኛ ሰዎች ይመልሱልዎታል።",
+  proofT:"የደረሱ እውነተኛ ትዕዛዞች", catT:"ለማዘዝ ዝግጁ", catD:"WIZ ከይፋዊና ከታመኑ ሱቆች የመረጣቸው። ዋጋው እስከ አዲስ አበባ ማድረሻን ያካትታል።", catAll:"ሁሉንም ይመልከቱ", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ተሽጧል`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ግምገማዎች`, catPhotos:"የገዢዎች ፎቶ አለው", catAddis:"አዲስ አበባ ሱቆች፦ ወደ", tProd:"እቃዎች", catNone:"ተጨማሪ እቃዎች በቅርቡ ይመጣሉ። በመነሻ ገጹ ላይ ማንኛውንም ሊንክ መለጠፍ ይችላሉ።", cAll:"ሁሉም", cDress:"ቀሚሶች", cSet:"ሙሉ ልብሶች", cSleep:"የመኝታ ልብስ", cBeauty:"ውበት", cBag:"ቦርሳዎች", cShoes:"ጫማዎች", cSport:"የስፖርት ልብስ", cBrands:"ብራንዶች", cBrandAll:"ሁሉም ብራንዶች", brandOff:b=>`ይፋዊ የ${b} ሱቅ`, brandD:"ከብራንዱ ይፋዊ ሱቅ ብቻ። ኦሪጅናል ነው።", catBtn:"ይህን እዘዝ", catSeen:"ዋጋ የታየው", catOpen:"በሱቁ ይመልከቱ", promT2:"WIZ ቃል የሚገባው", pr1:"በሊንክዎ ያለውን እቃ ብቻ በትክክል እንገዛለን።", pr2:"ምንም ከመክፈልዎ በፊት የመጨረሻውን ዋጋ ያያሉ።", pr3:"በየደረጃው የእቃዎን እውነተኛ ፎቶ ያገኛሉ።", pr4:"በቴሌግራም @WIZ_MARKET እውነተኛ ሰዎች ይመልሱልዎታል።",
   prYou:"እቃውን የሚመርጡት እርስዎ ስለሆኑ WIZ ጥራቱን ቃል መግባት አይችልም። መጀመሪያ የሱቁን አስተያየቶችና የገዢዎች ፎቶ ይመልከቱ።", prChecks:"6ቱን ፈጣን ማረጋገጫዎች ይመልከቱ",
   add:"+ በእጅ አንድ ይጨምሩ", remove:"ያስወግዱ", item:"እቃ",
   tot:"አዲስ አበባ ድረስ", birr:"ብር",
@@ -60,7 +60,7 @@ const T = {
   soon:"Coming soon", open:"Open now", light:"Light", lightD:"Clothes, makeup", med:"Medium", medD:"Shoes, heavy dress", heavy:"Heavy", heavyD:"Bag, boots",
   remove:"Remove", item:"Item", noItems:"Your items show here. Type each price as the shop shows it.", pasteHint:"Tap and hold in the box, then tap Paste.", less:"Less", more:"More", mineT:"Your orders:", upd:"Last updated",
   nextS:["Next: we buy your items and they travel to WIZ in Bangkok.","Next: we check them and pack them for the next bag to Addis.","Next: your items fly to Addis Ababa.","Next: we contact you to pick up or deliver.","Your order is ready. Message @WIZ_MARKET to pick it up or get it delivered."], lShop:"Shop", lLink:"Product link", lPrice:"Price at the shop", lQty:"Quantity", lSize:"How heavy is it?", lNote:"Size and colour", notePh:"e.g. M, black",
-  bItem:"Items, bought for you", bServ:"WIZ service (once per order)", bDel:"Delivery to Addis (once per order)", bSize:"Weight fee", bOff:"Bigger order discount", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} sold`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} reviews`, catPhotos:"Buyer photos in reviews", catAddis:"In Addis shops: about", cAll:"All", cDress:"Dresses", cSet:"Sets", cSleep:"Sleepwear", cBeauty:"Beauty", cBag:"Bags", catBtn:"Order this", catSeen:"Price checked", catOpen:"See it in the shop", bEach:"Average per item",
+  bItem:"Items, bought for you", bServ:"WIZ service (once per order)", bDel:"Delivery to Addis (once per order)", bSize:"Weight fee", bOff:"Bigger order discount", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} sold`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} reviews`, catPhotos:"Buyer photos in reviews", catAddis:"In Addis shops: about", cAll:"All", cDress:"Dresses", cSet:"Sets", cSleep:"Sleepwear", cBeauty:"Beauty", cBag:"Bags", cShoes:"Shoes", cSport:"Sportswear", cBrands:"Brands", cBrandAll:"All brands", brandOff:b=>`Official ${b} store`, brandD:"Only from the brand's own official store, so it's original.", catBtn:"Order this", catSeen:"Price checked", catOpen:"See it in the shop", bEach:"Average per item",
   needLink:"Add a link and a price for each item.", needPhone:"Add your full phone number.", soonMsg:"This market opens soon. Send the link to @WIZ_MARKET.",
   notFound:"No order found with that code. Check it and try again.", done:"Done", now:"Now", next:"Next", noPhoto:"Photo coming",
   price:"Final price", copied:"Copied.", copyFail:"Select the text and copy it.", sending:"Sending…", fail:"Not sent. Please try again.",
@@ -224,18 +224,23 @@ $("#add").addEventListener("click", () => {
 $("#market").addEventListener("change", () => { const m = curMkt(); items.forEach(it => { if (!m.shops.includes(it.shop)) it.shop = m.shops[0]; }); renderItems(); calc(); });
 
 // Products: the full list on its own screen (2 a row on phones), and a short sideways row on Home
-let catSel = "all";
-const CATS = [["all","cAll"],["dress","cDress"],["set","cSet"],["sleep","cSleep"],["beauty","cBeauty"],["bag","cBag"]];
+let catSel = "all", brandSel = "";
+const CATS = [["all","cAll"],["dress","cDress"],["set","cSet"],["sleep","cSleep"],["beauty","cBeauty"],["bag","cBag"],["shoes","cShoes"],["sport","cSport"]];
 // how many bought it: the sold count when we know it, otherwise the number of reviews (a lower bound)
 const cnt = p => +p.sold ? t("catSold")(+p.sold) : +p.reviews ? t("catRev")(+p.reviews) : "";
 const birrOne = p => W.price(S, p.market || "th", [{price:p.price, qty:1, size:p.size || "s"}]).total;
 function renderCat(){
   const cat = W.products ? W.products() : [];
   const have = new Set(cat.map(p => p.cat));
-  const chips = CATS.filter(([k]) => k === "all" || have.has(k));
+  const brands = [...new Set(cat.map(p => p.brand).filter(Boolean))];
+  const chips = CATS.filter(([k]) => k === "all" || have.has(k)).concat(brands.length ? [["brands","cBrands"]] : []);
   if (!chips.some(([k]) => k === catSel)) catSel = "all";
+  if (!brands.includes(brandSel)) brandSel = "";
+  // Brands: a second row of chips, one per brand, and only items from the brand's own official store
+  $("#bchips").innerHTML = catSel === "brands" ? [["", t("cBrandAll")], ...brands.map(b => [b, b])].map(([k, n]) => `<button type="button" data-b="${esc(k)}" aria-pressed="${k === brandSel}">${esc(n)}</button>`).join("") : "";
+  $("#bnote").classList.toggle("hide", catSel !== "brands");
   $("#cchips").innerHTML = chips.length > 2 ? chips.map(([k, tk]) => `<button type="button" data-c="${k}" aria-pressed="${k === catSel}">${esc(t(tk))}</button>`).join("") : "";
-  const list = cat.map((p, i) => [p, i]).filter(([p]) => catSel === "all" || p.cat === catSel);
+  const list = cat.map((p, i) => [p, i]).filter(([p]) => catSel === "all" || (catSel === "brands" ? p.brand && (!brandSel || p.brand === brandSel) : p.cat === catSel));
   $("#cgrid").innerHTML = list.map(([p, i]) => {
     const seen = p.checked ? new Date(p.checked + "T12:00:00").toLocaleDateString(lang==="am" ? "am-ET" : "en-GB", {day:"numeric", month:"short"}) : "";
     return `<article class="pc" id="p${i}"><img src="${esc(p.img||"")}" alt="" loading="lazy" width="300" height="300"><div class="pb">
@@ -243,6 +248,7 @@ function renderCat(){
       <span class="pp">${fmt(birrOne(p))} <small>${esc(t("birr"))}</small></span>
       ${+p.addis > birrOne(p) ? `<span class="pad">${esc(t("catAddis"))} ${fmt(+p.addis)} ${esc(t("birr"))}</span>` : ""}
       ${+p.rating || cnt(p) ? `<span class="prs">${+p.rating ? `<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc((+p.rating).toFixed(1))}` : ""}${+p.rating && cnt(p) ? " · " : ""}${esc(cnt(p))}</span>` : ""}
+      ${p.brand ? `<span class="pof"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("brandOff")(p.brand))}</span>` : ""}
       ${p.photos ? `<span class="pph"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("catPhotos"))}</span>` : ""}
       <span class="pst">${esc(p.seller||p.shop)}</span>
       ${seen ? `<span class="pck">${esc(t("catSeen"))} ${esc(seen)}</span>` : ""}
@@ -449,7 +455,8 @@ function route(){
   if (code) track(code);
 }
 addEventListener("hashchange", route);
-$("#cchips").addEventListener("click", e => { const b = e.target.closest("button[data-c]"); if (b) { catSel = b.dataset.c; renderCat(); } });
+$("#cchips").addEventListener("click", e => { const b = e.target.closest("button[data-c]"); if (b) { catSel = b.dataset.c; brandSel = ""; renderCat(); } });
+$("#bchips").addEventListener("click", e => { const b = e.target.closest("button[data-b]"); if (b) { brandSel = b.dataset.b; renderCat(); } });
 // A tap on a Home card opens the Products screen at that item
 $("#crow").addEventListener("click", e => { const a = e.target.closest("a[data-p]"); if (!a) return; e.preventDefault(); catSel = "all"; renderCat(); go("products"); setTimeout(() => $("#p" + a.dataset.p)?.scrollIntoView({block:"center"}), 60); });
 // Products: "Order this" puts the item on the order form, then opens the price screen to add size and colour

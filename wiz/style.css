@@ -377,6 +377,9 @@ nav.tabs a{font-size:12.5px}
 .app .prs .ic{width:14px;height:14px;color:#e5a00d}
 .app .pph{color:var(--acc2);font-weight:600}
 .app .pph .ic{width:14px;height:14px}
+.app .pof{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--ink)}
+.app .pof .ic{width:14px;height:14px}
+#bchips:empty{display:none}
 .app .pad{color:var(--ink)}
 .app .rc .prs{padding:0 9px 9px;margin-top:-6px}
 
