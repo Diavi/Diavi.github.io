@@ -58,15 +58,8 @@ if (C.SUPABASE_URL && !LIVE) {
   api = {
     live: true,
     async settings(){ const r = await sb.from("settings").select("*").eq("id",1).maybeSingle(); return {...DEF, ...(r.data||{})}; },
-    async createOrder(o){
-      for (let i=0; i<4; i++) {
-        const code = newCode();
-        const r = await sb.from("orders").insert({...o, code});
-        if (!r.error) return code;
-        if (r.error.code !== "23505") throw r.error;
-      }
-      throw new Error("Please try again");
-    },
+    // The order goes through the database's place_order step, which looks up each item's shop and birr price itself.
+    async createOrder(o){ return ok(await sb.rpc("place_order", {o})); },
     async track(code){
       const d = ok(await sb.rpc("track", {p_code: code.trim()}));
       if (!d) return null;
@@ -218,7 +211,34 @@ if (C.SUPABASE_URL && !LIVE) {
   api = {
     live: false,
     async settings(){ return {...DEF, ...st.settings}; },
-    async createOrder(o){ const code = newCode(); const now = new Date().toISOString(); st.orders.unshift({...o, user_id: st.sess || null, code, created_at:now, updated_at:now, step_times:{"0":now}, step:0, final_price:null, deposit_paid:false, note:""}); save(); return code; },
+    // Demo copy of place_order: the phone sends only which items; the shop and birr price come from the product list.
+    async createOrder(o){
+      const kind = o.kind === "wholesale" ? "wholesale" : "personal", ps = await api.allProducts(), ss = await api.sellers();
+      if (!Array.isArray(o.items) || !o.items.length || o.items.length > 60) throw new Error("Your bag is empty");
+      if (String(o.phone || "").replace(/\D/g, "").length < 9) throw new Error("Please check the phone number");
+      let total = 0, n = 0, market = "";
+      const items = o.items.map(it => {
+        const p = ps.find(x => x.id === +it.pid && x.active !== false && (!x.review || x.review === "approved") && +x.birr > 0);
+        const s = p && ss.find(x => x.id === p.seller_id);
+        if (!p || !s || s.status !== "approved") throw new Error("An item in your bag is no longer in the shop");
+        let qty = Math.max(1, Math.floor(+it.qty) || 1);
+        const color = String(it.color || "").trim().slice(0, 30), fit = String(it.fit || "").trim().slice(0, 30);
+        if (kind === "personal") {
+          if ((p.colors || []).length && !p.colors.includes(color)) throw new Error("Please pick a colour for " + p.en);
+          if ((p.sizes || []).length && (!p.sizes.includes(fit) || (p.soldout || []).includes(fit))) throw new Error("Please pick a size for " + p.en);
+          qty = Math.min(99, qty);
+        } else if (p.wholesale === false) throw new Error(p.en + " is not sold wholesale");
+        total += p.birr * qty; n += qty; market = market || p.market;
+        return {pid:p.id, seller_id:p.seller_id, shop:s.name, name:p.en, link:p.link || "", price:p.birr, qty, size:p.size, color, fit, from_shop:true,
+          note:[color && "Colour: " + color, fit && "Size: " + fit].filter(Boolean).join(" · ")};
+      });
+      if (n > 1000) throw new Error("Too many pieces in one order");
+      const code = newCode(), now = new Date().toISOString();
+      st.orders.unshift({code, market, kind, items, item_count:n, currency:"ETB", estimate:total, name:String(o.name || "").trim().slice(0, 100), phone:String(o.phone).trim().slice(0, 30),
+        city:String(o.city || "").trim().slice(0, 60), buyer_note: kind === "wholesale" ? String(o.buyer_note || "").trim().slice(0, 500) : "",
+        user_id: st.sess || null, created_at:now, updated_at:now, step_times:{"0":now}, step:0, final_price:null, deposit_paid:false, note:""});
+      save(); return code;
+    },
     async track(code){
       const o = st.orders.find(x => x.code === code.trim().toUpperCase()); if (!o) return null;
       const rv = (st.reviews||[]).find(r => r.code === o.code);

@@ -26,7 +26,7 @@ const T = {
   revT:"የገዢዎች አስተያየት", rvAsk:"እቃዎ ደርሷል። እንዴት ነበር?", rvStars:"ኮከቦች", rvBody:"አጭር አስተያየት (አማራጭ)", rvName:"ስምዎ (አማራጭ፣ የመጀመሪያ ስም ብቻ)", rvSend:"አስተያየት ላክ", rvPick:"እባክዎ ኮከብ ይምረጡ።", rvWait:"እናመሰግናለን! አስተያየትዎ ካየነው በኋላ ይታያል።", rvDone:"እናመሰግናለን! አስተያየትዎ በገጹ ላይ ይታያል።", rvEdit:"አስተያየቴን ልቀይር", rvAnon:"የWIZ ገዢ", termsL:"ደንቦችና ግላዊነት", termsL2:"ትዕዛዝ እንዴት እንደሚሰራ", proofT:"የደረሱ እውነተኛ ትዕዛዞች", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ተሽጧል`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ግምገማዎች`, catPhotos:"የገዢዎች ፎቶ አለው", catAddis:"አዲስ አበባ ሱቆች፦ ወደ", cAll:"ሁሉም", cDress:"ቀሚሶች", cSet:"ሙሉ ልብሶች", cSleep:"የመኝታ ልብስ", cBeauty:"ውበት", cBag:"ቦርሳዎች", cShoes:"ጫማዎች", cSport:"የስፖርት ልብስ", cBrands:"ብራንዶች", cBrandAll:"ሁሉም ብራንዶች", storeD:(b,s)=>`የ${b} ይፋዊ ሱቅ በ${s} ላይ። WIZ ከዚህ ሱቅ እቃዎችን መርጦ ወደ አዲስ አበባ ያመጣል። WIZ የ${b} አካል አይደለም።`, storeAll:"ሁሉም ሱቆች", stTabP:"እቃዎች", stTabR:n=>`አስተያየቶች (${n})`, stI:"እቃዎች", stS:s=>`የ${s} ደረጃ`, stW:"የWIZ አስተያየቶች", stNew:"እስካሁን የለም", stRvNone:"ለዚህ ሱቅ እስካሁን የWIZ ገዢዎች አስተያየት የለም። ገዢዎች እቃው ከደረሳቸው በኋላ አስተያየት መስጠት ይችላሉ።", stShopSum:(s,a,n)=>`በ${s} ላይ፦ ${a} ኮከብ ከ${n} ደረጃዎች። እያንዳንዱ የእቃ ገጽ ወደ አስተያየቶቹ ይወስዳል።`, stWizD:"WIZ እነዚህን እቃዎች በታይላንድ ካሉ የታመኑ ሱቆች ይመርጣል።", stQ:"በዚህ ሱቅ ውስጥ ይፈልጉ", itBack:"ተመለስ", itSold:"ሻጭ", itVisit:"ሱቁን ይጎብኙ", itMore:"ከዚህ ሱቅ ተጨማሪ", itNone:"ይህ እቃ አሁን በሱቁ ውስጥ የለም።", itShopRevT:s=>`የ${s} ገዢዎች አስተያየት`, itShopRevD:s=>`እነዚህ WIZ እቃውን ከሚገዛበት ከ${s} የመጡ ናቸው።`, itRead:s=>`አስተያየቶቹን በ${s} ላይ ያንብቡ`, itWiz:"WIZ Market", wizRev:(a,n)=>`${a} · ${n} የWIZ ገዢዎች አስተያየት`, pkrvT:"የWIZ ገዢዎች አስተያየት", pkrvNone:"እስካሁን የWIZ ገዢዎች አስተያየት የለም። ገዢዎች እቃው ከደረሳቸው በኋላ አስተያየት መስጠት ይችላሉ።", tprT:"እያንዳንዱን እቃ ይገምግሙ", tprD:"ኮከቦችዎ ሌሎች ገዢዎችን ይረዳሉ። WIZ ካየው በኋላ በእቃው ላይ ይታያሉ።", tprSend:"ላክ", brandOff:b=>`ይፋዊ የ${b} ሱቅ`, orig:"ኦሪጅናል", brandD:"ከብራንዱ ይፋዊ ሱቅ ብቻ። ኦሪጅናል ነው።", catSeen:"ዋጋ የታየው", catOpen:"በሱቁ ይመልከቱ",
   add:"+ በእጅ አንድ ይጨምሩ", remove:"ያስወግዱ", item:"እቃ",
   tot:"አዲስ አበባ ድረስ", birr:"ብር",
-  est2:"እያንዳንዱ ሱቅ ዋጋውን ራሱ ያስቀምጣል። ከመክፈልዎ በፊት WIZ ትዕዛዝዎን ያረጋግጥልዎታል።", sTot:"ጠቅላላ", noItems2:"ቦርሳዎ ባዶ ነው። ከሱቁ እቃ ይምረጡ።", needItem:"ቦርሳዎ ባዶ ነው። መጀመሪያ ከሱቁ እቃ ይጨምሩ።",
+  est2:"እያንዳንዱ ሱቅ ዋጋውን ራሱ ያስቀምጣል። ከመክፈልዎ በፊት WIZ ትዕዛዝዎን ያረጋግጥልዎታል።", sTot:"ጠቅላላ", noItems2:"ቦርሳዎ ባዶ ነው። ከሱቁ እቃ ይምረጡ።", needItem:"ቦርሳዎ ባዶ ነው። መጀመሪያ ከሱቁ እቃ ይጨምሩ።", goneItem:"በቦርሳዎ ያለ አንድ እቃ ከሱቁ ተነስቷል። ያስወግዱትና እንደገና ይሞክሩ።",
   lName:"ስምዎ", lPhone:"ስልክ", lCity:"ከተማ", send:"ትዕዛዝ ይላኩ",
   doneT:"ትዕዛዝዎ ደርሶናል። ኮድዎ፦",
   doneL:"ይህንን መልዕክት ኮፒ አድርገው በቴሌግራም ለ @WIZ_MARKET ይላኩ። እቃዎቹን፣ የመጨረሻውን ዋጋና የመክፈያ መንገዱን እዚያ እናረጋግጣለን።",
@@ -62,7 +62,7 @@ const T = {
   arrL:"Arrived in Addis", bagTbc:"Date coming soon", accNone:"No orders on this phone yet.", tapTrack:"Tap to track",
   titleS:["We got your order.","Your items are in Bangkok.","Your items are packed.","Your items are in Addis.","Your order is ready."],
   open:"Open now",
-  remove:"Remove", item:"Item", noItems2:"Your bag is empty. Pick items in the shop.", needItem:"Your bag is empty. Add an item from the shop first.", less:"Less", more:"More", mineT:"Your orders:", upd:"Last updated",
+  remove:"Remove", item:"Item", noItems2:"Your bag is empty. Pick items in the shop.", needItem:"Your bag is empty. Add an item from the shop first.", goneItem:"An item in your bag was taken off the shop. Remove it and try again.", less:"Less", more:"More", mineT:"Your orders:", upd:"Last updated",
   nextS:["Next: we buy your items and they travel to WIZ in Bangkok.","Next: we check them and pack them for the next bag to Addis.","Next: your items fly to Addis Ababa.","Next: we contact you to pick up or deliver.","Your order is ready. Message @WIZ_MARKET to pick it up or get it delivered."], lQty:"Quantity",
   catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} sold`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} reviews`, catPhotos:"Buyer photos in reviews", catAddis:"In Addis shops: about", cAll:"All", cDress:"Dresses", cSet:"Sets", cSleep:"Sleepwear", cBeauty:"Beauty", cBag:"Bags", cShoes:"Shoes", cSport:"Sportswear", cBrands:"Brands", cBrandAll:"All brands", storeD:(b,s)=>`${b}'s own official store on ${s}. WIZ picks items from it and brings them to Addis. WIZ is not part of ${b}.`, storeAll:"All stores", stTabP:"Products", stTabR:n=>`Reviews (${n})`, stI:"Items", stS:s=>`${s} rating`, stW:"WIZ reviews", stNew:"None yet", stRvNone:"No WIZ buyer reviews for this store yet. Buyers can review an item after it reaches them.", stShopSum:(s,a,n)=>`On ${s}: ${a} stars from ${n} ratings. Each product page links to its reviews there.`, stWizD:"WIZ picks these items from trusted shops in Thailand.", stQ:"Search in this store", itBack:"Back", itSold:"Sold by", itVisit:"Visit store", itMore:"More from this store", itNone:"This item is no longer in the shop.", itShopRevT:s=>`${s} buyer reviews`, itShopRevD:s=>`These are from ${s}, where WIZ buys this item.`, itRead:s=>`Read the reviews on ${s}`, itWiz:"WIZ Market", wizRev:(a,n)=>`${a} · ${n} WIZ buyer review${n===1?"":"s"}`, pkrvT:"WIZ buyer reviews", pkrvNone:"No WIZ buyer reviews yet. Buyers can review an item after it reaches them.", tprT:"Rate each item", tprD:"Your stars help other buyers. They show on the item after WIZ checks them.", tprSend:"Send", brandOff:b=>`Official ${b} store`, orig:"Original", brandD:"Only from the brand's own official store, so it's original.", catSeen:"Price checked", catOpen:"See it in the shop",
   needPhone:"Add your full phone number.",
@@ -367,14 +367,15 @@ $("#f").addEventListener("submit", async e => {
   e.preventDefault(); $("#ferr").textContent = "";
   const r = calc(), phone = $("#ph").value.trim();
   // Each item carries its name and its seller's birr price; colour and size go in the note the desk shows (always in English for staff).
-  const clean = items.map(it => ({shop: it.shop, link: String(it.link||"").trim(), price: +it.birr || 0, qty: Math.max(1, Math.floor(+it.qty || 1)), size: it.size,
-    name: it.name || "", from_shop: true, ...(it.pid ? {pid: it.pid} : {}),
-    note: [it.color && `Colour: ${it.color}`, it.fit && `Size: ${it.fit}`].filter(Boolean).join(" · ").slice(0,120)}));
-  if (!clean.length || clean.some(it => !it.price)) { $("#ferr").textContent = t("needItem"); return; }
+  // What the bag shows. The order itself sends only which item, colour, size and how many:
+  // the database looks up each item's shop and birr price, so a price can't be changed on the phone.
+  const clean = items.map(it => ({pid: it.pid, name: it.name || "", price: +it.birr || 0, qty: Math.max(1, Math.floor(+it.qty || 1)),
+    color: it.color || "", fit: it.fit || "", note: [it.color && `Colour: ${it.color}`, it.fit && `Size: ${it.fit}`].filter(Boolean).join(" · ")}));
+  if (!clean.length || clean.some(it => !it.pid || !it.price)) { $("#ferr").textContent = t("needItem"); return; }
   if (phone.replace(/\D/g,"").length < 9) { $("#ferr").textContent = t("needPhone"); return; }
   const b = $("#send"), bt = b.querySelector("span"); b.disabled = true; bt.textContent = t("sending");
   try {
-    const o = {market:items[0].market || "th", items:clean, item_count:r.n, currency:"ETB", estimate:r.total, name:$("#nm").value.trim(), phone, city:$("#city").value.trim()};
+    const o = {items: clean.map(it => ({pid: it.pid, qty: it.qty, color: it.color, fit: it.fit})), name:$("#nm").value.trim(), phone, city:$("#city").value.trim()};
     const code = await W.createOrder(o);
     const site = location.href.split("#")[0].split("?")[0];
     $("#dcode").textContent = code;
@@ -387,9 +388,16 @@ $("#f").addEventListener("submit", async e => {
     $("#done").classList.remove("hide");
     scrollTo(0, 0);
     remember(code); keepDetails(o); items = []; $("#nm").value = ""; $("#ph").value = ""; renderItems(); calc(); fillDetails();
-  } catch(err) { $("#ferr").textContent = t("fail"); console.error(err); }
+  } catch(err) { $("#ferr").textContent = orderErr(err); console.error(err); }
   b.disabled = false; bt.textContent = t("send");
 });
+// When the shop turns an order down (an item was taken off, a size sold out), say why instead of "please try again".
+function orderErr(err){
+  const m = String(err && err.message || "");
+  if (/no longer in the shop/.test(m)) return t("goneItem");
+  if (/^Please pick a (colour|size) for /.test(m) || /is not sold wholesale$/.test(m)) return m;
+  return t("fail");
+}
 $("#cp").addEventListener("click", () => {
   navigator.clipboard.writeText($("#dmsg").textContent).then(() => { $("#cpn").textContent = t("copied"); }, () => { $("#cpn").textContent = t("copyFail"); });
 });
@@ -731,19 +739,19 @@ $("#wf").addEventListener("submit", async e => {
   if (phone.replace(/\D/g,"").length < 9) { $("#werr").textContent = t("needPhone"); return; }
   const b = $("#wsend"), bt = b.querySelector("span"); b.disabled = true; bt.textContent = t("sending");
   try {
-    const clean = bulk.map(x => ({shop: x.shop || "", link: String(x.link || ""), name: String(x.name || "").slice(0, 120), price: +x.birr || 0, qty: Math.max(1, Math.floor(+x.qty) || 1), size: x.size || "s", note: "", ...(x.pid ? {pid: x.pid} : {})}));
+    const clean = bulk.map(x => ({pid: x.pid, name: String(x.name || ""), qty: Math.max(1, Math.floor(+x.qty) || 1)}));
     const note = $("#wnote").value.trim().slice(0, 500);
-    const o = {market: bulk[0].market || "th", kind: "wholesale", items: clean, item_count: n, currency: "ETB", estimate: bulkUsual(), name: $("#wnm").value.trim(), phone, city: $("#wcity").value.trim(), buyer_note: note};
+    const o = {kind: "wholesale", items: clean.map(x => ({pid: x.pid, qty: x.qty})), name: $("#wnm").value.trim(), phone, city: $("#wcity").value.trim(), buyer_note: note};
     const code = await W.createOrder(o);
     const site = location.href.split("#")[0].split("?")[0];
     $("#wcode").textContent = code;
-    $("#wmsg").textContent = `WIZ ${t("wsMsg")} ${code} (${n} ${t("wsPieces")})\n` + clean.map((x, i) => `${i+1}. ${x.name || x.link} × ${x.qty}`).join("\n")
+    $("#wmsg").textContent = `WIZ ${t("wsMsg")} ${code} (${n} ${t("wsPieces")})\n` + clean.map((x, i) => `${i+1}. ${x.name} × ${x.qty}`).join("\n")
       + (note ? `\n${t("wsNoteL")}: ${note}` : "") + `\n${o.name || "-"} · ${phone}\n${L("Track","ይከታተሉ")}: ${site}#${code}`;
     $("#wtg").href = "https://t.me/" + encodeURIComponent(W.tg);
     $("#wtrack").href = "#" + code;
     $("#wdone").classList.remove("hide"); $("#wf").classList.add("hide");
     remember(code); keepDetails(o); bulk = []; saveBulk(); renderCat(); scrollTo(0, 0);
-  } catch(err) { $("#werr").textContent = t("fail"); console.error(err); }
+  } catch(err) { $("#werr").textContent = orderErr(err); console.error(err); }
   b.disabled = false; bt.textContent = t("wsSend");
 });
 $("#wcp").addEventListener("click", () => {

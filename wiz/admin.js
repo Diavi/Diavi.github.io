@@ -2,6 +2,17 @@
 const W = window.WIZ, $ = s => document.querySelector(s), esc = W.esc, fmt = W.fmt;
 let orders = [], S = null, tab = "all", open = new Set();
 const SITE = location.href.split("#")[0].split("?")[0].replace(/admin\.html$/, "");
+// One line of an order on the desk: the item, which shop sells it, its birr price and the buyer's colour and size.
+// Older orders (before sellers set birr prices) show the shop price abroad with its currency and the link.
+function orderItem(o, m, it){
+  const birr = (o.currency || "") === "ETB", qty = +it.qty || 1, price = +it.price || 0;
+  const cost = !price ? "price not given" : birr ? `${fmtN(price)} birr × ${esc(qty)} = <b>${fmtN(price * qty)} birr</b>` : `${esc(price)} ${esc(o.currency || m.cur)} × ${esc(qty)}`;
+  const link = /^https?:\/\//i.test(it.link || "") ? ` · <a href="${esc(it.link)}" rel="noopener">Open</a>` : "";
+  return `<li style="margin-bottom:8px">${it.name ? `<b>${esc(it.name)}</b>` : "Item"}${it.pid ? ` <span class="small">#${esc(it.pid)}</span>` : ""}
+    <div class="small">Sold by <b>${esc(it.shop || "Shop not known")}</b></div>
+    <div>${cost}${it.note ? ` · <b>${esc(it.note)}</b>` : ""}${birr ? "" : ` · ${esc(sizeName[it.size] || it.size || "")}`}${link}</div></li>`;
+}
+const fmtN = n => Math.round(+n || 0).toLocaleString("en-US");
 const sizeName = {s:"Light", m:"Medium", l:"Heavy"};
 
 async function start(){
@@ -88,7 +99,7 @@ function card(o){
   </div>
   ${o.kind === "wholesale" ? `<p class="small" style="margin:0 0 10px">Wholesale request: send this buyer a price per piece on Telegram, then put the total in Final price.</p>` : ""}
   ${o.buyer_note ? `<div class="kv"><div><span>Buyer's note</span><span style="white-space:pre-wrap">${esc(o.buyer_note)}</span></div></div>` : ""}
-  <ol style="margin:0 0 16px;padding-left:22px">${(o.items||[]).map(it => `<li style="margin-bottom:6px">${it.name ? `<b>${esc(it.name)}</b> · ` : ""}${esc(it.shop || "Shop not known")} · ${+it.price ? `${esc(it.price)} ${esc(o.currency||m.cur)}` : "price not given"} × ${esc(it.qty)} · ${esc(sizeName[it.size]||it.size||"")}${it.note ? ` · <b>${esc(it.note)}</b>` : ""} · <a href="${esc(/^https?:\/\//i.test(it.link)?it.link:"#")}" rel="noopener">Open</a><div class="small" style="overflow-wrap:anywhere">${esc(it.link)}</div></li>`).join("")}</ol>
+  <ol style="margin:0 0 16px;padding-left:22px">${(o.items||[]).map(it => orderItem(o, m, it)).join("")}</ol>
   <div class="row">
     <div><label>Final price (birr)</label><input data-f="final_price" type="number" inputmode="numeric" value="${esc(o.final_price ?? "")}" placeholder="${esc(o.estimate)}"></div>
     <div><label>Note the buyer sees</label><input data-f="note" value="${esc(o.note||"")}" placeholder="e.g. Flying on Tuesday's bag"></div>

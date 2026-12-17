@@ -68,3 +68,58 @@ language sql stable security definer set search_path = '' as $function$
   from public.products p join public.seller_accounts a on a.seller_id = p.seller_id
   where a.owner = (select auth.uid()) order by p.id desc;
 $function$;
+
+-- 6. Placing an order. The buyer's phone sends only WHICH items (product number, colour, size, how many).
+--    The database looks up each item's shop and birr price itself, so nobody can change a price in the browser.
+--    One order per checkout; every item in it keeps its own shop (seller_id), so staff and sellers see who sells what.
+create or replace function public.place_order(o jsonb) returns text
+language plpgsql security definer set search_path = '' as $function$
+declare
+  v_kind text := coalesce(nullif(o->>'kind', ''), 'personal');
+  v_phone text := left(trim(coalesce(o->>'phone', '')), 30);
+  v_items jsonb := '[]'; v_total bigint := 0; v_n int := 0; v_market text;
+  it jsonb; v_qty int; v_color text; v_fit text; p record; v_code text; abc text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+begin
+  if v_kind not in ('personal', 'wholesale') then raise exception 'Please try again'; end if;
+  if jsonb_typeof(o->'items') is distinct from 'array' or jsonb_array_length(o->'items') not between 1 and 60 then raise exception 'Your bag is empty'; end if;
+  if char_length(regexp_replace(v_phone, '\D', '', 'g')) < 9 then raise exception 'Please check the phone number'; end if;
+  for it in select value from jsonb_array_elements(o->'items') loop
+    if coalesce(it->>'pid', '') !~ '^[0-9]{1,18}$' then raise exception 'An item in your bag is no longer in the shop'; end if;
+    select pr.id, pr.en, pr.birr, pr.market, pr.link, pr.size, pr.seller_id, pr.colors, pr.sizes, pr.soldout, pr.wholesale, s.name as shop into p
+      from public.products pr join public.sellers s on s.id = pr.seller_id
+      where pr.id = (it->>'pid')::bigint and pr.active and pr.review = 'approved' and s.status = 'approved' and pr.birr > 0;
+    if not found then raise exception 'An item in your bag is no longer in the shop'; end if;
+    v_qty := case when it->>'qty' ~ '^[0-9]{1,4}$' then greatest(1, (it->>'qty')::int) else 1 end;
+    v_color := left(trim(coalesce(it->>'color', '')), 30);
+    v_fit := left(trim(coalesce(it->>'fit', '')), 30);
+    if v_kind = 'personal' then
+      -- the colour and size must be ones the shop offers (and the size not sold out)
+      if jsonb_array_length(p.colors) > 0 and not p.colors ? v_color then raise exception 'Please pick a colour for %', p.en; end if;
+      if jsonb_array_length(p.sizes) > 0 and (not p.sizes ? v_fit or p.soldout ? v_fit) then raise exception 'Please pick a size for %', p.en; end if;
+      if v_qty > 99 then v_qty := 99; end if;
+    elsif not p.wholesale then raise exception '% is not sold wholesale', p.en;
+    end if;
+    v_items := v_items || jsonb_build_object('pid', p.id, 'seller_id', p.seller_id, 'shop', p.shop, 'name', p.en, 'link', p.link,
+      'price', p.birr, 'qty', v_qty, 'size', p.size, 'color', v_color, 'fit', v_fit, 'from_shop', true,
+      'note', concat_ws(' · ', 'Colour: ' || nullif(v_color, ''), 'Size: ' || nullif(v_fit, '')));
+    v_total := v_total + p.birr::bigint * v_qty; v_n := v_n + v_qty; v_market := coalesce(v_market, p.market);
+  end loop;
+  if v_n > 1000 then raise exception 'Too many pieces in one order'; end if;
+  for i in 1..5 loop
+    v_code := 'WIZ-' || (select string_agg(substr(abc, 1 + floor(random() * 31)::int, 1), '') from generate_series(1, 5));
+    begin
+      insert into public.orders (code, market, kind, items, item_count, currency, estimate, name, phone, city, buyer_note, user_id)
+      values (v_code, v_market, v_kind, v_items, v_n, 'ETB', v_total, left(trim(coalesce(o->>'name', '')), 100), v_phone,
+        left(trim(coalesce(o->>'city', '')), 60), case when v_kind = 'wholesale' then left(trim(coalesce(o->>'buyer_note', '')), 500) else '' end,
+        (select auth.uid()));
+      return v_code;
+    exception when unique_violation then null;
+    end;
+  end loop;
+  raise exception 'Please try again';
+end $function$;
+revoke all on function public.place_order(jsonb) from public;
+grant execute on function public.place_order(jsonb) to anon, authenticated;
+
+-- 7. Orders now come in only through place_order, never straight from the browser.
+drop policy if exists orders_insert on public.orders;
