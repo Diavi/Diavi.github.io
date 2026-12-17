@@ -9,7 +9,7 @@ function orderItem(o, m, it){
   const cost = !price ? "price not given" : birr ? `${fmtN(price)} birr × ${esc(qty)} = <b>${fmtN(price * qty)} birr</b>` : `${esc(price)} ${esc(o.currency || m.cur)} × ${esc(qty)}`;
   const link = /^https?:\/\//i.test(it.link || "") ? ` · <a href="${esc(it.link)}" rel="noopener">Open</a>` : "";
   return `<li style="margin-bottom:8px">${it.name ? `<b>${esc(it.name)}</b>` : "Item"}${it.pid ? ` <span class="small">#${esc(it.pid)}</span>` : ""}
-    <div class="small">Sold by <b>${esc(it.shop || "Shop not known")}</b></div>
+    <div class="small">Sold by <b>${esc(it.shop || "Shop not known")}</b>${+it.days ? ` · reaches the buyer in about ${esc(it.days)} days` : ""}</div>
     <div>${cost}${it.note ? ` · <b>${esc(it.note)}</b>` : ""}${birr ? "" : ` · ${esc(sizeName[it.size] || it.size || "")}`}${link}</div></li>`;
 }
 const fmtN = n => Math.round(+n || 0).toLocaleString("en-US");
@@ -170,7 +170,7 @@ function renderProducts(){
   const show = prods.filter(p => !q || [p.en, p.am, p.brand, p.store, p.shop, storeOf(p).name].some(v => String(v||"").toLowerCase().includes(q)));
   $("#plist").innerHTML = show.length ? show.map(p => `<div class="prow${p.active === false ? " off" : ""}">
     <img src="${esc(p.img||"")}" alt="" loading="lazy">
-    <div><b>${esc(p.en)}</b><div class="small">${esc(p.price)} THB · ${esc(catName[p.cat]||p.cat||"")} · ${esc(storeOf(p).name || "No store")}${p.active === false ? " · <b>Hidden</b>" : ""}${p.review === "pending" ? " · <b>Waiting for your check (see Sellers)</b>" : p.review === "rejected" ? " · <b>Turned down</b>" : ""}</div></div>
+    <div><b>${esc(p.en)}</b><div class="small">${+p.birr ? `${fmtN(p.birr)} birr` : "<b>No birr price</b>"}${+p.days ? ` · about ${esc(p.days)} days` : ""} · ${esc(catName[p.cat]||p.cat||"")} · ${esc(storeOf(p).name || "No store")}${p.active === false ? " · <b>Hidden</b>" : ""}${p.review === "pending" ? " · <b>Waiting for your check (see Sellers)</b>" : p.review === "rejected" ? " · <b>Turned down</b>" : ""}</div></div>
     <div class="acts"><button type="button" data-pe="${p.id}">Edit</button><button type="button" data-pv="${p.id}">${p.active === false ? "Show" : "Hide"}</button></div>
   </div>`).join("") : `<p class="small">No products here.</p>`;
 }
@@ -187,7 +187,7 @@ function openForm(p){
   pedit = p || null; pimg = p ? p.img || "" : "";
   $("#pfh").textContent = p ? "Change product" : "Add product";
   const v = (k, x) => { $("#p_"+k).value = x ?? ""; };
-  v("en", p?.en); v("am", p?.am); v("price", p?.price); v("size", p?.size || "s"); v("cat", p?.cat || "dress");
+  v("en", p?.en); v("am", p?.am); v("price", p?.price || ""); v("birr", p?.birr); v("days", p?.days || (p ? "" : 14)); v("cat", p?.cat || "dress");
   v("shop", p ? p.shop : "Shopee"); v("store", p?.store); v("brand", ""); v("link", p?.link); fillStores(p?.seller_id);
   v("rating", p?.rating); v("reviews", p?.reviews || ""); v("sold", p?.sold); v("addis", p?.addis);
   v("colors", (p?.colors||[]).join(", ")); v("sizes", (p?.sizes||[]).join(", ")); v("soldout", (p?.soldout||[]).join(", "));
@@ -220,11 +220,11 @@ $("#pf").addEventListener("submit", async e => {
   const g = k => $("#p_"+k).value.trim(), n = k => g(k) === "" ? null : +g(k);
   const link = g("link");
   const sid = g("seller");
-  const row = {en: g("en"), am: g("am"), price: n("price"), size: g("size"), cat: g("cat"), shop: g("shop"), store: g("store"),
+  const row = {en: g("en"), am: g("am"), price: n("price") || 0, birr: Math.round(n("birr") || 0), days: Math.round(n("days") || 0), cat: g("cat"), shop: g("shop"), store: g("store"),
     link, rating: n("rating"), reviews: Math.round(n("reviews") || 0), sold: n("sold") == null ? null : Math.round(n("sold")), addis: n("addis") == null ? null : Math.round(n("addis")),
     colors: list(g("colors")), sizes: list(g("sizes")), soldout: list(g("soldout")), checked: g("checked") || null, sort: Math.round(n("sort") || 0),
     photos: $("#p_photos").checked, active: $("#p_active").checked, img: pimg};
-  const bad = !row.en ? "Add a name in English." : !(row.price > 0) ? "Add the shop price." : link && !/^https:\/\//i.test(link) ? "The link must start with https://" :
+  const bad = !row.en ? "Add a name in English." : !(row.birr >= 1 && row.birr <= 10000000) ? "Add the price in birr." : !(row.days >= 1 && row.days <= 60) ? "Add the days to reach the buyer (1 to 60)." : link && !/^https:\/\//i.test(link) ? "The link must start with https://" :
     row.rating != null && (row.rating < 0 || row.rating > 5) ? "Stars go from 0 to 5." : row.active && !row.img ? "Upload a photo, or untick Show in the shop." :
     !sid ? "Pick a store." : sid === "new" && !g("brand") ? "Add the brand name for the new store." : "";
   if (bad) { $("#perr").textContent = bad; return; }
@@ -233,6 +233,7 @@ $("#pf").addEventListener("submit", async e => {
     // the store decides the badge: items in a brand's official store carry its brand name, the rest carry none
     const st = sid === "new" ? await W.addStore(g("brand"), row.shop) : stores.find(s => s.id === sid);
     if (sid === "new") { stores.push(st); fillStores(st.id); }
+    if (!pedit) row.size = "s";
     row.seller_id = st.id; row.brand = st.kind === "official" ? st.brand : "";
     await W.saveProduct(pedit ? {...row, id: pedit.id} : row);
     $("#pf").classList.add("hide"); pedit = null; await loadProducts();

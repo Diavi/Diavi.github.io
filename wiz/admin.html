@@ -74,8 +74,8 @@
       <div><label for="p_am">Name in Amharic</label><input id="p_am" maxlength="120"></div>
     </div>
     <div class="row">
-      <div><label for="p_price">Shop price (THB)</label><input id="p_price" type="number" inputmode="decimal" step="any" min="1" required></div>
-      <div><label for="p_size">Weight in the bag</label><select id="p_size"><option value="s">Light</option><option value="m">Medium</option><option value="l">Heavy</option></select></div>
+      <div><label for="p_birr">Price in birr (what buyers pay)</label><input id="p_birr" type="number" inputmode="numeric" step="1" min="1" max="10000000" required></div>
+      <div><label for="p_days">Days to reach the buyer</label><input id="p_days" type="number" inputmode="numeric" step="1" min="1" max="60" required><span class="small">Count from the day they pay. Items from Thailand take longer.</span></div>
       <div><label for="p_cat">Category</label><select id="p_cat"><option value="dress">Dresses</option><option value="set">Sets</option><option value="sleep">Sleepwear</option><option value="beauty">Beauty</option><option value="bag">Bags</option><option value="shoes">Shoes</option><option value="sport">Sport</option><option value="other">Other</option></select></div>
     </div>
     <div class="row">
@@ -95,6 +95,7 @@
     <div class="full"><label for="p_sizes">Sizes, separated by commas</label><input id="p_sizes" placeholder="S, M, L, XL"></div>
     <div class="full"><label for="p_soldout">Sizes the shop has run out of, separated by commas</label><input id="p_soldout" placeholder="XL"></div>
     <div class="row">
+      <div><label for="p_price">Shop price in Thailand (THB, only for your notes)</label><input id="p_price" type="number" inputmode="decimal" step="any" min="0"></div>
       <div><label for="p_checked">Checked on the app on</label><input id="p_checked" type="date"></div>
       <div><label for="p_sort">Place in the list (smaller shows first)</label><input id="p_sort" type="number" inputmode="numeric"></div>
     </div>

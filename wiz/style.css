@@ -594,6 +594,10 @@ a.itst{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);b
 a.itst .btn{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:4px}
 .sthead .back{width:auto;height:auto;padding:6px 12px 6px 8px}
 .itb .pck{font-size:13px;color:var(--mute)}
+/* "Arrives in about N days": the seller's own delivery time, on the card, the item page and the size picker */
+.pdy{display:inline-flex;align-items:center;gap:4px}
+.pdy .ic{width:14px;height:14px;flex:none}
+.itb .pdy,#pkd .pdy{font-size:13.5px;color:var(--mute);font-weight:500}
 .itb .prs,.itb .pph{font-size:14px}
 /* account: sign in, sign up and the buyer's details */
 .acc h1{margin:0 0 4px}

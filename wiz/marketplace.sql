@@ -14,6 +14,15 @@ alter table public.products add constraint products_birr_check check (birr is nu
 alter table public.products drop constraint if exists products_price_check;
 alter table public.products add constraint products_price_check check (price >= 0);
 
+-- 2b. How many days, after the buyer pays, until the item reaches them. Each seller sets it per item.
+--     A shop in Addis might say 2; WIZ's items from Thailand say more, because they come in the bag.
+alter table public.products add column if not exists days smallint;
+alter table public.products drop constraint if exists products_days_check;
+alter table public.products add constraint products_days_check check (days is null or days between 1 and 60);
+-- WIZ's own items (the WIZ store and the brand stores WIZ runs) start at 14 days. Staff can change each one on the desk.
+update public.products p set days = 14
+from public.sellers s where s.id = p.seller_id and s.kind in ('house', 'official') and p.days is null;
+
 -- 3. WIZ's own items already on the site: work out their birr price once, with the same formula the site used
 --    (shop price x rate + weight fee + service + delivery, rounded up to 50). Buyers see the same price as today.
 update public.products p
@@ -31,6 +40,7 @@ declare uid uuid := (select auth.uid()); st public.sellers; pid bigint := nullif
   v_birr numeric := nullif(p->>'birr','')::numeric; v_cat text := coalesce(p->>'cat','');
   v_img text := btrim(coalesce(p->>'img','')); v_colors jsonb := coalesce(p->'colors','[]'::jsonb); v_sizes jsonb := coalesce(p->'sizes','[]'::jsonb);
   v_ws boolean := coalesce((p->>'wholesale')::boolean, true);
+  v_days numeric := nullif(p->>'days','')::numeric;
   prefix text;
 begin
   if uid is null then raise exception 'Please sign in first'; end if;
@@ -39,6 +49,7 @@ begin
   if st.status <> 'approved' then raise exception 'You can add items once your shop is approved'; end if;
   if char_length(v_en) < 3 or char_length(v_en) > 120 or char_length(v_am) > 120 then raise exception 'Item name: 3 to 120 letters'; end if;
   if v_birr is null or round(v_birr) < 1 or v_birr > 10000000 then raise exception 'Please check the price'; end if;
+  if v_days is null or round(v_days) not between 1 and 60 then raise exception 'Please type the delivery days (1 to 60)'; end if;
   if v_cat not in ('dress','set','sleep','beauty','bag','shoes','sport','other') then raise exception 'Please pick a category'; end if;
   prefix := 'https://bbkzuzbkrxpvgunhigao.supabase.co/storage/v1/object/public/photos/sellers/' || uid::text || '/';
   if left(v_img, char_length(prefix)) <> prefix or v_img like '%..%' then raise exception 'Please add a photo of the item'; end if;
@@ -47,12 +58,12 @@ begin
   then raise exception 'Please check the colours and sizes'; end if;
   if pid is null then
     if (select count(*) from public.products where seller_id = st.id) >= 300 then raise exception 'You have the most items allowed for now'; end if;
-    insert into public.products (seller_id, market, shop, store, brand, en, am, price, birr, size, cat, img, link, colors, sizes, soldout, photos, active, review, sort, wholesale)
-    values (st.id, 'et', 'WIZ seller', st.name, '', v_en, v_am, 0, round(v_birr), 's', v_cat, v_img, '', v_colors, v_sizes, '[]', false, true, 'pending', 1000, v_ws)
+    insert into public.products (seller_id, market, shop, store, brand, en, am, price, birr, size, cat, img, link, colors, sizes, soldout, photos, active, review, sort, wholesale, days)
+    values (st.id, 'et', 'WIZ seller', st.name, '', v_en, v_am, 0, round(v_birr), 's', v_cat, v_img, '', v_colors, v_sizes, '[]', false, true, 'pending', 1000, v_ws, round(v_days))
     returning id into pid;
   else
     update public.products set en = v_en, am = v_am, price = 0, birr = round(v_birr),
-      cat = v_cat, img = v_img, colors = v_colors, sizes = v_sizes, wholesale = v_ws,
+      cat = v_cat, img = v_img, colors = v_colors, sizes = v_sizes, wholesale = v_ws, days = round(v_days),
       store = st.name, review = 'pending', review_note = ''
     where id = pid and seller_id = st.id;
     if not found then raise exception 'Item not found'; end if;
@@ -60,11 +71,11 @@ begin
   return pid;
 end $function$;
 
--- 5. The seller's item list returns the birr price and the wholesale yes/no.
+-- 5. The seller's item list returns the birr price, the wholesale yes/no and the delivery days.
 create or replace function public.seller_products() returns setof jsonb
 language sql stable security definer set search_path = '' as $function$
   select jsonb_build_object('id', p.id, 'en', p.en, 'am', p.am, 'birr', p.birr, 'cat', p.cat, 'img', p.img,
-    'colors', p.colors, 'sizes', p.sizes, 'wholesale', p.wholesale, 'active', p.active, 'review', p.review, 'review_note', p.review_note, 'updated_at', p.updated_at)
+    'colors', p.colors, 'sizes', p.sizes, 'wholesale', p.wholesale, 'days', p.days, 'active', p.active, 'review', p.review, 'review_note', p.review_note, 'updated_at', p.updated_at)
   from public.products p join public.seller_accounts a on a.seller_id = p.seller_id
   where a.owner = (select auth.uid()) order by p.id desc;
 $function$;
@@ -85,7 +96,7 @@ begin
   if char_length(regexp_replace(v_phone, '\D', '', 'g')) < 9 then raise exception 'Please check the phone number'; end if;
   for it in select value from jsonb_array_elements(o->'items') loop
     if coalesce(it->>'pid', '') !~ '^[0-9]{1,18}$' then raise exception 'An item in your bag is no longer in the shop'; end if;
-    select pr.id, pr.en, pr.birr, pr.market, pr.link, pr.size, pr.seller_id, pr.colors, pr.sizes, pr.soldout, pr.wholesale, s.name as shop into p
+    select pr.id, pr.en, pr.birr, pr.market, pr.link, pr.size, pr.seller_id, pr.colors, pr.sizes, pr.soldout, pr.wholesale, pr.days, s.name as shop into p
       from public.products pr join public.sellers s on s.id = pr.seller_id
       where pr.id = (it->>'pid')::bigint and pr.active and pr.review = 'approved' and s.status = 'approved' and pr.birr > 0;
     if not found then raise exception 'An item in your bag is no longer in the shop'; end if;
@@ -100,7 +111,7 @@ begin
     elsif not p.wholesale then raise exception '% is not sold wholesale', p.en;
     end if;
     v_items := v_items || jsonb_build_object('pid', p.id, 'seller_id', p.seller_id, 'shop', p.shop, 'name', p.en, 'link', p.link,
-      'price', p.birr, 'qty', v_qty, 'size', p.size, 'color', v_color, 'fit', v_fit, 'from_shop', true,
+      'price', p.birr, 'qty', v_qty, 'size', p.size, 'color', v_color, 'fit', v_fit, 'days', p.days, 'from_shop', true,
       'note', concat_ws(' · ', 'Colour: ' || nullif(v_color, ''), 'Size: ' || nullif(v_fit, '')));
     v_total := v_total + p.birr::bigint * v_qty; v_n := v_n + v_qty; v_market := coalesce(v_market, p.market);
   end loop;
