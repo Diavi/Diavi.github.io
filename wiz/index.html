@@ -27,7 +27,6 @@
   <nav class="tabs" aria-label="Main">
     <a href="#shop" data-v="shop"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span data-t="tShop2">Shop</span></a>
     <a href="#wholesale" data-v="ws"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span data-t="tWs">Wholesale</span></a>
-    <a href="#link" data-v="link"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span data-t="tLink">By link</span></a>
     <a href="#track" data-v="track"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><span data-t="tTrack">Track</span></a>
     <a href="#account" data-v="acc"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span data-t="tAcc">Account</span></a>
   </nav>
@@ -39,7 +38,7 @@
     <div class="htext">
       <span class="badge" data-t="hBadge">Delivered to Ethiopia</span>
       <h1><span data-t="sH1a">Original brands and trusted shops.</span> <span data-t="sH1b">Pay in birr.</span></h1>
-      <p data-t="sLead">Prices include delivery to Addis. We confirm the final price with you before you pay.</p>
+      <p data-t="sLead2">Every shop sets its own price in birr. We confirm your order with you before you pay.</p>
     </div>
     <svg class="hart" viewBox="0 0 120 120" aria-hidden="true">
       <path d="M8 40c20-26 58-34 96-18" fill="none" stroke="#6b7892" stroke-width="2" stroke-dasharray="4 5"/>
@@ -60,14 +59,13 @@
   <!-- The shop: search, category buttons, then the products, 2 a row on phones -->
   <section class="store" id="products">
     <label for="q" class="sr" data-t="qL">Search products</label>
-    <div class="field srch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search Nike, dress, or paste a Shopee/Shein link..." data-tp="qPh2"></div>
+    <div class="field srch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search Nike, dresses, bags..." data-tp="qPh3"></div>
     <div class="chips" id="cchips" role="group" aria-label="Category"></div>
     <div class="chips" id="bchips" role="group" aria-label="Brand"></div>
     <p class="small hide" id="bnote" data-t="brandD">Only from the brand's own official store, so it's original.</p>
     <div class="cgrid" id="cgrid"></div>
-    <p class="small hide" id="cnone"><span data-t="catNone2">Nothing matches yet. Try another word, or order it by link.</span></p>
+    <p class="small hide" id="cnone"><span data-t="catNone3">Nothing matches yet. Try another word.</span></p>
   </section>
-  <a class="lcard" href="#link"><span class="ici"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><span><b data-t="lnCardT">Can't find it here?</b><span class="small" data-t="lnCardD">Send a link from Shopee, Lazada, Shein or Temu and see the price in birr.</span></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>
   <!-- Fix 2: when it arrives. Shows the next bag date (from the desk) and the days to Addis (from config.js). -->
   <div id="bag" class="when hide"></div>
   <!-- Fix 3: real orders, delivered. Photos and buyer words come from config.js (PROOF). Hidden while the list is empty. -->
@@ -77,71 +75,9 @@
   <div id="mine" class="hide"></div>
   <footer>WIZ Market · <span data-t="foot">Trusted shops abroad, delivered to Addis Ababa</span> · <a href="https://t.me/WIZ_MARKET">Telegram @WIZ_MARKET</a> · <a href="terms.html" data-t="termsL">Terms and privacy</a></footer>
 </main>
-<div class="sbar hide" id="sbar"><div><span class="small" data-t="tot">Delivered to Addis</span><b><span id="stot">0</span> <span data-t="birr">birr</span></b></div><button type="button" class="p" id="sgo"><span data-t="sgo3">Check out</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+<div class="sbar hide" id="sbar"><div><span class="small" data-t="sTot">Total</span><b><span id="stot">0</span> <span data-t="birr">birr</span></b></div><button type="button" class="p" id="sgo"><span data-t="sgo3">Check out</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
 <!-- SCREEN: ONE PRODUCT (#item/12): photo, price, the store it comes from, and its reviews. -->
 <main class="view hide" id="v-item"><div id="itbox"></div></main>
-<!-- SCREEN: BY LINK. For items the shop doesn't list: paste any link and see the birr price. -->
-<main class="view hide" id="v-link">
-  <div class="bar2"><a class="back" href="#shop" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><b data-t="lnT">Order by link</b><span></span></div>
-  <p class="sub" data-t="lnL">Found something we don't list? Paste its link and see the full price in birr, delivered to Addis.</p>
- <div class="cols">
- <div class="colL">
-  <section class="card" id="estcard">
-    <div class="ch"><span class="ici"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><h2 data-t="estT">Get a cost estimate</h2></div>
-    <label for="paste" class="sr" data-t="lPaste">Paste your links</label>
-    <div class="field"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><textarea id="paste" rows="1" placeholder="Paste product links" data-tp="pastePh"></textarea><button type="button" id="pasteNow" class="pbtn"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-t="pasteNow">Paste</span></button></div>
-    <button type="button" class="p go" id="pasteB"><span data-t="pasteB2">Estimate in birr</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-    <p class="small" id="pmsg" role="status"></p>
-    <p class="small" data-t="pasteD">One link or many. In the store's app, tap Share on an item and copy its link.</p>
-    <!-- Fix 5: a real example price, worked out from today's rate and fees -->
-    <p class="ex hide" id="example"></p>
-  </section>
-  <!-- How it works: 3 steps with pictures, for people new to online shopping -->
-  <section class="how" id="how">
-    <h2 data-t="howT">How it works</h2>
-    <ol>
-      <li><span class="hn">1</span><span class="hi"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></span><div><b data-t="h1T">Copy the link</b><span data-t="h1D">In Lazada, Shopee, Shein or Temu, open the item, tap Share, then Copy link.</span></div></li>
-      <li><span class="hn">2</span><span class="hi"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><div><b data-t="h2T">Paste it here</b><span data-t="h2D">You see the full price in birr, delivered to Addis.</span></div></li>
-      <li><span class="hn">3</span><span class="hi"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><div><b data-t="h3T">Get it in Addis</b><span data-t="h3D">We buy it and bring it to Addis. You get a photo at each step.</span></div></li>
-    </ol>
-  </section>
- </div>
- <div class="colR">
-  <div class="sh"><h2 data-t="byMkt">Shop by country</h2><a href="#shops" class="sl" data-t="mktLink">Fees</a></div>
-  <div class="mkts" id="mkts"></div>
-  <div class="card mstores" id="mstores"></div>
-  <p class="small hide" id="bulkline"></p>
-  <select id="market" class="hide" aria-hidden="true" tabindex="-1"></select>
-  <!-- The 6 checks fold away, so the page stays short. Tap to open. -->
-  <details class="card fold" id="guide">
-    <summary><span class="ici"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b data-t="guideT">Check before you order</b><span class="small" data-t="guideS">6 quick checks</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-    <p class="small" data-t="guideL">You choose the item, so the checking is yours. These six checks take a few minutes and save you from a bad surprise.</p>
-    <ol class="chk" id="checks"></ol>
-  </details>
- </div>
- </div>
-  <section id="shops">
-    <div class="sh"><h2 data-t="shopsT">Shops we order from</h2></div>
-    <p class="small" style="margin:-4px 0 10px" data-t="shopsL">We order from big online stores with official shops, so you can check the seller, the reviews and the return rules yourself.</p>
-    <!-- Fix 4: lead with what WIZ promises, then say plainly what stays the buyer's job -->
-    <div class="card promise">
-      <h3 data-t="promT2">What WIZ promises</h3>
-      <ul>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-t="pr1">We buy exactly the item in your link, nothing else.</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-t="pr2">You see the final price before you pay anything.</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-t="pr3">You get a real photo of your item at every step.</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-t="pr4">Real people answer you on Telegram at @WIZ_MARKET.</span></li>
-      </ul>
-      <p class="small"><span data-t="prYou">You choose the item, so WIZ can't promise its quality. Check the shop's reviews and buyer photos first.</span> <a href="#guide" id="toGuide" data-t="prChecks">See the 6 quick checks</a></p>
-    </div>
-    <p class="small" data-t="other">Found something on another shop? Send the link to @WIZ_MARKET and we'll tell you if we can take it.</p>
-  </section>
-  <section class="hide" id="partners">
-    <div class="sh"><h2 data-t="partT">Pay and pick up at a shop near you</h2></div>
-    <p class="small" data-t="partL">These shops in Addis work with WIZ. You can pay there and collect your order.</p>
-    <div class="grid2" id="plist"></div>
-  </section>
-</main>
 <!-- SCREEN: WHOLESALE. Shops and resellers ask for a price on 10+ pieces. Saved as an order marked wholesale; staff reply with a price. -->
 <main class="view hide" id="v-bulk">
   <div class="bar2"><a class="back" href="#shop" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><b data-t="wsT">Wholesale quote</b><span></span></div>
@@ -158,10 +94,6 @@
     <div id="wlist"></div>
     <p class="small" id="wsum" role="status"></p>
     <a class="btn ghost" href="#shop" id="wpick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="wsPick">Pick from the shop</span></a>
-    <label for="wpaste" data-t="wsPasteL">Or paste links from Shopee, Lazada, Shein or Temu</label>
-    <div class="field"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><textarea id="wpaste" rows="1" placeholder="https://..."></textarea></div>
-    <button type="button" class="ghost" id="wadd"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="wsAdd">Add links</span></button>
-    <p class="small" id="wpmsg" role="status"></p>
     <section class="card">
       <h2 data-t="wsBiz">Your business</h2>
       <div class="row">
@@ -175,9 +107,9 @@
     <div class="obar"><button class="p go" type="submit" id="wsend"><span data-t="wsSend">Ask for my wholesale price</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button><p class="err" id="werr"></p><p class="small"><span data-t="wsNoPay">No payment now. We send you a price first.</span> <a href="terms.html" data-t="termsL2">How orders work</a></p></div>
   </form>
 </main>
-<!-- SCREEN 2: ESTIMATE (the bag and checkout) -->
+<!-- SCREEN: THE BAG AND CHECKOUT (#estimate) -->
 <main class="view hide" id="v-est">
-  <div class="bar2"><a class="back" href="#shop" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><b data-t="ceT">Your price in birr</b><span class="pill soft" id="curpill">THB → birr</span></div>
+  <div class="bar2"><a class="back" href="#shop" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><b data-t="myBagT">Your bag</b><span></span></div>
   <section class="card hide" id="done">
     <span class="badge" data-t="doneB">Order received</span>
     <h2><span data-t="doneT">Order received. Your code:</span> <span id="dcode" class="code"></span></h2>
@@ -189,26 +121,18 @@
   </section>
   <form id="f" novalidate>
    <div class="fL">
-    <h1 id="knowH" data-t="knowT">Know your total.</h1>
-    <p class="sub" id="knowP" data-t="knowL">See the full price in birr, delivered to Addis Ababa.</p>
+    <h1 data-t="myBagT">Your bag</h1>
+    <p class="sub" data-t="myBagL">Check the colour and size, then place your order.</p>
     <div id="items"></div>
-    <button type="button" class="ghost" id="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="add2">Add another item</span></button>
-    <a class="btn ghost hide" id="more" href="#shop"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="moreShop">Add more from the shop</span></a>
-    <p class="small" id="nudge"></p>
+    <a class="btn ghost" id="more" href="#shop"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="moreShop">Add more from the shop</span></a>
    </div>
    <div class="fR">
     <section class="navy">
-      <div class="nh"><span class="lbl" data-t="totL">Estimated total, delivered to Addis</span><span class="badge" data-t="estB">Estimate</span></div>
+      <div class="nh"><span class="lbl" data-t="sTot">Total</span></div>
       <div class="big"><span id="tot">0</span> <em data-t="birr">birr</em></div>
-      <p class="rate" id="rate"></p>
-      
     </section>
-    <details class="card fold">
-      <summary><span><b data-t="brkT">How we got this price</b></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-      <ul class="brk" id="brk"></ul>
-    </details>
     <div id="bag2" class="when hide"></div>
-    <div class="note"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span data-t="est">This is an estimate. WIZ confirms the final price with you before you pay anything.</span></div>
+    <div class="note"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span data-t="est2">Each shop sets its own price. WIZ confirms your order with you before you pay.</span></div>
    </div>
    <div class="fL2">
     <section class="card">
@@ -219,7 +143,7 @@
         <div><label for="city" data-t="lCity">City</label><input id="city" value="Addis Ababa" maxlength="60" autocomplete="address-level2"></div>
       </div>
     </section>
-    <div class="obar"><p class="obt"><span data-t="obTot">Total</span> <b><span id="obTot">0</span> <span data-t="birrU">birr</span></b></p><button class="p go" type="submit" id="send"><span data-t="send">Place my order</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button><p class="err" id="ferr"></p><p class="small"><span data-t="obarN">We confirm the final price with you before you pay.</span> <a href="terms.html" data-t="termsL2">How orders work</a></p></div>
+    <div class="obar"><p class="obt"><span data-t="obTot">Total</span> <b><span id="obTot">0</span> <span data-t="birrU">birr</span></b></p><button class="p go" type="submit" id="send"><span data-t="send">Place my order</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button><p class="err" id="ferr"></p><p class="small"><span data-t="obarN2">We confirm your order with you before you pay.</span> <a href="terms.html" data-t="termsL2">How orders work</a></p></div>
    </div>
   </form>
 </main>

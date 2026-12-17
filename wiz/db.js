@@ -36,12 +36,12 @@ function fromRow(r){
   return {id:r.id, market:r.market || "th", shop:r.shop || "", seller:r.store || "", brand:r.brand || "",
     storeSlug: st ? st.slug : (r.brand ? slugOf(r.brand) : "wiz"), storeName: st ? st.name : (r.brand ? r.brand + " official store" : "WIZ Market"),
     storeKind: st ? st.kind : (r.brand ? "official" : "house"), storeAbout: st && st.about || "", storeCity: st && st.city || "", en:r.en || "", am:r.am || "",
-    price:+r.price || 0, size:r.size || "s", cat:r.cat || "", rating:+r.rating || 0, reviews:+r.reviews || 0, sold:+r.sold || 0,
+    price:+r.price || 0, birr:+r.birr || 0, size:r.size || "s", cat:r.cat || "", rating:+r.rating || 0, reviews:+r.reviews || 0, sold:+r.sold || 0,
     photos:!!r.photos, img:r.img || "", link:r.link || "", checked:r.checked || "", colors:arr(r.colors), sizes:arr(r.sizes), soldout:arr(r.soldout), addis:+r.addis || 0, ws:r.wholesale !== false};
 }
 function toRow(p){
   return {id:p.id, market:p.market || "th", shop:p.shop || "", store:p.seller || "", brand:p.brand || "", en:p.en || "", am:p.am || "",
-    price:+p.price || 0, size:p.size || "s", cat:p.cat || "", rating:+p.rating || null, reviews:+p.reviews || 0, sold:+p.sold || null,
+    price:+p.price || 0, birr:+p.birr || null, size:p.size || "s", cat:p.cat || "", rating:+p.rating || null, reviews:+p.reviews || 0, sold:+p.sold || null,
     photos:!!p.photos, img:p.img || "", link:p.link || "", checked:p.checked || null, colors:arr(p.colors), sizes:arr(p.sizes), soldout:arr(p.soldout),
     addis:+p.addis || null, active:p.active !== false, sort:+p.sort || 0};
 }
@@ -108,7 +108,7 @@ if (C.SUPABASE_URL && !LIVE) {
     },
     // Products for the shop come from the "products" table. Buyers only get items that are switched on, from approved sellers.
     async fetchProducts(){
-      const r = await sb.from("products").select("id,market,shop,store,brand,en,am,price,size,cat,rating,reviews,sold,photos,img,link,checked,colors,sizes,soldout,addis,wholesale,sellers(slug,name,kind,about,city)").order("sort").order("id");
+      const r = await sb.from("products").select("id,market,shop,store,brand,en,am,price,birr,size,cat,rating,reviews,sold,photos,img,link,checked,colors,sizes,soldout,addis,wholesale,sellers(slug,name,kind,about,city)").order("sort").order("id");
       if (r.error) throw r.error;
       return r.data.map(fromRow);
     },
@@ -197,7 +197,7 @@ if (C.SUPABASE_URL && !LIVE) {
       ok(await sb.from("sellers").update({status}).eq("id", id));
       ok(await sb.from("seller_accounts").update({staff_note: String(note || "").slice(0, 300)}).eq("seller_id", id));
     },
-    async waitingProducts(){ return ok(await sb.from("products").select("id,en,am,price,size,cat,img,colors,sizes,review,review_note,updated_at,sellers(name,slug)").neq("review", "approved").order("updated_at")); },
+    async waitingProducts(){ return ok(await sb.from("products").select("id,en,am,price,birr,size,cat,img,colors,sizes,review,review_note,updated_at,sellers(name,slug)").neq("review", "approved").order("updated_at")); },
     async reviewProduct(id, review, note){ ok(await sb.from("products").update({review, review_note: String(note || "").slice(0, 300)}).eq("id", id)); }
   };
 } else {
@@ -278,6 +278,9 @@ if (C.SUPABASE_URL && !LIVE) {
     },
     async allProducts(){
       if (!st.products) st.products = (C.PRODUCTS || []).map((p, i) => ({...toRow({...p, id: i + 1, sort: (i + 1) * 10}), seller_id: p.brand ? slugOf(p.brand) : "wiz"}));
+      // items saved in this browser before prices were in birr get their birr price once, like the database did
+      const S0 = {...DEF, ...st.settings};
+      st.products.forEach(p => { if (!(+p.birr > 0) && +p.price > 0) p.birr = api.price(S0, p.market || "th", [{price:p.price, size:p.size, qty:1}]).total || null; });
       // in the demo a store's id is its web name, and each row carries its store like the database does
       const ss = await api.sellers();
       st.products.forEach(p => { const x = ss.find(s => s.id === p.seller_id); p.sellers = x ? {slug:x.slug, name:x.name, kind:x.kind} : null; });
@@ -341,19 +344,19 @@ if (C.SUPABASE_URL && !LIVE) {
       Object.assign(s, {name:t("name"), about:t("about"), city:t("city"), phone:t("phone"), sells:t("sells"), doc_path:t("doc"), status:"pending"}); save();
       return api.sellerMe();
     },
-    async sellerProducts(){ const s = myShop(); if (!s) return []; await api.allProducts(); return st.products.filter(p => p.seller_id === s.id).map(p => ({id:p.id, en:p.en, am:p.am, price:p.price, size:p.size, cat:p.cat, img:p.img, colors:p.colors, sizes:p.sizes, wholesale:p.wholesale !== false, active:p.active !== false, review:p.review || "approved", review_note:p.review_note || "", updated_at:p.updated_at})).reverse(); },
+    async sellerProducts(){ const s = myShop(); if (!s) return []; await api.allProducts(); return st.products.filter(p => p.seller_id === s.id).map(p => ({id:p.id, en:p.en, am:p.am, birr:p.birr, cat:p.cat, img:p.img, colors:p.colors, sizes:p.sizes, wholesale:p.wholesale !== false, active:p.active !== false, review:p.review || "approved", review_note:p.review_note || "", updated_at:p.updated_at})).reverse(); },
     async uploadSellerImg(file){ if (!me2()) throw new Error("Please sign in first"); return await toUrl(await shrink(file, 640)); },
     async sellerSaveProduct(p){
       const s = myShop(); if (!s) throw new Error("Apply to sell first");
       if (s.status !== "approved") throw new Error("You can add items once your shop is approved");
       if (String(p.en || "").trim().length < 3) throw new Error("Item name: 3 to 120 letters");
-      if (!(+p.price > 0)) throw new Error("Please check the price");
+      if (!(Math.round(+p.birr) >= 1 && +p.birr <= 10000000)) throw new Error("Please check the price");
       if (!p.img) throw new Error("Please add a photo of the item");
       await api.allProducts();
-      const row = {en:String(p.en).trim(), am:String(p.am || "").trim(), price:+p.price, size:p.size || "s", cat:p.cat || "other", img:p.img, colors:arr(p.colors), sizes:arr(p.sizes), wholesale:p.wholesale !== false, store:s.name, review:"pending", review_note:"", updated_at:new Date().toISOString()};
+      const row = {en:String(p.en).trim(), am:String(p.am || "").trim(), price:0, birr:Math.round(+p.birr), size:"s", cat:p.cat || "other", img:p.img, colors:arr(p.colors), sizes:arr(p.sizes), wholesale:p.wholesale !== false, store:s.name, review:"pending", review_note:"", updated_at:new Date().toISOString()};
       if (p.id) { const x = st.products.find(v => v.id === p.id && v.seller_id === s.id); if (!x) throw new Error("Item not found"); Object.assign(x, row); save(); return x.id; }
       const id = Math.max(0, ...st.products.map(x => x.id)) + 1;
-      st.products.push({...row, id, seller_id:s.id, market:"th", shop:"WIZ seller", brand:"", link:"", soldout:[], photos:false, active:true, sort:1000}); save(); return id;
+      st.products.push({...row, id, seller_id:s.id, market:"et", shop:"WIZ seller", brand:"", link:"", soldout:[], photos:false, active:true, sort:1000}); save(); return id;
     },
     async sellerSetActive(id, on){ const s = myShop(); const x = s && (st.products || []).find(v => v.id === id && v.seller_id === s.id); if (!x) throw new Error("Item not found"); x.active = !!on; save(); },
     async sellerApps(){ return (await api.sellers()).filter(s => s.kind === "shop").map(s => ({id:s.id, name:s.name, slug:s.slug, status:s.status, about:s.about || "", city:s.city || "", created_at:s.created_at, seller_accounts:{phone:s.phone, sells:s.sells, doc_path:s.doc_path, staff_note:s.staff_note || ""}})).reverse(); },
@@ -368,9 +371,10 @@ if (C.SUPABASE_URL && !LIVE) {
 // Shared helpers
 api.market = (s, id) => (s.markets || []).find(m => m.id === id) || s.markets[0];
 api.up50 = n => Math.ceil(n / 50) * 50;
-// Products list. It comes from the "products" table (staff edit it on the desk).
+// Products list. It comes from the "products" table (sellers add items on the seller page, staff on the desk).
+// Each item's price is in birr ("birr"): the price the buyer pays. The shop price abroad ("price") is only for WIZ's own items.
 // If that can't load, or is empty, the shop falls back to the list in config.js, so it is never left blank.
-const good = p => p && p.active !== false && +p.price > 0 && p.img;
+const good = p => p && p.active !== false && +p.birr > 0 && p.img;
 let PROD = null;
 api.loadProducts = async () => {
   try { const r = await api.fetchProducts(); PROD = r && r.length ? r.filter(good) : null; }
@@ -379,7 +383,8 @@ api.loadProducts = async () => {
 };
 let BACKUP = null;
 api.products = () => PROD || (BACKUP = BACKUP || (C.PRODUCTS || []).map((p, i) => p && {...p, id: i + 1}).filter(good).map(p => fromRow({...p, store: p.seller})));
-// One order = one market, many items. Service and delivery are paid once per order, so each item gets cheaper as the order grows.
+// WIZ's own price calculator, used on the desk when staff add items from shops abroad: shop price, rate, fees and delivery to birr.
+// Buyers never see it; they see each item's birr price. One order = one market, many items.
 api.price = (s, market, items) => {
   const m = api.market(s, market), mult = +m.mult || 0;
   let item = 0, fee = 0, n = 0;
