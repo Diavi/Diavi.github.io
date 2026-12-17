@@ -43,6 +43,9 @@
       <path d="M84 66l22 10-6 22-20-6z" fill="#d9f759"/><circle cx="96" cy="78" r="3" fill="#171f34"/>
     </svg>
   </section>
+  <!-- A store profile (#store/nike): shown above everything else on a store page -->
+  <div class="sthead hide" id="sthead"></div>
+  <div class="strv hide" id="strv" role="tabpanel"></div>
   <!-- Who is shopping: one person, or a shop buying 10+ pieces to resell. Wholesale changes the cards to "Add to quote". -->
   <div class="mode" id="mode" role="group" aria-label="Shopping for"><button type="button" data-m="me" aria-pressed="true"><b data-t="mMe">For me</b><span data-t="mMeD">One piece or a few</span></button><button type="button" data-m="ws" aria-pressed="false"><b data-t="mWs">Wholesale</b><span id="mwsd">10+ pieces to resell</span></button></div>
   <p class="note hide" id="wsnote"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span data-t="wsNote">Add the items you want to resell, then ask for a quote. We reply on Telegram with a lower price per piece.</span></p>
@@ -50,7 +53,6 @@
   <section class="store" id="products">
     <label for="q" class="sr" data-t="qL">Search products</label>
     <div class="field srch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search: Nike, dress, bag" data-tp="qPh"></div>
-    <div class="sthead hide" id="sthead"></div>
     <div class="chips" id="cchips" role="group" aria-label="Category"></div>
     <div class="chips" id="bchips" role="group" aria-label="Brand"></div>
     <p class="small hide" id="bnote" data-t="brandD">Only from the brand's own official store, so it's original.</p>
@@ -68,6 +70,8 @@
   <footer>WIZ Market · <span data-t="foot">Trusted shops abroad, delivered to Addis Ababa</span> · <a href="https://t.me/WIZ_MARKET">Telegram @WIZ_MARKET</a> · <a href="terms.html" data-t="termsL">Terms and privacy</a></footer>
 </main>
 <div class="sbar hide" id="sbar"><div><span class="small" data-t="tot">Delivered to Addis</span><b><span id="stot">0</span> <span data-t="birr">birr</span></b></div><button type="button" class="p" id="sgo"><span data-t="sgo3">Check out</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+<!-- SCREEN: ONE PRODUCT (#item/12): photo, price, the store it comes from, and its reviews. -->
+<main class="view hide" id="v-item"><div id="itbox"></div></main>
 <!-- SCREEN: BY LINK. For items the shop doesn't list: paste any link and see the birr price. -->
 <main class="view hide" id="v-link">
   <div class="bar2"><a class="back" href="#shop" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><b data-t="lnT">Order by link</b><span></span></div>
@@ -269,7 +273,6 @@
     <div class="pkq"><label for="pkqty" data-t="lQty">Quantity</label><div class="step"><button type="button" data-q="-1" aria-label="Less">−</button><input id="pkqty" type="number" min="1" max="99" step="1" value="1" inputmode="numeric"><button type="button" data-q="1" aria-label="More">+</button></div></div>
     <p class="err" id="pkerr" role="alert"></p>
     <button class="p go" type="submit" id="pkgo"></button>
-    <div class="pkrv" id="pkrv"></div>
   </form>
 </div>
 </div>

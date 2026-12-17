@@ -28,7 +28,7 @@ const T = {
   wsEmpty:"የጥያቄ ዝርዝርዎ ባዶ ነው። ከሱቁ እቃ ይምረጡ ወይም ከታች ሊንክ ይለጥፉ።", wsLinkItem:"ከሊንክዎ የመጣ እቃ",
   wsUsual:(a,e)=>`በመደበኛ ዋጋ ወደ ${a} ብር ይሆናል (አንዱ ${e} ብር)። የጅምላ ዋጋዎ ከዚህ ያንሳል።`, wsPasteOk:n=>`${n} ሊንክ ተጨምሯል። ብዛቱን ያስተካክሉ።`,
   wsMsg:"የጅምላ ጥያቄ", wsPieces:"እቃ", wsNoteL:"ማስታወሻ",
-  revT:"የገዢዎች አስተያየት", rvAsk:"እቃዎ ደርሷል። እንዴት ነበር?", rvStars:"ኮከቦች", rvBody:"አጭር አስተያየት (አማራጭ)", rvName:"ስምዎ (አማራጭ፣ የመጀመሪያ ስም ብቻ)", rvSend:"አስተያየት ላክ", rvPick:"እባክዎ ኮከብ ይምረጡ።", rvWait:"እናመሰግናለን! አስተያየትዎ ካየነው በኋላ ይታያል።", rvDone:"እናመሰግናለን! አስተያየትዎ በገጹ ላይ ይታያል።", rvEdit:"አስተያየቴን ልቀይር", rvAnon:"የWIZ ገዢ", termsL:"ደንቦችና ግላዊነት", termsL2:"ትዕዛዝ እንዴት እንደሚሰራ", proofT:"የደረሱ እውነተኛ ትዕዛዞች", catT:"ለማዘዝ ዝግጁ", catD:"WIZ ከይፋዊና ከታመኑ ሱቆች የመረጣቸው። ዋጋው እስከ አዲስ አበባ ማድረሻን ያካትታል።", catAll:"ሁሉንም ይመልከቱ", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ተሽጧል`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ግምገማዎች`, catPhotos:"የገዢዎች ፎቶ አለው", catAddis:"አዲስ አበባ ሱቆች፦ ወደ", tProd:"እቃዎች", catNone:"ተጨማሪ እቃዎች በቅርቡ ይመጣሉ። በመነሻ ገጹ ላይ ማንኛውንም ሊንክ መለጠፍ ይችላሉ።", cAll:"ሁሉም", cDress:"ቀሚሶች", cSet:"ሙሉ ልብሶች", cSleep:"የመኝታ ልብስ", cBeauty:"ውበት", cBag:"ቦርሳዎች", cShoes:"ጫማዎች", cSport:"የስፖርት ልብስ", cBrands:"ብራንዶች", cBrandAll:"ሁሉም ብራንዶች", storeD:(b,s)=>`የ${b} ይፋዊ ሱቅ በ${s} ላይ። WIZ ከዚህ ሱቅ እቃዎችን መርጦ ወደ አዲስ አበባ ያመጣል። WIZ የ${b} አካል አይደለም።`, storeAll:"ሁሉም ሱቆች", wizRev:(a,n)=>`${a} · ${n} የWIZ ገዢዎች አስተያየት`, pkrvT:"የWIZ ገዢዎች አስተያየት", pkrvNone:"እስካሁን የWIZ ገዢዎች አስተያየት የለም። ገዢዎች እቃው ከደረሳቸው በኋላ አስተያየት መስጠት ይችላሉ።", tprT:"እያንዳንዱን እቃ ይገምግሙ", tprD:"ኮከቦችዎ ሌሎች ገዢዎችን ይረዳሉ። WIZ ካየው በኋላ በእቃው ላይ ይታያሉ።", tprSend:"ላክ", storeN:n=>`${n} እቃዎች`, brandOff:b=>`ይፋዊ የ${b} ሱቅ`, orig:"ኦሪጅናል", brandD:"ከብራንዱ ይፋዊ ሱቅ ብቻ። ኦሪጅናል ነው።", catBtn:"ይህን እዘዝ", catSeen:"ዋጋ የታየው", catOpen:"በሱቁ ይመልከቱ", promT2:"WIZ ቃል የሚገባው", pr1:"በሊንክዎ ያለውን እቃ ብቻ በትክክል እንገዛለን።", pr2:"ምንም ከመክፈልዎ በፊት የመጨረሻውን ዋጋ ያያሉ።", pr3:"በየደረጃው የእቃዎን እውነተኛ ፎቶ ያገኛሉ።", pr4:"በቴሌግራም @WIZ_MARKET እውነተኛ ሰዎች ይመልሱልዎታል።",
+  revT:"የገዢዎች አስተያየት", rvAsk:"እቃዎ ደርሷል። እንዴት ነበር?", rvStars:"ኮከቦች", rvBody:"አጭር አስተያየት (አማራጭ)", rvName:"ስምዎ (አማራጭ፣ የመጀመሪያ ስም ብቻ)", rvSend:"አስተያየት ላክ", rvPick:"እባክዎ ኮከብ ይምረጡ።", rvWait:"እናመሰግናለን! አስተያየትዎ ካየነው በኋላ ይታያል።", rvDone:"እናመሰግናለን! አስተያየትዎ በገጹ ላይ ይታያል።", rvEdit:"አስተያየቴን ልቀይር", rvAnon:"የWIZ ገዢ", termsL:"ደንቦችና ግላዊነት", termsL2:"ትዕዛዝ እንዴት እንደሚሰራ", proofT:"የደረሱ እውነተኛ ትዕዛዞች", catT:"ለማዘዝ ዝግጁ", catD:"WIZ ከይፋዊና ከታመኑ ሱቆች የመረጣቸው። ዋጋው እስከ አዲስ አበባ ማድረሻን ያካትታል።", catAll:"ሁሉንም ይመልከቱ", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ተሽጧል`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ግምገማዎች`, catPhotos:"የገዢዎች ፎቶ አለው", catAddis:"አዲስ አበባ ሱቆች፦ ወደ", tProd:"እቃዎች", catNone:"ተጨማሪ እቃዎች በቅርቡ ይመጣሉ። በመነሻ ገጹ ላይ ማንኛውንም ሊንክ መለጠፍ ይችላሉ።", cAll:"ሁሉም", cDress:"ቀሚሶች", cSet:"ሙሉ ልብሶች", cSleep:"የመኝታ ልብስ", cBeauty:"ውበት", cBag:"ቦርሳዎች", cShoes:"ጫማዎች", cSport:"የስፖርት ልብስ", cBrands:"ብራንዶች", cBrandAll:"ሁሉም ብራንዶች", storeD:(b,s)=>`የ${b} ይፋዊ ሱቅ በ${s} ላይ። WIZ ከዚህ ሱቅ እቃዎችን መርጦ ወደ አዲስ አበባ ያመጣል። WIZ የ${b} አካል አይደለም።`, storeAll:"ሁሉም ሱቆች", stTabP:"እቃዎች", stTabR:n=>`አስተያየቶች (${n})`, stI:"እቃዎች", stS:s=>`የ${s} ደረጃ`, stW:"የWIZ አስተያየቶች", stNew:"እስካሁን የለም", stRvNone:"ለዚህ ሱቅ እስካሁን የWIZ ገዢዎች አስተያየት የለም። ገዢዎች እቃው ከደረሳቸው በኋላ አስተያየት መስጠት ይችላሉ።", stShopSum:(s,a,n)=>`በ${s} ላይ፦ ${a} ኮከብ ከ${n} ደረጃዎች። እያንዳንዱ የእቃ ገጽ ወደ አስተያየቶቹ ይወስዳል።`, stWizD:"WIZ እነዚህን እቃዎች በታይላንድ ካሉ የታመኑ ሱቆች ይመርጣል።", stQ:"በዚህ ሱቅ ውስጥ ይፈልጉ", itBack:"ተመለስ", itSold:"ሻጭ", itVisit:"ሱቁን ይጎብኙ", itMore:"ከዚህ ሱቅ ተጨማሪ", itNone:"ይህ እቃ አሁን በሱቁ ውስጥ የለም።", itShopRevT:s=>`የ${s} ገዢዎች አስተያየት`, itShopRevD:s=>`እነዚህ WIZ እቃውን ከሚገዛበት ከ${s} የመጡ ናቸው።`, itRead:s=>`አስተያየቶቹን በ${s} ላይ ያንብቡ`, itWiz:"WIZ Market", itWizD:"WIZ ይህን እቃ ከታመነ ሱቅ ይገዛል።", wizRev:(a,n)=>`${a} · ${n} የWIZ ገዢዎች አስተያየት`, pkrvT:"የWIZ ገዢዎች አስተያየት", pkrvNone:"እስካሁን የWIZ ገዢዎች አስተያየት የለም። ገዢዎች እቃው ከደረሳቸው በኋላ አስተያየት መስጠት ይችላሉ።", tprT:"እያንዳንዱን እቃ ይገምግሙ", tprD:"ኮከቦችዎ ሌሎች ገዢዎችን ይረዳሉ። WIZ ካየው በኋላ በእቃው ላይ ይታያሉ።", tprSend:"ላክ", storeN:n=>`${n} እቃዎች`, brandOff:b=>`ይፋዊ የ${b} ሱቅ`, orig:"ኦሪጅናል", brandD:"ከብራንዱ ይፋዊ ሱቅ ብቻ። ኦሪጅናል ነው።", catBtn:"ይህን እዘዝ", catSeen:"ዋጋ የታየው", catOpen:"በሱቁ ይመልከቱ", promT2:"WIZ ቃል የሚገባው", pr1:"በሊንክዎ ያለውን እቃ ብቻ በትክክል እንገዛለን።", pr2:"ምንም ከመክፈልዎ በፊት የመጨረሻውን ዋጋ ያያሉ።", pr3:"በየደረጃው የእቃዎን እውነተኛ ፎቶ ያገኛሉ።", pr4:"በቴሌግራም @WIZ_MARKET እውነተኛ ሰዎች ይመልሱልዎታል።",
   prYou:"እቃውን የሚመርጡት እርስዎ ስለሆኑ WIZ ጥራቱን ቃል መግባት አይችልም። መጀመሪያ የሱቁን አስተያየቶችና የገዢዎች ፎቶ ይመልከቱ።", prChecks:"6ቱን ፈጣን ማረጋገጫዎች ይመልከቱ",
   add:"+ በእጅ አንድ ይጨምሩ", remove:"ያስወግዱ", item:"እቃ",
   tot:"አዲስ አበባ ድረስ", birr:"ብር",
@@ -85,7 +85,7 @@ const T = {
   soon:"Coming soon", open:"Open now", light:"Light", lightD:"Clothes, makeup", med:"Medium", medD:"Shoes, heavy dress", heavy:"Heavy", heavyD:"Bag, boots",
   remove:"Remove", item:"Item", noItems:"Your items show here. Type each price as the shop shows it.", pasteHint:"Tap and hold in the box, then tap Paste.", less:"Less", more:"More", mineT:"Your orders:", upd:"Last updated",
   nextS:["Next: we buy your items and they travel to WIZ in Bangkok.","Next: we check them and pack them for the next bag to Addis.","Next: your items fly to Addis Ababa.","Next: we contact you to pick up or deliver.","Your order is ready. Message @WIZ_MARKET to pick it up or get it delivered."], lShop:"Shop", lLink:"Product link", lPrice:"Price at the shop", lQty:"Quantity", lSize:"How heavy is it?", lNote:"Size and colour", notePh:"e.g. M, black",
-  bItem:"Items, bought for you", bServ:"WIZ service (once per order)", bDel:"Delivery to Addis (once per order)", bSize:"Weight fee", bOff:"Bigger order discount", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} sold`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} reviews`, catPhotos:"Buyer photos in reviews", catAddis:"In Addis shops: about", cAll:"All", cDress:"Dresses", cSet:"Sets", cSleep:"Sleepwear", cBeauty:"Beauty", cBag:"Bags", cShoes:"Shoes", cSport:"Sportswear", cBrands:"Brands", cBrandAll:"All brands", storeD:(b,s)=>`${b}'s own official store on ${s}. WIZ picks items from it and brings them to Addis. WIZ is not part of ${b}.`, storeAll:"All stores", wizRev:(a,n)=>`${a} · ${n} WIZ buyer review${n===1?"":"s"}`, pkrvT:"WIZ buyer reviews", pkrvNone:"No WIZ buyer reviews yet. Buyers can review an item after it reaches them.", tprT:"Rate each item", tprD:"Your stars help other buyers. They show on the item after WIZ checks them.", tprSend:"Send", storeN:n=>`${n} item${n===1?"":"s"}`, brandOff:b=>`Official ${b} store`, orig:"Original", brandD:"Only from the brand's own official store, so it's original.", catBtn:"Order this", catSeen:"Price checked", catOpen:"See it in the shop", bEach:"Average per item",
+  bItem:"Items, bought for you", bServ:"WIZ service (once per order)", bDel:"Delivery to Addis (once per order)", bSize:"Weight fee", bOff:"Bigger order discount", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} sold`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} reviews`, catPhotos:"Buyer photos in reviews", catAddis:"In Addis shops: about", cAll:"All", cDress:"Dresses", cSet:"Sets", cSleep:"Sleepwear", cBeauty:"Beauty", cBag:"Bags", cShoes:"Shoes", cSport:"Sportswear", cBrands:"Brands", cBrandAll:"All brands", storeD:(b,s)=>`${b}'s own official store on ${s}. WIZ picks items from it and brings them to Addis. WIZ is not part of ${b}.`, storeAll:"All stores", stTabP:"Products", stTabR:n=>`Reviews (${n})`, stI:"Items", stS:s=>`${s} rating`, stW:"WIZ reviews", stNew:"None yet", stRvNone:"No WIZ buyer reviews for this store yet. Buyers can review an item after it reaches them.", stShopSum:(s,a,n)=>`On ${s}: ${a} stars from ${n} ratings. Each product page links to its reviews there.`, stWizD:"WIZ picks these items from trusted shops in Thailand.", stQ:"Search in this store", itBack:"Back", itSold:"Sold by", itVisit:"Visit store", itMore:"More from this store", itNone:"This item is no longer in the shop.", itShopRevT:s=>`${s} buyer reviews`, itShopRevD:s=>`These are from ${s}, where WIZ buys this item.`, itRead:s=>`Read the reviews on ${s}`, itWiz:"WIZ Market", itWizD:"WIZ buys this item from a trusted shop.", wizRev:(a,n)=>`${a} · ${n} WIZ buyer review${n===1?"":"s"}`, pkrvT:"WIZ buyer reviews", pkrvNone:"No WIZ buyer reviews yet. Buyers can review an item after it reaches them.", tprT:"Rate each item", tprD:"Your stars help other buyers. They show on the item after WIZ checks them.", tprSend:"Send", storeN:n=>`${n} item${n===1?"":"s"}`, brandOff:b=>`Official ${b} store`, orig:"Original", brandD:"Only from the brand's own official store, so it's original.", catBtn:"Order this", catSeen:"Price checked", catOpen:"See it in the shop", bEach:"Average per item",
   needLink:"Add a link and a price for each item.", needPhone:"Add your full phone number.", soonMsg:"This market opens soon. Send the link to @WIZ_MARKET.",
   notFound:"No order found with that code. Check it and try again.", done:"Done", now:"Now", next:"Next", noPhoto:"Photo coming",
   price:"Final price", copied:"Copied.", copyFail:"Select the text and copy it.", sending:"Sending…", fail:"Not sent. Please try again.",
@@ -290,11 +290,10 @@ const wizLine = p => { const r = RT[p.id]; return r && +r.n ? t("wizRev")((+r.av
 const badge = () => `<span class="pbadge"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("orig"))}</span>`;
 function renderCat(){
   // a store page (#store/nike) shows only that store's items, under a short note on who runs it
-  const all = prods(), sp = storeSel && all.find(p => p.storeSlug === storeSel && p.storeKind === "official");
+  const all = prods(), sp = storeSel && all.find(p => p.storeSlug === storeSel);
   if (!sp) storeSel = "";
   const cat = sp ? all.filter(p => p.storeSlug === storeSel) : all;
-  $("#sthead").innerHTML = sp ? `<div class="sth"><span class="pbadge"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("orig"))}</span><h2>${esc(t("brandOff")(sp.brand))}</h2></div>
-    <p>${esc(t("storeD")(sp.brand, sp.shop || "Shopee"))}</p><p class="small">${esc(t("storeN")(cat.length))} · <a href="#shop">${esc(t("storeAll"))}</a></p>` : "";
+  drawStore(sp, cat);
   $("#sthead").classList.toggle("hide", !sp);
   const have = new Set(cat.map(p => p.cat));
   const brands = [...new Set(cat.map(p => p.brand).filter(Boolean))];
@@ -313,10 +312,10 @@ function renderCat(){
     const added = ws && inQuote.has(p.link);
     const price = ws ? `<span class="pp">${esc(t("wsEach")(wsMin(), fmt(birrBulk(p))))}</span><span class="pws">${esc(t("wsAsk"))}</span>`
       : `<span class="pp">${fmt(birrOne(p))} <small>${esc(t("birr"))}</small></span>${+p.addis > birrOne(p) ? `<span class="pad">${esc(t("catAddis"))} ${fmt(+p.addis)} ${esc(t("birr"))}</span>` : ""}`;
-    return `<article class="pc${ws ? " ws" : ""}" id="p${i}"><div class="pim"><img src="${esc(p.img||"")}" alt="" loading="lazy" width="300" height="300">${p.brand ? badge() : ""}</div><div class="pb">
-      <b class="pn">${esc(L(p.en||"", p.am||p.en||""))}</b>
+    return `<article class="pc${ws ? " ws" : ""}" id="p${i}"><a class="pim" href="#item/${esc(p.id)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.img||"")}" alt="" loading="lazy" width="300" height="300">${p.brand ? badge() : ""}</a><div class="pb">
+      <a class="pn" href="#item/${esc(p.id)}">${esc(L(p.en||"", p.am||p.en||""))}</a>
       ${price}
-      ${wizLine(p) ? (ws ? `<span class="pwz"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc(wizLine(p))}</span>` : `<button type="button" class="pwz" data-rv-p="${i}"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc(wizLine(p))}</button>`) : ""}
+      ${wizLine(p) ? `<a class="pwz" href="#item/${esc(p.id)}#rv"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc(wizLine(p))}</a>` : ""}
       ${+p.rating || cnt(p) ? `<span class="prs">${esc(p.shop || "")} ${+p.rating ? `<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc((+p.rating).toFixed(1))}` : ""}${+p.rating && cnt(p) ? " · " : ""}${esc(cnt(p))}</span>` : ""}
       ${p.brand ? (p.storeKind === "official" && !sp ? `<a class="pof" href="#store/${esc(encodeURIComponent(p.storeSlug))}"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("brandOff")(p.brand))}</a>` : `<span class="pof"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("brandOff")(p.brand))}</span>`) : ""}
       ${p.photos ? `<span class="pph"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("catPhotos"))}</span>` : ""}
@@ -333,7 +332,123 @@ function renderCat(){
   $("#mwsd").textContent = t("wsMinD")(wsMin());
   $("#wsnote").classList.toggle("hide", !ws);
   renderBar();
+  if (view === "item") renderItem();
 }
+
+// THE STORE PROFILE (#store/nike), like a shop page on Shopee: who the store is, its numbers,
+// then two tabs: its products and what WIZ buyers said about them.
+// Official brand stores are run by WIZ, and the page says so. WIZ Market's own picks are store "wiz".
+let storeTab = "p", storeRv = [], storeRvFor = "";
+const initials = s => String(s || "").replace(/official store/i, "").trim().split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase() || "W";
+const kfmt = n => n >= 1000 ? (Math.floor(n / 100) / 10) + "k" : String(n);
+function storeStats(cat){
+  let sw = 0, ss = 0, wn = 0, ws = 0;
+  cat.forEach(p => { const n = +p.reviews || 0, r = +p.rating || 0; if (r) { const w = n || 1; sw += w; ss += r * w; }
+    const q = RT[p.id]; if (q && +q.n) { wn += +q.n; ws += +q.avg * +q.n; } });
+  return {items: cat.length, shop: sw ? (ss / sw).toFixed(1) : "", shopN: cat.reduce((s, p) => s + (+p.reviews || 0), 0), wiz: wn ? (ws / wn).toFixed(1) : "", wizN: wn};
+}
+function storeCard(p, cat, small){
+  const off = p.storeKind === "official", st = storeStats(cat), shop = p.shop || "Shopee";
+  const name = off ? t("brandOff")(p.brand) : t("itWiz");
+  return `<div class="sth${small ? " sm" : ""}"><span class="sav${off ? "" : " wiz"}" aria-hidden="true">${esc(off ? initials(p.brand) : "W")}</span><div class="stn"><h2>${esc(name)}</h2>${off ? badge() : ""}</div></div>
+    <dl class="stat">
+      <div><dt>${esc(t("stI"))}</dt><dd>${st.items}</dd></div>
+      <div><dt>${esc(t("stS")(shop))}</dt><dd>${st.shop ? `<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc(st.shop)}` : "–"}</dd></div>
+      <div><dt>${esc(t("stW"))}</dt><dd>${st.wiz ? `<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc(st.wiz)} <small>(${st.wizN})</small>` : `<small>${esc(t("stNew"))}</small>`}</dd></div>
+    </dl>`;
+}
+function drawStore(sp, cat){
+  const box = $("#sthead"), on = !!sp;
+  $("#v-shop").classList.toggle("instore", on);
+  box.classList.toggle("hide", !on);
+  $("#q").placeholder = on ? t("stQ") : t("qPh");
+  if (!on) { storeTab = "p"; $("#strv").classList.add("hide"); $("#products").classList.remove("instab"); return; }
+  const off = sp.storeKind === "official", st = storeStats(cat), shop = sp.shop || "Shopee";
+  box.innerHTML = `<a class="back" href="#shop" aria-label="${esc(t("storeAll"))}"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span>${esc(t("storeAll"))}</span></a>
+    ${storeCard(sp, cat)}
+    <p class="stabout">${esc(off ? t("storeD")(sp.brand, shop) : t("stWizD"))}</p>
+    <div class="sttabs" role="tablist"><button type="button" role="tab" data-st="p" aria-selected="${storeTab === "p"}">${esc(t("stTabP"))}</button><button type="button" role="tab" data-st="r" aria-selected="${storeTab === "r"}">${esc(t("stTabR")(st.wizN))}</button></div>`;
+  $("#products").classList.toggle("instab", storeTab === "r");
+  $("#strv").classList.toggle("hide", storeTab !== "r");
+  if (storeTab === "r") drawStoreReviews(sp, cat);
+}
+function drawStoreReviews(sp, cat){
+  const st = storeStats(cat), shop = sp.shop || "Shopee", key = sp.storeSlug + ":" + st.wizN;
+  const shopSum = st.shop ? `<p class="small">${esc(t("stShopSum")(shop, st.shop, kfmt(st.shopN)))}</p>` : "";
+  const list = () => storeRv.length ? storeRv.map(r => { const p = cat.find(x => x.id === r.product_id) || {};
+      return `<figure class="rv srv"><a class="srvp" href="#item/${esc(r.product_id)}"><img src="${esc(p.img || "")}" alt="" width="44" height="44" loading="lazy"><span>${esc(L(p.en || "", p.am || p.en || ""))}</span></a><div class="stars" aria-label="${r.stars} ${esc(t("rvStars"))}">${starLine(r.stars)}</div>${r.body ? `<p>${esc(r.body)}</p>` : ""}<figcaption>${esc(r.name || t("rvAnon"))}</figcaption></figure>`; }).join("")
+    : `<p class="small">${esc(t("stRvNone"))}</p>`;
+  if (storeRvFor === key) { $("#strv").innerHTML = list() + shopSum; return; }
+  storeRvFor = key; storeRv = [];
+  $("#strv").innerHTML = (st.wizN ? "" : list()) + shopSum;
+  if (!st.wizN) return;
+  Promise.all(cat.filter(p => RT[p.id] && +RT[p.id].n).map(p => W.productReviews(p.id).then(rs => (rs || []).map(r => ({...r, product_id: r.product_id || p.id}))).catch(() => [])))
+    .then(all => { if (storeRvFor !== key) return; storeRv = all.flat().sort((x, y) => String(y.created_at).localeCompare(String(x.created_at))); if (storeTab === "r" && storeSel === sp.storeSlug) $("#strv").innerHTML = list() + shopSum; });
+}
+$("#sthead").addEventListener("click", e => { const b = e.target.closest("[data-st]"); if (!b || b.dataset.st === storeTab) return; storeTab = b.dataset.st; renderCat(); });
+
+// THE PRODUCT PAGE (#item/12), like a product page on Shopee: photo, price, the store it comes from,
+// then reviews: WIZ buyers' own reviews first, then the shop's rating, clearly labelled as the shop's.
+let itemSel = null, itemRv = [], itemRvFor = null, itemFrom = "", lastHash = "";
+const findItem = id => prods().find(p => String(p.id) === String(id));
+function renderItem(){
+  const p = findItem(itemSel), box = $("#itbox");
+  if (!p) { box.innerHTML = `<div class="bar2"><a class="back" href="#shop" aria-label="${esc(t("itBack"))}"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><b></b><span></span></div><p class="empty">${esc(t("itNone"))}</p>`; return; }
+  const ws = mode === "ws", nm = L(p.en || "", p.am || p.en || ""), off = p.storeKind === "official";
+  const mine = prods().filter(x => x !== p && x.storeSlug && x.storeSlug === p.storeSlug);
+  const added = ws && bulk.some(x => x.link === p.link);
+  const price = ws ? `<span class="pp">${esc(t("wsEach")(wsMin(), fmt(birrBulk(p))))}</span><span class="pws">${esc(t("wsAsk"))}</span>`
+    : `<span class="pp">${fmt(birrOne(p))} <small>${esc(t("birr"))}</small></span>${+p.addis > birrOne(p) ? `<span class="pad">${esc(t("catAddis"))} ${fmt(+p.addis)} ${esc(t("birr"))}</span>` : ""}`;
+  const shopLine = +p.rating || cnt(p) ? `${+p.rating ? `<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><b>${esc((+p.rating).toFixed(1))}</b>` : ""}${+p.rating && cnt(p) ? " · " : ""}${esc(cnt(p))}` : "";
+  const seen = p.checked ? new Date(p.checked + "T12:00:00").toLocaleDateString(lang==="am" ? "am-ET" : "en-GB", {day:"numeric", month:"short"}) : "";
+  const r = RT[p.id];
+  box.innerHTML = `<div class="bar2"><a class="back" href="#${esc(itemFrom || "shop")}" id="itback" aria-label="${esc(t("itBack"))}"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><b></b><span></span></div>
+  <div class="itg">
+    <div class="itim"><img src="${esc(p.img || "")}" alt="${esc(nm)}" width="600" height="600">${p.brand ? badge() : ""}</div>
+    <div class="itb">
+      <h1 class="itn">${esc(nm)}</h1>
+      <div class="itp">${price}</div>
+      ${r && +r.n ? `<a class="pwz" href="#rv"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc(wizLine(p))}</a>` : ""}
+      ${shopLine ? `<span class="prs">${esc(p.shop || "")} ${shopLine}</span>` : ""}
+      ${p.photos ? `<span class="pph"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("catPhotos"))}</span>` : ""}
+      ${seen ? `<span class="pck">${esc(t("catSeen"))} ${esc(seen)}</span>` : ""}
+      <button type="button" class="${added ? "ghost" : "p"} go" id="itadd">${esc(t(ws ? (added ? "wsIn" : "wsBtn") : "catBtn2"))}</button>
+      <a class="itst" href="#store/${esc(encodeURIComponent(p.storeSlug || "wiz"))}">
+        <span class="small">${esc(t("itSold"))}</span>
+        ${storeCard(p, prods().filter(x => x.storeSlug === p.storeSlug), true)}
+        <span class="btn">${esc(t("itVisit"))}<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span>
+      </a>
+    </div>
+  </div>
+  <section class="itrv" id="rv">
+    <h2>${esc(t("pkrvT"))}${r && +r.n ? ` <small>${esc(wizLine(p))}</small>` : ""}</h2>
+    <div id="itrvl">${r && +r.n ? "" : `<p class="small">${esc(t("pkrvNone"))}</p>`}</div>
+    ${shopLine ? `<h2>${esc(t("itShopRevT")(p.shop || "Shopee"))} <small>${shopLine}</small></h2>
+    <p class="small">${esc(t("itShopRevD")(p.shop || "Shopee"))}${p.photos ? " " + esc(t("catPhotos")) + "." : ""}</p>
+    ${/^https:\/\//.test(p.link || "") ? `<a class="pln" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t("itRead")(p.shop || "Shopee"))}</a>` : ""}` : ""}
+  </section>
+  ${mine.length ? `<section class="itmore"><h2>${esc(t("itMore"))}</h2><div class="rrow">${mine.slice(0, 10).map(x => `<a class="rc" href="#item/${esc(x.id)}"><img src="${esc(x.img || "")}" alt="" loading="lazy" width="140" height="140"><span class="pn">${esc(L(x.en || "", x.am || x.en || ""))}</span><b>${fmt(birrOne(x))} ${esc(t("birr"))}</b></a>`).join("")}</div></section>` : ""}`;
+  drawItemReviews(p);
+  if (r && +r.n && itemRvFor !== p.id) {
+    itemRvFor = p.id; itemRv = [];
+    W.productReviews(p.id).then(rs => { itemRv = rs || []; if (itemSel != null && String(itemSel) === String(p.id)) drawItemReviews(p); }).catch(e => console.error(e));
+  }
+}
+function drawItemReviews(p){
+  if (itemRvFor !== p.id || !itemRv.length) return;
+  $("#itrvl").innerHTML = itemRv.map(r => `<figure class="rv"><div class="stars" aria-label="${r.stars} ${esc(t("rvStars"))}">${starLine(r.stars)}</div>${r.body ? `<p>${esc(r.body)}</p>` : ""}<figcaption>${esc(r.name || t("rvAnon"))}</figcaption></figure>`).join("");
+}
+$("#itbox").addEventListener("click", e => {
+  const b = e.target.closest("#itadd"); if (!b) return;
+  const p = findItem(itemSel); if (!p) return;
+  if (mode === "ws") {
+    if (bulk.some(x => x.link === p.link)) { go("wholesale"); return; }
+    addBulk({shop: p.shop, link: p.link || "", name: p.en || "", img: p.img || "", price: +p.price || 0, size: p.size || "s", qty: wsMin()});
+    renderCat(); return;
+  }
+  if ((p.colors||[]).length || (p.sizes||[]).length) { openPick(p, b); return; }
+  if (addToBag(p, "", "", 1)) flashAdded(b);
+});
 function renderInfo(){
   // checks and tips
   $("#checks").innerHTML = CHECKS.map((c,i) => { const x = lang==="am" ? c[1] : c[0]; return `<li><span class="num">${i+1}</span><div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div></li>`; }).join("");
@@ -589,8 +704,8 @@ $("#tf").addEventListener("submit", e => { e.preventDefault(); const c = $("#cod
 // The screens. The part of the address after # says which screen shows:
 // #shop (the store, also #products), #wholesale, #link, #estimate (the bag and checkout), #track, #account,
 // or an order code like #WIZ-AB12C (opens Track with that order).
-const VIEWS = {shop:"v-shop", products:"v-shop", wholesale:"v-bulk", link:"v-link", estimate:"v-est", track:"v-track", account:"v-acc"};
-const TABS = {shop:"shop", products:"shop", wholesale:"ws", link:"link", estimate:"shop", track:"track", account:"acc"};
+const VIEWS = {item:"v-item", shop:"v-shop", products:"v-shop", wholesale:"v-bulk", link:"v-link", estimate:"v-est", track:"v-track", account:"v-acc"};
+const TABS = {item:"shop", shop:"shop", products:"shop", wholesale:"ws", link:"link", estimate:"shop", track:"track", account:"acc"};
 let view = "shop";
 const go = v => { if (location.hash === "#" + v) route(); else location.hash = "#" + v; };
 function route(){
@@ -598,9 +713,12 @@ function route(){
   let v = "shop", code = "", spot = null;
   const sm = /^store\/([a-z0-9-]+)$/.exec(h);
   const was = storeSel; storeSel = sm ? sm[1] : "";
-  if (sm && storeSel !== was) { catSel = "all"; brandSel = ""; query = ""; $("#q").value = ""; }
+  if (sm && storeSel !== was) { catSel = "all"; brandSel = ""; query = ""; $("#q").value = ""; storeTab = "p"; }
   if (storeSel !== was) renderCat();
-  if (VIEWS[h]) v = h;
+  const im = /^item\/([0-9]+)(#rv)?$/.exec(h);
+  if (im) { v = "item"; if (!/^item\//.test(lastHash)) itemFrom = lastHash; itemSel = im[1]; if (im[2]) spot = "rv"; }
+  else if (h === "item") v = "shop";
+  else if (VIEWS[h]) v = h;
   else if (sm) v = "shop";
   else if (/^WIZ-/i.test(h)) { v = "track"; code = h; }
   else if (!h && q) { v = "track"; code = q; }
@@ -609,7 +727,8 @@ function route(){
     if (box) { spot = el; v = Object.keys(VIEWS).find(k => VIEWS[k] === box.id) || "shop"; }
   }
   if (v === "products") { v = "shop"; spot = spot || $("#products"); }
-  view = v;
+  view = v; lastHash = h;
+  if (v === "item") { renderItem(); if (spot === "rv") spot = $("#rv"); }
   const show = VIEWS[v];
   Object.values(VIEWS).forEach(id => $("#" + id).classList.toggle("hide", id !== show));
   document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.v === TABS[v]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -629,8 +748,6 @@ $("#mode").addEventListener("click", e => {
 });
 // A product's button. For me: put it in the bag (the order form). Wholesale: put it in the quote list.
 $("#cgrid").addEventListener("click", e => {
-  const rv = e.target.closest("button[data-rv-p]");
-  if (rv) { const q = prods()[+rv.dataset.rvP]; if (q) openPick(q, rv); return; }
   const b = e.target.closest("button[data-p]"); if (!b) return;
   const p = prods()[+b.dataset.p]; if (!p) return;
   if (mode === "ws") {
@@ -675,20 +792,10 @@ function openPick(p, from){
   $("#pkb").classList.toggle("hide", !p.brand);
   $("#pkp").textContent = `${fmt(birrOne(p))} ${t("birr")}`;
   $("#pkqty").value = 1; $("#pkerr").textContent = "";
-  showPickReviews(p);
   $("#pkx").setAttribute("aria-label", t("pkClose"));
   renderPick();
   $("#pick").classList.remove("hide"); document.body.classList.add("noscroll");
   setTimeout(() => ($("#pkopts button[aria-pressed=false]:not([disabled])") || $("#pkgo")).focus(), 30);
-}
-// The sheet also shows what WIZ buyers said about this item
-async function showPickReviews(p){
-  const box = $("#pkrv"), head = `<h3>${esc(t("pkrvT"))}${wizLine(p) ? ` <small>${esc(wizLine(p))}</small>` : ""}</h3>`;
-  box.innerHTML = head + `<p class="small">${esc(t("pkrvNone"))}</p>`;
-  if (!RT[p.id]) return;
-  let rs = []; try { rs = await W.productReviews(p.id); } catch(e) { console.error(e); }
-  if (!pk || pk.p !== p || !rs.length) return;
-  box.innerHTML = head + rs.slice(0, 5).map(r => `<figure class="rv"><div class="stars" aria-label="${r.stars} ${esc(t("rvStars"))}">${starLine(r.stars)}</div>${r.body ? `<p>${esc(r.body)}</p>` : ""}<figcaption>${esc(r.name || t("rvAnon"))}</figcaption></figure>`).join("");
 }
 function renderPick(){
   const o = pkOpts(pk.p), need = pkNeed();
