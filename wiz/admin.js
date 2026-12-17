@@ -24,31 +24,37 @@ async function load(){
 $("#reload").addEventListener("click", () => { load(); loadProducts(); loadReviews(); });
 
 // Reviews: new ones wait here until staff approve them. Only approved ones show on the shop.
-let reviews = [];
-async function loadReviews(){
-  try { reviews = await W.allReviews(); } catch(e) { $("#rvlist").innerHTML = `<p class="err">Could not load reviews. ${esc(e.message||"")}</p>`; return; }
-  const waiting = reviews.filter(r => !r.approved).length;
-  $("#rvhead").textContent = waiting ? `Reviews: ${waiting} waiting for you` : "Reviews";
-  $("#rvlist").innerHTML = reviews.length ? reviews.map(r => `<div class="panel" style="margin-top:10px">
-    <div><b>${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</b> · ${esc(r.name || "No name")} · <a href="#" data-find="${esc(r.code)}">${esc(r.code)}</a> · ${esc(new Date(r.created_at).toLocaleDateString("en-GB"))}${r.approved ? ' · <span class="small">On the shop</span>' : ' · <b>Waiting</b>'}</div>
+// Two kinds: order reviews (the whole order) and item reviews (one product, shown on that product).
+let reviews = [], previews = [];
+const rvRow = (r, kind) => `<div class="panel" style="margin-top:10px">
+    <div><b>${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</b>${kind === "p" ? ` · ${esc(r.products?.en || "Item " + r.product_id)}` : ` · ${esc(r.name || "No name")}`} · <a href="#" data-find="${esc(r.code)}">${esc(r.code)}</a> · ${esc(new Date(r.created_at).toLocaleDateString("en-GB"))}${r.approved ? ' · <span class="small">On the shop</span>' : ' · <b>Waiting</b>'}</div>
     ${r.body ? `<p style="margin:6px 0">${esc(r.body)}</p>` : ""}
-    <div class="acts">${r.approved ? `<button type="button" data-rv="hide" data-id="${r.id}">Hide from shop</button>` : `<button type="button" class="p" data-rv="ok" data-id="${r.id}">Approve</button>`}<button type="button" data-rv="del" data-id="${r.id}">Delete</button></div>
-  </div>`).join("") : `<p class="small">No reviews yet.</p>`;
+    <div class="acts">${r.approved ? `<button type="button" data-rv="hide" data-kind="${kind}" data-id="${r.id}">Hide from shop</button>` : `<button type="button" class="p" data-rv="ok" data-kind="${kind}" data-id="${r.id}">Approve</button>`}<button type="button" data-rv="del" data-kind="${kind}" data-id="${r.id}">Delete</button></div>
+  </div>`;
+async function loadReviews(){
+  try { [reviews, previews] = await Promise.all([W.allReviews(), W.allProductReviews()]); }
+  catch(e) { $("#rvlist").innerHTML = `<p class="err">Could not load reviews. ${esc(e.message||"")}</p>`; return; }
+  const waiting = reviews.filter(r => !r.approved).length + previews.filter(r => !r.approved).length;
+  $("#rvhead").textContent = waiting ? `Reviews: ${waiting} waiting for you` : "Reviews";
+  $("#rvlist").innerHTML = reviews.length ? reviews.map(r => rvRow(r, "o")).join("") : `<p class="small">No order reviews yet.</p>`;
+  $("#prvlist").innerHTML = previews.length ? previews.map(r => rvRow(r, "p")).join("") : `<p class="small">No item reviews yet.</p>`;
 }
-$("#rvlist").addEventListener("click", async e => {
+async function onReview(e){
   const f = e.target.closest("[data-find]");
   if (f) { e.preventDefault(); tab = "all"; $("#q").value = f.dataset.find; render(); $("#orders").scrollIntoView(); return; }
   const b = e.target.closest("button[data-rv]"); if (!b) return;
-  const id = +b.dataset.id;
+  const id = +b.dataset.id, item = b.dataset.kind === "p";
   // Delete takes two taps, so a slip of the finger never removes a review.
   if (b.dataset.rv === "del" && !b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to delete"; return; }
   b.disabled = true;
   try {
-    if (b.dataset.rv === "del") await W.deleteReview(id);
-    else await W.updateReview(id, {approved: b.dataset.rv === "ok"});
+    if (b.dataset.rv === "del") await (item ? W.deleteProductReview(id) : W.deleteReview(id));
+    else await (item ? W.updateProductReview(id, {approved: b.dataset.rv === "ok"}) : W.updateReview(id, {approved: b.dataset.rv === "ok"}));
   } catch(x) { b.disabled = false; b.insertAdjacentHTML("afterend", ` <span class="err">${esc(x.message || "Failed")}</span>`); return; }
   loadReviews();
-});
+}
+$("#rvlist").addEventListener("click", onReview);
+$("#prvlist").addEventListener("click", onReview);
 $("#q").addEventListener("input", render);
 
 function render(){
@@ -135,32 +141,39 @@ $("#list").addEventListener("change", async e => {
 function alertBox(box, err){ const s = box.querySelector("[data-ok2]") || box.querySelector("[data-ok]"); if (s) s.textContent = "Something went wrong: " + (err.message || err); console.error(err); }
 
 // Products: the items buyers see in the shop. Add, change, hide or show them here.
-let prods = [], pedit = null, pimg = "";
+let prods = [], stores = [], pedit = null, pimg = "";
 const list = v => String(v || "").split(",").map(x => x.trim()).filter(Boolean);
 const catName = {dress:"Dresses", set:"Sets", sleep:"Sleepwear", beauty:"Beauty", bag:"Bags", shoes:"Shoes", sport:"Sport"};
 async function loadProducts(){
-  try { prods = await W.allProducts(); } catch(e) { $("#plist").innerHTML = `<p class="err">Could not load products. ${esc(e.message||"")}</p>`; return; }
+  try { [stores, prods] = await Promise.all([W.sellers(), W.allProducts()]); } catch(e) { $("#plist").innerHTML = `<p class="err">Could not load products. ${esc(e.message||"")}</p>`; return; }
   renderProducts();
 }
 function renderProducts(){
   const on = prods.filter(p => p.active !== false).length;
   $("#pdhead").textContent = `Products: ${on} in the shop` + (prods.length > on ? `, ${prods.length - on} hidden` : "");
   const q = $("#pq").value.trim().toLowerCase();
-  const show = prods.filter(p => !q || [p.en, p.am, p.brand, p.store, p.shop].some(v => String(v||"").toLowerCase().includes(q)));
+  const show = prods.filter(p => !q || [p.en, p.am, p.brand, p.store, p.shop, storeOf(p).name].some(v => String(v||"").toLowerCase().includes(q)));
   $("#plist").innerHTML = show.length ? show.map(p => `<div class="prow${p.active === false ? " off" : ""}">
     <img src="${esc(p.img||"")}" alt="" loading="lazy">
-    <div><b>${esc(p.en)}</b><div class="small">${esc(p.price)} THB · ${esc(catName[p.cat]||p.cat||"")}${p.brand ? ` · ${esc(p.brand)} official` : ""} · ${esc(p.store||p.shop||"")}${p.active === false ? " · <b>Hidden</b>" : ""}</div></div>
+    <div><b>${esc(p.en)}</b><div class="small">${esc(p.price)} THB · ${esc(catName[p.cat]||p.cat||"")} · ${esc(storeOf(p).name || "No store")}${p.active === false ? " · <b>Hidden</b>" : ""}</div></div>
     <div class="acts"><button type="button" data-pe="${p.id}">Edit</button><button type="button" data-pv="${p.id}">${p.active === false ? "Show" : "Hide"}</button></div>
   </div>`).join("") : `<p class="small">No products here.</p>`;
 }
 $("#pq").addEventListener("input", renderProducts);
+const storeOf = p => stores.find(s => s.id === p.seller_id) || {};
+function fillStores(sel){
+  $("#p_seller").innerHTML = stores.map(s => `<option value="${esc(s.id)}">${esc(s.kind === "house" ? s.name + " (not an official store)" : s.name)}</option>`).join("") + `<option value="new">New official store…</option>`;
+  $("#p_seller").value = sel || (stores.find(s => s.kind === "house") || {}).id || "";
+  $("#p_newst").classList.toggle("hide", $("#p_seller").value !== "new");
+}
+$("#p_seller").addEventListener("change", () => { $("#p_newst").classList.toggle("hide", $("#p_seller").value !== "new"); if ($("#p_seller").value === "new") $("#p_brand").focus(); });
 function showPimg(){ $("#p_imgprev").src = pimg; $("#p_imgprev").classList.toggle("hide", !pimg); }
 function openForm(p){
   pedit = p || null; pimg = p ? p.img || "" : "";
   $("#pfh").textContent = p ? "Change product" : "Add product";
   const v = (k, x) => { $("#p_"+k).value = x ?? ""; };
   v("en", p?.en); v("am", p?.am); v("price", p?.price); v("size", p?.size || "s"); v("cat", p?.cat || "dress");
-  v("shop", p ? p.shop : "Shopee"); v("store", p?.store); v("brand", p?.brand); v("link", p?.link);
+  v("shop", p ? p.shop : "Shopee"); v("store", p?.store); v("brand", ""); v("link", p?.link); fillStores(p?.seller_id);
   v("rating", p?.rating); v("reviews", p?.reviews || ""); v("sold", p?.sold); v("addis", p?.addis);
   v("colors", (p?.colors||[]).join(", ")); v("sizes", (p?.sizes||[]).join(", ")); v("soldout", (p?.soldout||[]).join(", "));
   v("checked", p?.checked || new Date().toISOString().slice(0,10));
@@ -191,15 +204,21 @@ $("#pf").addEventListener("submit", async e => {
   e.preventDefault();
   const g = k => $("#p_"+k).value.trim(), n = k => g(k) === "" ? null : +g(k);
   const link = g("link");
-  const row = {en: g("en"), am: g("am"), price: n("price"), size: g("size"), cat: g("cat"), shop: g("shop"), store: g("store"), brand: g("brand"),
+  const sid = g("seller");
+  const row = {en: g("en"), am: g("am"), price: n("price"), size: g("size"), cat: g("cat"), shop: g("shop"), store: g("store"),
     link, rating: n("rating"), reviews: Math.round(n("reviews") || 0), sold: n("sold") == null ? null : Math.round(n("sold")), addis: n("addis") == null ? null : Math.round(n("addis")),
     colors: list(g("colors")), sizes: list(g("sizes")), soldout: list(g("soldout")), checked: g("checked") || null, sort: Math.round(n("sort") || 0),
     photos: $("#p_photos").checked, active: $("#p_active").checked, img: pimg};
   const bad = !row.en ? "Add a name in English." : !(row.price > 0) ? "Add the shop price." : link && !/^https:\/\//i.test(link) ? "The link must start with https://" :
-    row.rating != null && (row.rating < 0 || row.rating > 5) ? "Stars go from 0 to 5." : row.active && !row.img ? "Upload a photo, or untick Show in the shop." : "";
+    row.rating != null && (row.rating < 0 || row.rating > 5) ? "Stars go from 0 to 5." : row.active && !row.img ? "Upload a photo, or untick Show in the shop." :
+    !sid ? "Pick a store." : sid === "new" && !g("brand") ? "Add the brand name for the new store." : "";
   if (bad) { $("#perr").textContent = bad; return; }
   $("#psave").disabled = true; $("#perr").textContent = "";
   try {
+    // the store decides the badge: items in a brand's official store carry its brand name, the rest carry none
+    const st = sid === "new" ? await W.addStore(g("brand"), row.shop) : stores.find(s => s.id === sid);
+    if (sid === "new") { stores.push(st); fillStores(st.id); }
+    row.seller_id = st.id; row.brand = st.kind === "official" ? st.brand : "";
     await W.saveProduct(pedit ? {...row, id: pedit.id} : row);
     $("#pf").classList.add("hide"); pedit = null; await loadProducts();
   } catch(err) { $("#perr").textContent = "Not saved: " + (err.message || err); }

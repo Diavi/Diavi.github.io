@@ -50,6 +50,7 @@
   <section class="store" id="products">
     <label for="q" class="sr" data-t="qL">Search products</label>
     <div class="field srch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search: Nike, dress, bag" data-tp="qPh"></div>
+    <div class="sthead hide" id="sthead"></div>
     <div class="chips" id="cchips" role="group" aria-label="Category"></div>
     <div class="chips" id="bchips" role="group" aria-label="Brand"></div>
     <p class="small hide" id="bnote" data-t="brandD">Only from the brand's own official store, so it's original.</p>
@@ -234,6 +235,7 @@
       <div class="note hide" id="tnote"></div>
       <div id="tpay" class="card hide"></div>
       <div id="trev" class="card hide"></div>
+      <div id="tprev" class="card hide"></div>
       <section class="card">
         <div class="ch2"><h2 data-t="actT">Order activity</h2></div>
         <ol class="tl" id="steps"></ol>
@@ -267,6 +269,7 @@
     <div class="pkq"><label for="pkqty" data-t="lQty">Quantity</label><div class="step"><button type="button" data-q="-1" aria-label="Less">−</button><input id="pkqty" type="number" min="1" max="99" step="1" value="1" inputmode="numeric"><button type="button" data-q="1" aria-label="More">+</button></div></div>
     <p class="err" id="pkerr" role="alert"></p>
     <button class="p go" type="submit" id="pkgo"></button>
+    <div class="pkrv" id="pkrv"></div>
   </form>
 </div>
 </div>

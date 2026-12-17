@@ -29,8 +29,13 @@ function shrink(file, max=1280){
 
 // A product row in the database uses "store" for the seller's shop name; the shop page calls it "seller".
 const arr = v => Array.isArray(v) ? v : [];
+// A store's web name, like "new-balance" for New Balance. Used in the store page's address (#store/new-balance).
+const slugOf = n => String(n || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 function fromRow(r){
-  return {id:r.id, market:r.market || "th", shop:r.shop || "", seller:r.store || "", brand:r.brand || "", en:r.en || "", am:r.am || "",
+  const st = r.sellers || null;
+  return {id:r.id, market:r.market || "th", shop:r.shop || "", seller:r.store || "", brand:r.brand || "",
+    storeSlug: st ? st.slug : (r.brand ? slugOf(r.brand) : "wiz"), storeName: st ? st.name : (r.brand ? r.brand + " official store" : "WIZ Market"),
+    storeKind: st ? st.kind : (r.brand ? "official" : "house"), en:r.en || "", am:r.am || "",
     price:+r.price || 0, size:r.size || "s", cat:r.cat || "", rating:+r.rating || 0, reviews:+r.reviews || 0, sold:+r.sold || 0,
     photos:!!r.photos, img:r.img || "", link:r.link || "", checked:r.checked || "", colors:arr(r.colors), sizes:arr(r.sizes), soldout:arr(r.soldout), addis:+r.addis || 0};
 }
@@ -45,7 +50,7 @@ let api;
 if (C.SUPABASE_URL && !LIVE) {
   // Settings are filled in but the database library didn't load (bad connection). Never fall back to demo here.
   const fail = async () => { throw new Error("Connection problem. Please try again."); };
-  api = {live:true, sendPayRef:fail, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail, submitReview:fail, reviews:async()=>[], allReviews:fail, updateReview:fail, deleteReview:fail, fetchProducts:async()=>null, allProducts:fail, saveProduct:fail, uploadProductImg:fail};
+  api = {live:true, sendPayRef:fail, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail, submitReview:fail, reviews:async()=>[], allReviews:fail, updateReview:fail, deleteReview:fail, fetchProducts:async()=>null, allProducts:fail, saveProduct:fail, uploadProductImg:fail, sellers:fail, addStore:fail, productRatings:async()=>[], productReviews:async()=>[], orderProducts:fail, submitProductReview:fail, allProductReviews:fail, updateProductReview:fail, deleteProductReview:fail};
 } else if (LIVE) {
   const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
   const pub = p => sb.storage.from("photos").getPublicUrl(p).data.publicUrl;
@@ -103,7 +108,7 @@ if (C.SUPABASE_URL && !LIVE) {
     },
     // Products for the shop come from the "products" table. Buyers only get items that are switched on, from approved sellers.
     async fetchProducts(){
-      const r = await sb.from("products").select("id,market,shop,store,brand,en,am,price,size,cat,rating,reviews,sold,photos,img,link,checked,colors,sizes,soldout,addis").order("sort").order("id");
+      const r = await sb.from("products").select("id,market,shop,store,brand,en,am,price,size,cat,rating,reviews,sold,photos,img,link,checked,colors,sizes,soldout,addis,sellers(slug,name,kind)").order("sort").order("id");
       if (r.error) throw r.error;
       return r.data.map(fromRow);
     },
@@ -112,9 +117,22 @@ if (C.SUPABASE_URL && !LIVE) {
     async saveProduct(p){
       const {id, ...rest} = p;
       if (id) { ok(await sb.from("products").update(rest).eq("id", id)); return; }
-      const h = ok(await sb.from("sellers").select("id").eq("is_house", true).limit(1));
-      if (!h.length) throw new Error("No WIZ seller found");
-      ok(await sb.from("products").insert({...rest, seller_id: h[0].id}));
+      if (!rest.seller_id) throw new Error("Pick a store");
+      ok(await sb.from("products").insert(rest));
+    },
+    // Reviews of single products. Only a buyer whose delivered order had the item can write one; it shows after staff approve it.
+    async productRatings(){ const r = await sb.rpc("product_ratings"); return r.error ? [] : (r.data || []); },
+    async productReviews(id){ const r = await sb.rpc("product_reviews_of", {p_product: id}); return r.error ? [] : (r.data || []); },
+    async orderProducts(code){ return ok(await sb.rpc("order_products", {p_code: code})) || []; },
+    async submitProductReview(code, id, stars, body, name){ ok(await sb.rpc("submit_product_review", {p_code: code, p_product: id, p_stars: stars, p_body: body, p_name: name})); },
+    async allProductReviews(){ return ok(await sb.from("product_reviews").select("*, products(en)").order("created_at",{ascending:false}).limit(300)); },
+    async updateProductReview(id, patch){ ok(await sb.from("product_reviews").update(patch).eq("id", id)); },
+    async deleteProductReview(id){ ok(await sb.from("product_reviews").delete().eq("id", id)); },
+    // Stores on WIZ: WIZ Market itself, and one store for each brand's official store that WIZ picks items from.
+    async sellers(){ return ok(await sb.from("sellers").select("id,name,slug,kind,brand,source,status").order("kind").order("name")); },
+    async addStore(brand, source){
+      const r = ok(await sb.from("sellers").insert({name: brand + " official store", slug: slugOf(brand), kind: "official", brand, source, status: "approved"}).select("id,name,slug,kind,brand,source,status"));
+      return r[0];
     },
     // A product photo goes to the photos folder online; the product keeps its full web address.
     async uploadProductImg(file){
@@ -166,17 +184,53 @@ if (C.SUPABASE_URL && !LIVE) {
     async deletePhoto(p){ st.photos = st.photos.filter(x => x.id !== p.id); save(); },
     async saveSettings(s){ st.settings = {...st.settings, ...s}; save(); },
     async uploadQr(file){ return await toUrl(await shrink(file, 640)); },
+    // Product reviews in the demo. The products are the shop's list; a bag line matches by product number or link.
+    async orderProducts(code){
+      const o = st.orders.find(x => x.code === code.trim().toUpperCase()); if (!o || o.step !== 4) return [];
+      const pr = (st.previews || []);
+      return api.products().filter(p => (o.items||[]).some(i => (i.pid && +i.pid === p.id) || (p.link && i.link === p.link)))
+        .map(p => { const r = pr.find(x => x.code === o.code && x.product_id === p.id); return {id:p.id, en:p.en, am:p.am, img:p.img, review: r ? {stars:r.stars, approved:r.approved} : null}; });
+    },
+    async submitProductReview(code, id, stars, body, name){
+      if (!(await api.orderProducts(code)).some(p => p.id === id)) throw new Error("Not allowed");
+      st.previews = st.previews || []; const old = st.previews.find(r => r.code === code && r.product_id === id);
+      if (old && old.approved) throw new Error("Already published");
+      st.previews = st.previews.filter(r => r !== old).concat({id: old ? old.id : Date.now(), product_id:id, code, stars, body:String(body||"").slice(0,300), name:String(name||"").slice(0,40), approved:false, created_at:new Date().toISOString()});
+      save();
+    },
+    async productRatings(){
+      const m = {}; (st.previews||[]).filter(r => r.approved).forEach(r => { (m[r.product_id] = m[r.product_id] || []).push(r.stars); });
+      return Object.entries(m).map(([id, a]) => ({id:+id, n:a.length, avg:Math.round(a.reduce((x,y) => x+y, 0) / a.length * 10) / 10}));
+    },
+    async productReviews(id){ return (st.previews||[]).filter(r => r.approved && r.product_id === id).slice().reverse().slice(0, 20); },
+    async allProductReviews(){ const ps = api.products(); return (st.previews||[]).slice().reverse().map(r => ({...r, products: {en: (ps.find(p => p.id === r.product_id) || {}).en || ""}})); },
+    async updateProductReview(id, patch){ const r = (st.previews||[]).find(x => x.id === id); if (r) Object.assign(r, patch); save(); },
+    async deleteProductReview(id){ st.previews = (st.previews||[]).filter(x => x.id !== id); save(); },
     // Demo products start as the list in config.js and stay in this browser once the desk changes them.
     async fetchProducts(){ return st.products ? st.products.filter(p => p.active !== false).sort((a,b) => (a.sort||0) - (b.sort||0)).map(fromRow) : null; },
     async allProducts(){
-      if (!st.products) st.products = (C.PRODUCTS || []).map((p, i) => toRow({...p, id: i + 1, sort: (i + 1) * 10}));
+      if (!st.products) st.products = (C.PRODUCTS || []).map((p, i) => ({...toRow({...p, id: i + 1, sort: (i + 1) * 10}), seller_id: p.brand ? slugOf(p.brand) : "wiz"}));
+      // in the demo a store's id is its web name, and each row carries its store like the database does
+      const ss = await api.sellers();
+      st.products.forEach(p => { const x = ss.find(s => s.id === p.seller_id); p.sellers = x ? {slug:x.slug, name:x.name, kind:x.kind} : null; });
       return st.products.slice().sort((a,b) => (a.sort||0) - (b.sort||0));
     },
     async saveProduct(p){
       await api.allProducts();
       if (p.id) Object.assign(st.products.find(x => x.id === p.id) || {}, p);
       else st.products.push({...p, id: Math.max(0, ...st.products.map(x => x.id)) + 1});
-      save();
+      await api.allProducts(); save();
+    },
+    async sellers(){
+      if (!st.sellers) st.sellers = [{id:"wiz", name:"WIZ Market", slug:"wiz", kind:"house", brand:"", source:"", status:"approved"}]
+        .concat([...new Set((C.PRODUCTS || []).map(p => p.brand).filter(Boolean))].map(b => ({id:slugOf(b), name:b + " official store", slug:slugOf(b), kind:"official", brand:b, source:"Shopee", status:"approved"})));
+      return st.sellers.slice();
+    },
+    async addStore(brand, source){
+      await api.sellers(); const slug = slugOf(brand);
+      if (!slug || st.sellers.some(s => s.slug === slug)) throw new Error("That store is already there");
+      const s = {id:slug, name:brand + " official store", slug, kind:"official", brand, source, status:"approved"};
+      st.sellers.push(s); save(); return s;
     },
     async uploadProductImg(file){ return await toUrl(await shrink(file, 640)); },
     fileUrl: p => p || ""
@@ -195,7 +249,8 @@ api.loadProducts = async () => {
   catch(e) { console.warn("Products: using the backup list", e); PROD = null; }
   return api.products();
 };
-api.products = () => PROD || (C.PRODUCTS || []).filter(good);
+let BACKUP = null;
+api.products = () => PROD || (BACKUP = BACKUP || (C.PRODUCTS || []).map((p, i) => p && {...p, id: i + 1}).filter(good).map(p => fromRow({...p, store: p.seller})));
 // One order = one market, many items. Service and delivery are paid once per order, so each item gets cheaper as the order grows.
 api.price = (s, market, items) => {
   const m = api.market(s, market), mult = +m.mult || 0;

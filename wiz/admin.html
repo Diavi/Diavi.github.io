@@ -74,8 +74,9 @@
     <div class="row">
       <div><label for="p_shop">Shopping app</label><input id="p_shop" value="Shopee" maxlength="40"></div>
       <div><label for="p_store">Seller's shop name</label><input id="p_store" maxlength="80"></div>
-      <div><label for="p_brand">Brand (only if it is the brand's own official store)</label><input id="p_brand" maxlength="40"><span class="small">Filled in = the green Original badge shows.</span></div>
+      <div><label for="p_seller">Store on WIZ</label><select id="p_seller"></select><span class="small">An official store's items get the green Original badge.</span></div>
     </div>
+    <div class="full hide" id="p_newst"><label for="p_brand">Brand name for the new store</label><input id="p_brand" maxlength="40" placeholder="e.g. Nike"><span class="small">Only for the brand's own official store on the shopping app. WIZ runs this store; the page says WIZ picks the items.</span></div>
     <div class="full"><label for="p_link">Link to the item on the shopping app</label><input id="p_link" type="url" inputmode="url" placeholder="https://shopee.co.th/product/..."></div>
     <div class="row">
       <div><label for="p_rating">Stars</label><input id="p_rating" type="number" step="0.1" min="0" max="5" inputmode="decimal"></div>
@@ -104,7 +105,11 @@
 <section class="band" id="reviews"><div class="w" style="max-width:900px">
   <h2 id="rvhead">Reviews</h2>
   <p class="small">Buyers can review an order once it is at Ready. A review shows on the shop only after you approve it. Approve honest reviews, good or bad. Delete only spam or rude ones.</p>
+  <h3>Order reviews</h3>
   <div id="rvlist"></div>
+  <h3 style="margin-top:22px">Item reviews</h3>
+  <p class="small">A buyer rates each item after it arrives. Approved ones show on that item in the shop, as "WIZ buyer reviews".</p>
+  <div id="prvlist"></div>
 </div></section>
 
 <section class="band" id="settings"><div class="w" style="max-width:900px">

@@ -498,3 +498,24 @@ body.noscroll{overflow:hidden}
 .app .pim .pbadge{position:absolute;left:8px;top:8px;box-shadow:0 2px 8px -2px #0004}
 .pkb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--acc2);font-weight:600;margin:2px 0}
 .pkb.hide{display:none}
+
+/* Store pages: one per brand's official store, run by WIZ (Dec 17) */
+.app .chips a.btn{flex:none;min-height:44px;border-radius:99px;padding:8px 16px;font-size:15px;font-weight:600}
+.sthead{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.sthead .sth{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sthead h2{margin:0;font-size:20px}
+.sthead p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.sthead p.small{font-size:13px}
+.app a.pof{text-decoration:none}
+.app a.pof:hover,.app a.pof:focus-visible{text-decoration:underline}
+
+/* Reviews of single products from WIZ buyers (Dec 17) */
+.app .pwz{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:2px 0;border:0;background:none;color:var(--acc2);font-size:13px;font-weight:700;text-align:left;justify-content:flex-start}
+.app .pwz .ic{width:14px;height:14px;color:#e0a100}
+.app .pwz:hover,.app .pwz:focus-visible{text-decoration:underline}
+.pkrv{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.pkrv h3{margin:0 0 8px;font-size:15px}.pkrv h3 small{font-weight:600;color:var(--mute)}
+.pkrv .rv{margin:0 0 8px;flex:none}
+.tpr{border-top:1px solid var(--line);padding:12px 0}
+.tpr-h{display:flex;gap:10px;align-items:center}.tpr-h img{width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none}
+.tpr textarea{width:100%;margin:6px 0}
