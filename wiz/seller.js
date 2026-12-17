@@ -76,6 +76,7 @@ const RULES = () => `<ul class="sc-rules">
 function draw(){
   document.documentElement.lang = lang === "am" ? "am" : "en";
   document.querySelectorAll("#lang [data-l]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
+  $("#role").textContent = L("For shops selling on WIZ: apply, add your items with your own birr price, and see your own orders.", "በWIZ ለሚሸጡ ሱቆች፦ ያመልክቱ፣ እቃዎችዎን በራስዎ የብር ዋጋ ያስገቡ፣ የራስዎን ትዕዛዞች ይመልከቱ።");
   $("#toshop").textContent = L("Back to the shop", "ወደ ሱቁ ተመለስ");
   $("#toterms").textContent = L("Terms and privacy", "ውሎች እና ግላዊነት");
   const box = $("#sc");

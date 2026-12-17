@@ -618,7 +618,9 @@ button.lnk{background:none;border:0;padding:10px 0;min-height:44px;color:var(--i
 .eacts .btn{min-height:44px;flex:1 1 140px}
 /* seller links: full tap height and clear space above the bottom tab bar */
 #v-acc .sellh{font-size:15px;color:var(--mute);margin:26px 0 8px;font-weight:700}
-#v-acc .acco.desk{margin-bottom:24px}
+/* the staff Order Desk link: small, under the Seller Centre card */
+#v-acc .staffl{text-align:center;margin:10px 0 24px}
+#v-acc .staffl a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--mute)}
 #accwhy{margin:-4px 0 10px}
 /* seller centre (seller.html) */
 .sc-hero .chk{margin-bottom:12px}
@@ -629,6 +631,8 @@ button.lnk{background:none;border:0;padding:10px 0;min-height:44px;color:var(--i
 .sc-who{text-align:center;margin:4px 0 8px}
 .sc-who .lnk{min-height:32px;padding:0;font-size:12.5px}
 .sc-foot{text-align:center;margin:18px 0 0}
+/* one line under the Seller Centre header: who the page is for */
+.sc-role{margin:2px 0 12px;color:var(--mute)}
 .sc-no{background:#fde4e1;color:var(--bad)}
 .tag.sc-wait{background:#fff1cc;color:#6b4a00}
 .tag.sc-no{background:#fde4e1;color:var(--bad)}

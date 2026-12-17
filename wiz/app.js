@@ -46,8 +46,8 @@ const T = {
   doneB:"ትዕዛዝ ደርሷል",
   birrU:"ብር", obTot:"ጠቅላላ", obarN2:"ከመክፈልዎ በፊት ትዕዛዝዎን እናረጋግጥልዎታለን።",
   trT:"ትዕዛዝ መከታተያ", bagL:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ", arrL:"አዲስ አበባ የደረሰው", bagTbc:"ቀኑ በቅርቡ ይገለጻል", actT:"የትዕዛዙ ሂደት", helpT:"በዚህ ትዕዛዝ ላይ እርዳታ ይፈልጋሉ?",
-  accT:"መለያ", sellT:"በWIZ ይሽጡ", sellL:"የራስዎን ሱቅ ይክፈቱ። እያንዳንዱን ሱቅና እቃ አስቀድመን እናረጋግጣለን።", myT:"ትዕዛዞችዎ", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", sellH:"በWIZ መሸጥ", deskD:"ለWIZ ቡድን፦ ትዕዛዞችን ያረጋግጡ፣ እያንዳንዱን ደረጃ በፎቶ ያሳውቁ፣ አዲስ ሱቆችንና እቃዎችን ያረጋግጡ።", tapTrack:"ለመከታተል ይንኩ",
-  deskL:"የሱቅ ባለቤት ነዎት? የትዕዛዝ ዴስኩን ይክፈቱ", tTrack:"መከታተያ", tAcc:"መለያ",
+  accT:"መለያ", sellT2:"የሻጮች ማዕከል", sellL2:"በWIZ ይሽጡ፦ ያመልክቱ፣ እቃዎችዎን በብር ዋጋ ያስገቡ፣ ትዕዛዞችዎን ይመልከቱ። እያንዳንዱን ሱቅና እቃ አስቀድመን እናረጋግጣለን።", myT:"ትዕዛዞችዎ", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", sellH:"በWIZ መሸጥ", tapTrack:"ለመከታተል ይንኩ",
+  staffL:"የWIZ ሰራተኞች፦ የትዕዛዝ ዴስክ", tTrack:"መከታተያ", tAcc:"መለያ",
   titleS:["ትዕዛዝዎ ደርሶናል።","እቃዎችዎ ባንኮክ ደርሰዋል።","እቃዎችዎ ታሽገዋል።","እቃዎችዎ አዲስ አበባ ደርሰዋል።","ትዕዛዝዎ ዝግጁ ነው።"],
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ እቃዎች፦ ${t.off}% ቅናሽ`).join(" · ") + (w?` · ሱቆችና ነጋዴዎች ${w}+ እቃ ሲያዙ ለጅምላ ዋጋ @WIZ_MARKET ያናግሩ።`:"")
  },
@@ -228,7 +228,7 @@ function drawStore(sp, cat){
   const box = $("#sthead"), on = !!sp;
   $("#v-shop").classList.toggle("instore", on);
   box.classList.toggle("hide", !on);
-  $("#q").placeholder = on ? t("stQ") : t("qPh2");
+  $("#q").placeholder = on ? t("stQ") : t("qPh3");
   if (!on) { storeTab = "p"; $("#strv").classList.add("hide"); $("#products").classList.remove("instab"); return; }
   const off = sp.storeKind === "official", st = storeStats(cat), shop = sp.shop || "Shopee";
   box.innerHTML = `<a class="back" href="#shop" aria-label="${esc(t("storeAll"))}"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span>${esc(t("storeAll"))}</span></a>
