@@ -8,7 +8,7 @@ async function start(){
   if (!W.live) $("#demo").classList.remove("hide");
   const u = await W.me().catch(() => null);
   $("#login").classList.toggle("hide", !!u); $("#app").classList.toggle("hide", !u); $("#out").classList.toggle("hide", !u);
-  if (u) { await loadSettings(); await load(); await loadReviews(); }
+  if (u) { await loadSettings(); await load(); await loadProducts(); await loadReviews(); }
 }
 $("#lf").addEventListener("submit", async e => {
   e.preventDefault(); $("#lerr").textContent = "";
@@ -21,7 +21,7 @@ async function load(){
   try { orders = await W.orders(); } catch(e) { $("#list").innerHTML = `<p class="err">Could not load orders. ${esc(e.message||"")}</p>`; return; }
   render();
 }
-$("#reload").addEventListener("click", () => { load(); loadReviews(); });
+$("#reload").addEventListener("click", () => { load(); loadProducts(); loadReviews(); });
 
 // Reviews: new ones wait here until staff approve them. Only approved ones show on the shop.
 let reviews = [];
@@ -133,6 +133,78 @@ $("#list").addEventListener("change", async e => {
   catch(err) { alertBox(box, err); }
 });
 function alertBox(box, err){ const s = box.querySelector("[data-ok2]") || box.querySelector("[data-ok]"); if (s) s.textContent = "Something went wrong: " + (err.message || err); console.error(err); }
+
+// Products: the items buyers see in the shop. Add, change, hide or show them here.
+let prods = [], pedit = null, pimg = "";
+const list = v => String(v || "").split(",").map(x => x.trim()).filter(Boolean);
+const catName = {dress:"Dresses", set:"Sets", sleep:"Sleepwear", beauty:"Beauty", bag:"Bags", shoes:"Shoes", sport:"Sport"};
+async function loadProducts(){
+  try { prods = await W.allProducts(); } catch(e) { $("#plist").innerHTML = `<p class="err">Could not load products. ${esc(e.message||"")}</p>`; return; }
+  renderProducts();
+}
+function renderProducts(){
+  const on = prods.filter(p => p.active !== false).length;
+  $("#pdhead").textContent = `Products: ${on} in the shop` + (prods.length > on ? `, ${prods.length - on} hidden` : "");
+  const q = $("#pq").value.trim().toLowerCase();
+  const show = prods.filter(p => !q || [p.en, p.am, p.brand, p.store, p.shop].some(v => String(v||"").toLowerCase().includes(q)));
+  $("#plist").innerHTML = show.length ? show.map(p => `<div class="prow${p.active === false ? " off" : ""}">
+    <img src="${esc(p.img||"")}" alt="" loading="lazy">
+    <div><b>${esc(p.en)}</b><div class="small">${esc(p.price)} THB · ${esc(catName[p.cat]||p.cat||"")}${p.brand ? ` · ${esc(p.brand)} official` : ""} · ${esc(p.store||p.shop||"")}${p.active === false ? " · <b>Hidden</b>" : ""}</div></div>
+    <div class="acts"><button type="button" data-pe="${p.id}">Edit</button><button type="button" data-pv="${p.id}">${p.active === false ? "Show" : "Hide"}</button></div>
+  </div>`).join("") : `<p class="small">No products here.</p>`;
+}
+$("#pq").addEventListener("input", renderProducts);
+function showPimg(){ $("#p_imgprev").src = pimg; $("#p_imgprev").classList.toggle("hide", !pimg); }
+function openForm(p){
+  pedit = p || null; pimg = p ? p.img || "" : "";
+  $("#pfh").textContent = p ? "Change product" : "Add product";
+  const v = (k, x) => { $("#p_"+k).value = x ?? ""; };
+  v("en", p?.en); v("am", p?.am); v("price", p?.price); v("size", p?.size || "s"); v("cat", p?.cat || "dress");
+  v("shop", p ? p.shop : "Shopee"); v("store", p?.store); v("brand", p?.brand); v("link", p?.link);
+  v("rating", p?.rating); v("reviews", p?.reviews || ""); v("sold", p?.sold); v("addis", p?.addis);
+  v("colors", (p?.colors||[]).join(", ")); v("sizes", (p?.sizes||[]).join(", ")); v("soldout", (p?.soldout||[]).join(", "));
+  v("checked", p?.checked || new Date().toISOString().slice(0,10));
+  v("sort", p ? p.sort : (Math.max(0, ...prods.map(x => +x.sort || 0)) + 10));
+  $("#p_photos").checked = !!p?.photos; $("#p_active").checked = p ? p.active !== false : true;
+  $("#perr").textContent = ""; $("#p_imgok").textContent = ""; showPimg();
+  $("#pf").classList.remove("hide"); $("#p_en").focus(); $("#pf").scrollIntoView({block:"start"});
+}
+$("#padd").addEventListener("click", () => openForm(null));
+$("#pcancel").addEventListener("click", () => { $("#pf").classList.add("hide"); pedit = null; });
+$("#plist").addEventListener("click", async e => {
+  const ed = e.target.closest("[data-pe]");
+  if (ed) { openForm(prods.find(p => String(p.id) === ed.dataset.pe)); return; }
+  const b = e.target.closest("[data-pv]"); if (!b) return;
+  const p = prods.find(x => String(x.id) === b.dataset.pv); if (!p) return;
+  b.disabled = true;
+  try { await W.saveProduct({id: p.id, active: p.active === false}); await loadProducts(); }
+  catch(x) { b.disabled = false; b.insertAdjacentHTML("afterend", ` <span class="err">${esc(x.message || "Failed")}</span>`); }
+});
+$("#p_img").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  $("#p_imgok").textContent = "Uploading…";
+  try { pimg = await W.uploadProductImg(f); showPimg(); $("#p_imgok").textContent = "Uploaded. Press Save product."; }
+  catch(err) { $("#p_imgok").textContent = "Not uploaded: " + (err.message || err); }
+  e.target.value = "";
+});
+$("#pf").addEventListener("submit", async e => {
+  e.preventDefault();
+  const g = k => $("#p_"+k).value.trim(), n = k => g(k) === "" ? null : +g(k);
+  const link = g("link");
+  const row = {en: g("en"), am: g("am"), price: n("price"), size: g("size"), cat: g("cat"), shop: g("shop"), store: g("store"), brand: g("brand"),
+    link, rating: n("rating"), reviews: Math.round(n("reviews") || 0), sold: n("sold") == null ? null : Math.round(n("sold")), addis: n("addis") == null ? null : Math.round(n("addis")),
+    colors: list(g("colors")), sizes: list(g("sizes")), soldout: list(g("soldout")), checked: g("checked") || null, sort: Math.round(n("sort") || 0),
+    photos: $("#p_photos").checked, active: $("#p_active").checked, img: pimg};
+  const bad = !row.en ? "Add a name in English." : !(row.price > 0) ? "Add the shop price." : link && !/^https:\/\//i.test(link) ? "The link must start with https://" :
+    row.rating != null && (row.rating < 0 || row.rating > 5) ? "Stars go from 0 to 5." : row.active && !row.img ? "Upload a photo, or untick Show in the shop." : "";
+  if (bad) { $("#perr").textContent = bad; return; }
+  $("#psave").disabled = true; $("#perr").textContent = "";
+  try {
+    await W.saveProduct(pedit ? {...row, id: pedit.id} : row);
+    $("#pf").classList.add("hide"); pedit = null; await loadProducts();
+  } catch(err) { $("#perr").textContent = "Not saved: " + (err.message || err); }
+  $("#psave").disabled = false;
+});
 
 let qr = "";
 function showQr(){ $("#qrprev").src = qr ? W.fileUrl(qr) : ""; $("#qrprev").classList.toggle("hide", !qr); $("#qrdel").classList.toggle("hide", !qr); }

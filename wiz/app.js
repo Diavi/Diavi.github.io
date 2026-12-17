@@ -756,8 +756,10 @@ $("#toGuide").addEventListener("click", e => { e.preventDefault(); const g = $("
 
 (async () => {
   if (!W.live) $("#demo").classList.remove("hide");
+  const loading = W.loadProducts(); // starts now, while the settings load
   try { S = await W.settings(); } catch(e) { console.error(e); }
   if (!S || !S.markets) { $("#ferr").textContent = t("fail"); S = {service:700, fee_s:0, fee_m:800, fee_l:2300, bulk:[], partners:[], markets:[{id:"th",name:"Thailand",am:"ታይላንድ",cur:"THB",mult:7.75,delivery:500,open:true,shops:["Lazada","Shopee","Shein","Temu"]}]}; }
+  await loading;
   $("#market").innerHTML = ""; renderMarkets();
   items = [];
   applyLang(); renderMine(); route(); loadReviews();

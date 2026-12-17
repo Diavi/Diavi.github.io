@@ -27,11 +27,25 @@ function shrink(file, max=1280){
   });
 }
 
+// A product row in the database uses "store" for the seller's shop name; the shop page calls it "seller".
+const arr = v => Array.isArray(v) ? v : [];
+function fromRow(r){
+  return {id:r.id, market:r.market || "th", shop:r.shop || "", seller:r.store || "", brand:r.brand || "", en:r.en || "", am:r.am || "",
+    price:+r.price || 0, size:r.size || "s", cat:r.cat || "", rating:+r.rating || 0, reviews:+r.reviews || 0, sold:+r.sold || 0,
+    photos:!!r.photos, img:r.img || "", link:r.link || "", checked:r.checked || "", colors:arr(r.colors), sizes:arr(r.sizes), soldout:arr(r.soldout), addis:+r.addis || 0};
+}
+function toRow(p){
+  return {id:p.id, market:p.market || "th", shop:p.shop || "", store:p.seller || "", brand:p.brand || "", en:p.en || "", am:p.am || "",
+    price:+p.price || 0, size:p.size || "s", cat:p.cat || "", rating:+p.rating || null, reviews:+p.reviews || 0, sold:+p.sold || null,
+    photos:!!p.photos, img:p.img || "", link:p.link || "", checked:p.checked || null, colors:arr(p.colors), sizes:arr(p.sizes), soldout:arr(p.soldout),
+    addis:+p.addis || null, active:p.active !== false, sort:+p.sort || 0};
+}
+
 let api;
 if (C.SUPABASE_URL && !LIVE) {
   // Settings are filled in but the database library didn't load (bad connection). Never fall back to demo here.
   const fail = async () => { throw new Error("Connection problem. Please try again."); };
-  api = {live:true, sendPayRef:fail, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail, submitReview:fail, reviews:async()=>[], allReviews:fail, updateReview:fail, deleteReview:fail};
+  api = {live:true, sendPayRef:fail, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail, submitReview:fail, reviews:async()=>[], allReviews:fail, updateReview:fail, deleteReview:fail, fetchProducts:async()=>null, allProducts:fail, saveProduct:fail, uploadProductImg:fail};
 } else if (LIVE) {
   const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
   const pub = p => sb.storage.from("photos").getPublicUrl(p).data.publicUrl;
@@ -87,6 +101,28 @@ if (C.SUPABASE_URL && !LIVE) {
       ok(await sb.storage.from("photos").upload(path, blob, {contentType: ext === "jpg" ? "image/jpeg" : file.type}));
       return path;
     },
+    // Products for the shop come from the "products" table. Buyers only get items that are switched on, from approved sellers.
+    async fetchProducts(){
+      const r = await sb.from("products").select("id,market,shop,store,brand,en,am,price,size,cat,rating,reviews,sold,photos,img,link,checked,colors,sizes,soldout,addis").order("sort").order("id");
+      if (r.error) throw r.error;
+      return r.data.map(fromRow);
+    },
+    // The desk sees every item, also the hidden ones.
+    async allProducts(){ return ok(await sb.from("products").select("*").order("sort").order("id")); },
+    async saveProduct(p){
+      const {id, ...rest} = p;
+      if (id) { ok(await sb.from("products").update(rest).eq("id", id)); return; }
+      const h = ok(await sb.from("sellers").select("id").eq("is_house", true).limit(1));
+      if (!h.length) throw new Error("No WIZ seller found");
+      ok(await sb.from("products").insert({...rest, seller_id: h[0].id}));
+    },
+    // A product photo goes to the photos folder online; the product keeps its full web address.
+    async uploadProductImg(file){
+      const blob = await shrink(file, 900);
+      const path = "products/" + Date.now() + ".jpg";
+      ok(await sb.storage.from("photos").upload(path, blob, {contentType:"image/jpeg"}));
+      return pub(path);
+    },
     fileUrl: p => p ? pub(p) : ""
   };
 } else {
@@ -130,6 +166,19 @@ if (C.SUPABASE_URL && !LIVE) {
     async deletePhoto(p){ st.photos = st.photos.filter(x => x.id !== p.id); save(); },
     async saveSettings(s){ st.settings = {...st.settings, ...s}; save(); },
     async uploadQr(file){ return await toUrl(await shrink(file, 640)); },
+    // Demo products start as the list in config.js and stay in this browser once the desk changes them.
+    async fetchProducts(){ return st.products ? st.products.filter(p => p.active !== false).sort((a,b) => (a.sort||0) - (b.sort||0)).map(fromRow) : null; },
+    async allProducts(){
+      if (!st.products) st.products = (C.PRODUCTS || []).map((p, i) => toRow({...p, id: i + 1, sort: (i + 1) * 10}));
+      return st.products.slice().sort((a,b) => (a.sort||0) - (b.sort||0));
+    },
+    async saveProduct(p){
+      await api.allProducts();
+      if (p.id) Object.assign(st.products.find(x => x.id === p.id) || {}, p);
+      else st.products.push({...p, id: Math.max(0, ...st.products.map(x => x.id)) + 1});
+      save();
+    },
+    async uploadProductImg(file){ return await toUrl(await shrink(file, 640)); },
     fileUrl: p => p || ""
   };
 }
@@ -137,8 +186,16 @@ if (C.SUPABASE_URL && !LIVE) {
 // Shared helpers
 api.market = (s, id) => (s.markets || []).find(m => m.id === id) || s.markets[0];
 api.up50 = n => Math.ceil(n / 50) * 50;
-// Products list. For now it comes from config.js (PRODUCTS). Later it comes from a "products" table that only staff can edit from the desk.
-api.products = () => (C.PRODUCTS || []).filter(p => p && p.active !== false && +p.price > 0 && p.img);
+// Products list. It comes from the "products" table (staff edit it on the desk).
+// If that can't load, or is empty, the shop falls back to the list in config.js, so it is never left blank.
+const good = p => p && p.active !== false && +p.price > 0 && p.img;
+let PROD = null;
+api.loadProducts = async () => {
+  try { const r = await api.fetchProducts(); PROD = r && r.length ? r.filter(good) : null; }
+  catch(e) { console.warn("Products: using the backup list", e); PROD = null; }
+  return api.products();
+};
+api.products = () => PROD || (C.PRODUCTS || []).filter(good);
 // One order = one market, many items. Service and delivery are paid once per order, so each item gets cheaper as the order grows.
 api.price = (s, market, items) => {
   const m = api.market(s, market), mult = +m.mult || 0;

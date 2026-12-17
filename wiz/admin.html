@@ -27,13 +27,16 @@
 .pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--line)}
 .pill.s4{background:var(--ok);color:#fff}.pill.ws{background:var(--navy,#171f34);color:#fff;font-size:11px;vertical-align:middle}.pill.s0{background:var(--acc);color:var(--onacc)}
 .mk{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.prow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.prow img{width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--line)}
+.prow.off{opacity:.55}
 .chk{display:flex;gap:8px;align-items:center;font-weight:600;min-height:44px}.chk input{width:22px;min-height:22px}
 </style>
 </head>
 <body>
 <div id="demo" class="demo hide">Demo mode: any email and password signs in, and changes stay in this browser.</div>
 <header><div class="w"><a class="logo" href="index.html">WIZ <b>desk</b></a>
-  <nav><a href="#orders">Orders</a><a href="#reviews">Reviews</a><a href="#settings">Prices and markets</a><a href="index.html">Shop</a><button type="button" id="out" class="hide" style="min-height:40px;padding:6px 12px">Sign out</button></nav>
+  <nav><a href="#orders">Orders</a><a href="#items">Products</a><a href="#reviews">Reviews</a><a href="#settings">Prices and markets</a><a href="index.html">Shop</a><button type="button" id="out" class="hide" style="min-height:40px;padding:6px 12px">Sign out</button></nav>
 </div></header>
 
 <section class="band" id="login" style="border:0"><div class="w" style="max-width:440px">
@@ -51,6 +54,51 @@
   <div class="row" style="grid-template-columns:minmax(0,1fr) auto;margin-top:12px"><input id="q" placeholder="Search code, name or phone" aria-label="Search orders"><button type="button" id="reload">Refresh</button></div>
   <div class="tabs" id="tabs"></div>
   <div id="list"></div>
+</div></section>
+
+<section class="band" id="items"><div class="w" style="max-width:900px">
+  <h2 id="pdhead">Products</h2>
+  <p class="small">These are the items buyers see in the shop. Hidden items stay here but don't show in the shop. Changes show in the shop the next time a buyer opens it.</p>
+  <div class="row" style="grid-template-columns:minmax(0,1fr) auto;margin-top:12px"><input id="pq" placeholder="Search name, brand or seller" aria-label="Search products"><button type="button" class="p" id="padd">Add product</button></div>
+  <form class="panel hide" id="pf" style="margin-top:12px" novalidate>
+    <h3 id="pfh" style="margin-top:0">Add product</h3>
+    <div class="row">
+      <div><label for="p_en">Name in English</label><input id="p_en" maxlength="120" required></div>
+      <div><label for="p_am">Name in Amharic</label><input id="p_am" maxlength="120"></div>
+    </div>
+    <div class="row">
+      <div><label for="p_price">Shop price (THB)</label><input id="p_price" type="number" inputmode="decimal" step="any" min="1" required></div>
+      <div><label for="p_size">Weight in the bag</label><select id="p_size"><option value="s">Light</option><option value="m">Medium</option><option value="l">Heavy</option></select></div>
+      <div><label for="p_cat">Category</label><select id="p_cat"><option value="dress">Dresses</option><option value="set">Sets</option><option value="sleep">Sleepwear</option><option value="beauty">Beauty</option><option value="bag">Bags</option><option value="shoes">Shoes</option><option value="sport">Sport</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="p_shop">Shopping app</label><input id="p_shop" value="Shopee" maxlength="40"></div>
+      <div><label for="p_store">Seller's shop name</label><input id="p_store" maxlength="80"></div>
+      <div><label for="p_brand">Brand (only if it is the brand's own official store)</label><input id="p_brand" maxlength="40"><span class="small">Filled in = the green Original badge shows.</span></div>
+    </div>
+    <div class="full"><label for="p_link">Link to the item on the shopping app</label><input id="p_link" type="url" inputmode="url" placeholder="https://shopee.co.th/product/..."></div>
+    <div class="row">
+      <div><label for="p_rating">Stars</label><input id="p_rating" type="number" step="0.1" min="0" max="5" inputmode="decimal"></div>
+      <div><label for="p_reviews">Number of ratings</label><input id="p_reviews" type="number" min="0" inputmode="numeric"></div>
+      <div><label for="p_sold">Number sold (if shown)</label><input id="p_sold" type="number" min="0" inputmode="numeric"></div>
+      <div><label for="p_addis">Same item in Addis shops (birr)</label><input id="p_addis" type="number" min="0" inputmode="numeric"></div>
+    </div>
+    <div class="full"><label for="p_colors">Colours, separated by commas</label><input id="p_colors" placeholder="Black, White"></div>
+    <div class="full"><label for="p_sizes">Sizes, separated by commas</label><input id="p_sizes" placeholder="S, M, L, XL"></div>
+    <div class="full"><label for="p_soldout">Sizes the shop has run out of, separated by commas</label><input id="p_soldout" placeholder="XL"></div>
+    <div class="row">
+      <div><label for="p_checked">Checked on the app on</label><input id="p_checked" type="date"></div>
+      <div><label for="p_sort">Place in the list (smaller shows first)</label><input id="p_sort" type="number" inputmode="numeric"></div>
+    </div>
+    <label class="chk"><input id="p_photos" type="checkbox"> Buyers posted photos in the reviews</label>
+    <label class="chk"><input id="p_active" type="checkbox" checked> Show in the shop</label>
+    <div class="full"><label>Photo</label>
+      <div class="acts"><img id="p_imgprev" class="hide" alt="" style="width:120px;height:120px;object-fit:cover;border-radius:10px">
+      <label class="btn" style="margin:0">Upload photo<input type="file" id="p_img" accept="image/*" class="hide"></label><span class="small" id="p_imgok"></span></div>
+      <span class="small">A clear, square picture of the item itself works best.</span></div>
+    <div class="acts" style="margin-top:14px"><button class="p" type="submit" id="psave">Save product</button><button type="button" id="pcancel">Cancel</button><span class="err" id="perr"></span></div>
+  </form>
+  <div id="plist"></div>
 </div></section>
 
 <section class="band" id="reviews"><div class="w" style="max-width:900px">
