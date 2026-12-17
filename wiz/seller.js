@@ -15,7 +15,6 @@ const L = (en, am) => lang === "am" ? am : en;
 let acct = null;     // the signed-in account, or null
 let shop = null;     // this account's shop (from seller_me), or null if they haven't applied
 let items = [];      // this shop's items
-let S = null;        // shop settings, for the birr estimate
 let authMode = "in"; // in | up | forgot | newpw
 let applying = false;// true while a pending or rejected shop edits its application
 let tab = "items";   // items | details (for an approved shop)
@@ -26,7 +25,6 @@ let note = "";       // a short message to show once (saved, sent, error)
 
 const CATS = [["dress", "Dresses", "ቀሚሶች"], ["set", "Sets", "ሙሉ ልብሶች"], ["sleep", "Sleepwear", "የእንቅልፍ ልብስ"], ["beauty", "Beauty", "ውበት"],
   ["bag", "Bags", "ቦርሳዎች"], ["shoes", "Shoes", "ጫማዎች"], ["sport", "Sport", "ስፖርት"], ["other", "Other", "ሌላ"]];
-const SIZES = [["s", "Light (clothes, small things)", "ቀላል (ልብስ፣ ትናንሽ እቃዎች)"], ["m", "Medium (shoes, bags)", "መካከለኛ (ጫማ፣ ቦርሳ)"], ["l", "Heavy (big or boxed items)", "ከባድ (ትልቅ ወይም በሳጥን)"]];
 
 // Messages from the database and sign-in, in both languages.
 const ERR = {
@@ -45,7 +43,6 @@ const ERR = {
   "Item name: 3 to 120 letters": ["The item name needs 3 to 120 letters.", "የእቃው ስም ከ3 እስከ 120 ፊደል ይሁን።"],
   "Please check the price": ["Please check the price.", "ዋጋውን ያረጋግጡ።"],
   "Please pick a category": ["Please pick a category.", "ምድብ ይምረጡ።"],
-  "Please pick the weight": ["Please pick the weight.", "ክብደቱን ይምረጡ።"],
   "Please add a photo of the item": ["Please add a photo of the item.", "የእቃውን ፎቶ ያክሉ።"],
   "Please check the colours and sizes": ["Please check the colours and sizes (up to 20 each, short names).", "ቀለሞቹን እና መጠኖቹን ያረጋግጡ።"],
   "You have the most items allowed for now": ["Your shop has the most items allowed for now (300).", "ሱቅዎ ለጊዜው የሚፈቀደውን ያህል እቃ (300) ይዟል።"],
@@ -164,8 +161,6 @@ function pending(){
 const STATE = p => p.review === "pending" ? ["sc-wait", L("Waiting for WIZ to check", "WIZ እስኪያረጋግጥ በመጠበቅ ላይ")]
   : p.review === "rejected" ? ["sc-no", L("Not accepted", "አልተቀበልነውም")]
   : p.active ? ["", L("In the shop", "በሱቁ ውስጥ")] : ["soft", L("Out of stock (hidden)", "አልቋል (ተደብቋል)")];
-// what buyers pay for one piece, in birr, with delivery to Addis and WIZ's fees
-const birrFor = (price, size) => { const r = S && +price > 0 ? W.price(S, "th", [{price: +price, size: size || "s", qty: 1}]) : null; return r && r.total || 0; };
 function myShop(){
   const s = shop, paused = s.status === "paused";
   return `<section class="card sthead">
@@ -179,12 +174,12 @@ function myShop(){
 function itemList(paused){
   const rows = items.map(p => { const [k, txt] = STATE(p);
     return `<div class="sci">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : `<span class="sci-ph"></span>`}<div>
-      <b>${esc(p.en)}</b><span class="small">${fmt(p.price)} THB${birrFor(p.price, p.size) ? ` · ${esc(L(`buyers pay about ${fmt(birrFor(p.price, p.size))} birr`, `ገዢዎች ወደ ${fmt(birrFor(p.price, p.size))} ብር ይከፍላሉ`))}` : ""}${p.wholesale === false ? "" : ` · ${esc(L("wholesale OK", "በጅምላ ይሸጣል"))}`}</span> <span class="tag ${k}">${esc(txt)}</span>
+      <b>${esc(p.en)}</b><span class="small">${+p.birr ? `${fmt(p.birr)} ${esc(L("birr", "ብር"))}` : esc(L("No birr price yet", "የብር ዋጋ ገና የለም"))}${p.wholesale === false ? "" : ` · ${esc(L("wholesale OK", "በጅምላ ይሸጣል"))}`}</span> <span class="tag ${k}">${esc(txt)}</span>
       ${p.review === "rejected" && p.review_note ? `<p class="small sc-why">${esc(p.review_note)}</p>` : ""}
-      <div class="acts"><button type="button" data-edit="${p.id}">${esc(L("Change", "ቀይር"))}</button>${p.review === "approved" ? `<button type="button" data-show="${p.id}" data-on="${p.active ? 0 : 1}">${esc(p.active ? L("Mark out of stock", "አልቋል በል") : L("Back in stock", "ተመልሶ አለ"))}</button>` : ""}</div>
+      ${paused ? "" : `<div class="acts"><button type="button" data-edit="${p.id}">${esc(L("Change", "ቀይር"))}</button>${p.review === "approved" ? `<button type="button" data-show="${p.id}" data-on="${p.active ? 0 : 1}">${esc(p.active ? L("Mark out of stock", "አልቋል በል") : L("Back in stock", "ተመልሶ አለ"))}</button>` : ""}</div>`}
     </div></div>`; }).join("");
   return `<section class="card">${okMsg()}
-    ${paused ? "" : `<button type="button" class="p go" data-edit="new">${esc(L("Add an item", "እቃ አክል"))}</button>`}
+    ${paused ? `<p class="small sc-lock">${esc(L("Adding and changing items is locked while your shop is paused.", "ሱቅዎ በቆመበት ጊዜ እቃ ማከልና መቀየር አይቻልም።"))}</p>` : `<button type="button" class="p go" data-edit="new">${esc(L("Add an item", "እቃ አክል"))}</button>`}
     ${rows || `<p class="small">${esc(L("No items yet. Add your first one: buyers see it after WIZ checks it.", "ገና እቃ የለም። የመጀመሪያውን ያክሉ፤ WIZ ካረጋገጠው በኋላ ገዢዎች ያዩታል።"))}</p>`}
   </section>`;
 }
@@ -207,9 +202,8 @@ function itemForm(){
       ${fld("f_am", "Item name in Amharic (if you can)", "የእቃው ስም በአማርኛ (ከቻሉ)", p.am, ' maxlength="120"')}
       ${pick("f_cat", "Category", "ምድብ", CATS, p.cat || "other")}
       ${part(3, "Price", "ዋጋ")}
-      ${fld("f_price", "Your price in Thai baht (THB)", "ዋጋዎ በታይ ባት (THB)", p.price, ' inputmode="decimal" step="any" min="1"', "number")}
-      ${pick("f_size", "How heavy is it to carry?", "ለመሸከም ምን ያህል ይከብዳል?", SIZES, p.size || "s")}
-      <p class="sc-est" id="f_est" aria-live="polite"></p>
+      ${fld("f_birr", "Price in birr (what buyers pay)", "ዋጋ በብር (ገዢዎች የሚከፍሉት)", p.birr || "", ' inputmode="numeric" step="1" min="1" max="10000000"', "number")}
+      <p class="small">${esc(L("Buyers pay exactly this price for one piece. Set it yourself, the way you price it in your shop.", "ገዢዎች ለአንድ እቃ ይህን ዋጋ ብቻ ይከፍላሉ። በሱቅዎ እንደሚሸጡት ዋጋውን ራስዎ ያስቀምጡ።"))}</p>
       ${part(4, "Colours and sizes", "ቀለሞችና መጠኖች")}
       ${fld("f_colors", "Colours, separated by commas", "ቀለሞች፣ በኮማ ይለዩ", (p.colors || []).join(", "), ' placeholder="Black, White"')}
       ${fld("f_sizes", "Sizes, separated by commas", "መጠኖች፣ በኮማ ይለዩ", (p.sizes || []).join(", "), ' placeholder="S, M, L"')}
@@ -238,12 +232,6 @@ function details(){
   </section>`;
 }
 
-// What buyers would pay for this item in birr, with delivery and WIZ's fees, so the seller sees the real shop price.
-function estimate(){
-  const el = $("#f_est"); if (!el) return;
-  const b = birrFor($("#f_price").value, $("#f_size").value);
-  el.textContent = b ? L(`Buyers see about ${fmt(b)} birr, with delivery to Addis and WIZ's fees.`, `ገዢዎች ወደ ${fmt(b)} ብር ያያሉ፤ እስከ አዲስ አበባ ማድረሻ እና የWIZ ክፍያ ጨምሮ።`) : "";
-}
 
 async function load(){
   try { acct = await W.account(); } catch(e) { acct = null; }
@@ -265,7 +253,7 @@ $("#sc").addEventListener("click", async e => {
   const am = t.closest("[data-am]"); if (am) { authMode = am.dataset.am; draw(); const f = $("#anm") || $("#aem"); if (f) f.focus(); return; }
   const tb = t.closest("[data-tab]"); if (tb) { tab = tb.dataset.tab; edit = null; draw(); return; }
   const ed = t.closest("[data-edit]");
-  if (ed) { edit = ed.dataset.edit === "new" ? {} : items.find(p => String(p.id) === ed.dataset.edit) || {}; imgUrl = ""; draw(); estimate(); window.scrollTo(0, 0); return; }
+  if (ed) { edit = ed.dataset.edit === "new" ? {} : items.find(p => String(p.id) === ed.dataset.edit) || {}; imgUrl = ""; draw(); window.scrollTo(0, 0); return; }
   const sh = t.closest("[data-show]");
   if (sh) { sh.disabled = true; try { await W.sellerSetActive(+sh.dataset.show, sh.dataset.on === "1"); items = await W.sellerProducts(); draw(); } catch(x) { sh.disabled = false; note = errText(x); draw(); } return; }
   const d = t.closest("[data-do]"); if (!d) return;
@@ -278,7 +266,6 @@ $("#sc").addEventListener("click", async e => {
 // Photos upload as soon as they are picked, so sending the form is quick.
 $("#sc").addEventListener("change", async e => {
   const t = e.target;
-  if (t.id === "f_price" || t.id === "f_size") { estimate(); return; }
   if (t.id !== "s_doc" && t.id !== "f_img") return;
   const file = t.files && t.files[0]; if (!file) return;
   const ok = $(t.id === "s_doc" ? "#s_docok" : "#f_imgok");
@@ -286,14 +273,13 @@ $("#sc").addEventListener("change", async e => {
   ok.textContent = L("Uploading…", "እየተጫነ ነው…");
   try {
     if (t.id === "s_doc") { docPath = await W.uploadSellerDoc(file); ok.textContent = L("Photo added ✓", "ፎቶው ተጨምሯል ✓"); }
-    else { keepItemForm(); imgUrl = await W.uploadSellerImg(file); draw(); restoreItemForm(); estimate(); $("#f_imgok").textContent = L("Photo added ✓", "ፎቶው ተጨምሯል ✓"); }
+    else { keepItemForm(); imgUrl = await W.uploadSellerImg(file); draw(); restoreItemForm(); $("#f_imgok").textContent = L("Photo added ✓", "ፎቶው ተጨምሯል ✓"); }
   } catch(x) { ok.textContent = errText(x); }
 });
-$("#sc").addEventListener("input", e => { if (e.target.id === "f_price") estimate(); });
 
 // Redrawing the item form (to show a new photo) must not lose what the seller typed.
 let typed = null;
-const FORM = ["f_en", "f_am", "f_price", "f_size", "f_cat", "f_colors", "f_sizes", "f_ws"];
+const FORM = ["f_en", "f_am", "f_birr", "f_cat", "f_colors", "f_sizes", "f_ws"];
 const fval = el => el.type === "checkbox" ? el.checked : el.value;
 function keepItemForm(){ typed = {}; FORM.forEach(id => { const el = $("#" + id); if (el) typed[id] = fval(el); }); }
 function restoreItemForm(){ if (typed) FORM.forEach(id => { const el = $("#" + id); if (el && typed[id] != null) { if (el.type === "checkbox") el.checked = typed[id]; else el.value = typed[id]; } }); typed = null; }
@@ -315,10 +301,10 @@ $("#sc").addEventListener("submit", async e => {
     return;
   }
   if (f.id === "itf") {
-    const p = {id: edit.id || null, en: val("#f_en"), am: val("#f_am"), price: +val("#f_price"), size: val("#f_size"), cat: val("#f_cat"),
+    const p = {id: edit.id || null, en: val("#f_en"), am: val("#f_am"), birr: Math.round(+val("#f_birr")), cat: val("#f_cat"),
       colors: list(val("#f_colors")).slice(0, 20), sizes: list(val("#f_sizes")).slice(0, 20), wholesale: $("#f_ws").checked, img: imgUrl || edit.img || ""};
     if (p.en.length < 3) return fail(L("Please type the item's name (3 letters or more).", "የእቃውን ስም ያስገቡ (ቢያንስ 3 ፊደል)።"));
-    if (!(p.price > 0)) return fail(L("Please type your price in baht.", "ዋጋዎን በባት ያስገቡ።"));
+    if (!(p.birr >= 1 && p.birr <= 10000000)) return fail(L("Please type your price in birr.", "ዋጋዎን በብር ያስገቡ።"));
     if (!p.img) return fail(L("Please add a photo of the item.", "የእቃውን ፎቶ ያክሉ።"));
     if ([...p.colors, ...p.sizes].some(x => x.length > 30)) return fail(L("Keep each colour and size short (30 letters at most).", "እያንዳንዱን ቀለም እና መጠን አጭር ያድርጉ።"));
     b.disabled = true;
@@ -349,7 +335,7 @@ $("#lang").addEventListener("click", e => {
   const b = e.target.closest("[data-l]"); if (!b || b.dataset.l === lang) return;
   if ($("#itf")) keepItemForm();
   lang = b.dataset.l; try { localStorage.setItem("wiz-lang", lang); } catch(x){}
-  draw(); restoreItemForm(); estimate();
+  draw(); restoreItemForm();
 });
 
 // Links from emails (confirm sign-up, reset password) come back here with a code in the address.
@@ -361,7 +347,6 @@ W.onAccount(ev => {
 });
 (async () => {
   if (!W.live) $("#demo").classList.remove("hide");
-  try { S = await W.settings(); } catch(e) { S = null; }
   await load();
   if (linkErr) { note = L("That email link has expired or was already used. Please sign in, or ask for a new link.", "ያ የኢሜይል ሊንክ ጊዜው አልፏል ወይም ተጠቅመውበታል። ይግቡ፣ ወይም አዲስ ሊንክ ይጠይቁ።"); draw(); }
   if (/access_token|error/.test(location.hash)) history.replaceState(null, "", BACK);
