@@ -406,3 +406,9 @@ nav.tabs a{font-size:12.5px}
 .refrow button{flex:none;min-height:46px;padding:0 18px}
 .refok{margin-top:14px;padding:12px;border-radius:12px;background:var(--chip)}
 .refok button{margin-top:8px;min-height:40px}
+/* Terms and privacy page: one narrow column, easy to read on a phone or a computer */
+.doc{max-width:680px;padding-bottom:48px}
+.doc h2{font-size:18px;margin:24px 0 6px}
+.doc p,.doc li{line-height:1.6}
+.doc ul{padding-left:20px;margin:0}
+.doc li{margin:0 0 6px}
