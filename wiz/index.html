@@ -176,10 +176,11 @@
   </section>
   <form id="f" novalidate>
    <div class="fL">
-    <h1 data-t="knowT">Know your total.</h1>
-    <p class="sub" data-t="knowL">See the full price in birr, delivered to Addis Ababa.</p>
+    <h1 id="knowH" data-t="knowT">Know your total.</h1>
+    <p class="sub" id="knowP" data-t="knowL">See the full price in birr, delivered to Addis Ababa.</p>
     <div id="items"></div>
     <button type="button" class="ghost" id="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="add2">Add another item</span></button>
+    <a class="btn ghost hide" id="more" href="#shop"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="moreShop">Add more from the shop</span></a>
     <p class="small" id="nudge"></p>
    </div>
    <div class="fR">
@@ -258,6 +259,16 @@
   <a href="#track" data-v="track"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><span data-t="tTrack">Track</span></a>
   <a href="#account" data-v="acc"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span data-t="tAcc">My orders</span></a>
 </nav>
+<!-- Colour and size: a sheet that opens before a shop item goes in the bag -->
+<div class="shade hide" id="pick" role="dialog" aria-modal="true" aria-labelledby="pkn">
+  <form class="sheet" id="pkf" novalidate>
+    <div class="pkh"><img id="pki" alt="" width="84" height="84"><div class="pkt"><b id="pkn"></b><span class="pp" id="pkp"></span></div><button type="button" class="x" id="pkx" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div id="pkopts"></div>
+    <div class="pkq"><label for="pkqty" data-t="lQty">Quantity</label><div class="step"><button type="button" data-q="-1" aria-label="Less">−</button><input id="pkqty" type="number" min="1" max="99" step="1" value="1" inputmode="numeric"><button type="button" data-q="1" aria-label="More">+</button></div></div>
+    <p class="err" id="pkerr" role="alert"></p>
+    <button class="p go" type="submit" id="pkgo"></button>
+  </form>
+</div>
 </div>
 <script src="config.js?v=20261217e"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

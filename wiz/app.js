@@ -59,6 +59,7 @@ const T = {
   pasteNow:"ለጥፍ", pasteHint:"ሳጥኑን ተጭነው ይያዙ፣ ከዚያ Paste ይንኩ።", askT:"ጥያቄ አለዎት? በቴሌግራም ያናግሩን", guideS:"6 ቀላል ማረጋገጫዎች",
   phH:"ትዕዛዝዎን ለማረጋገጥ በዚህ ቁጥር እንደውላለን ወይም በቴሌግራም እንጽፍልዎታለን።", less:"ቀንስ", more:"ጨምር",
   estT:"ዋጋ ያስሉ", pastePh:"የእቃ ሊንኮችን እዚህ ያስገቡ", pasteB2:"ዋጋውን በብር ይመልከቱ", byMkt:"በሀገር ይሸምቱ", mktLink:"ክፍያዎች",
+  pkColor:"ቀለም", pkSize:"መጠን", pkSold:"አልቋል", pkPick:"ቀለምና መጠን ይምረጡ", pkPickC:"ቀለም ይምረጡ", pkPickS:"መጠን ይምረጡ", pkChart:"መጠኖቹ የብራንዱን ሰንጠረዥ ይከተላሉ (US፣ UK ወይም EU)። ሲደርሰን እናረጋግጣለን።", pkClose:"ዝጋ", myBagT:"ቦርሳዎ", myBagL:"ቀለሙንና መጠኑን አይተው ትዕዛዝዎን ያስገቡ።", moreShop:"ከሱቁ ተጨማሪ ይምረጡ", each:"አንዱ",
   ceT:"ዋጋዎ በብር", doneB:"ትዕዛዝ ደርሷል", knowT:"ሙሉ ዋጋዎን ይወቁ።", knowL:"አዲስ አበባ ድረስ የሚደርስበትን ሙሉ ዋጋ በብር ይመልከቱ።", add2:"ሌላ እቃ ይጨምሩ",
   totL:"ግምታዊ ጠቅላላ ዋጋ፣ አዲስ አበባ ድረስ", estB:"ግምት", brkT:"ዋጋው እንዴት እንደተሰላ", birrU:"ብር", obTot:"ጠቅላላ", obarN:"ከመክፈልዎ በፊት የመጨረሻውን ዋጋ እናረጋግጥልዎታለን።",
   trT:"ትዕዛዝ መከታተያ", bagL:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ", arrL:"አዲስ አበባ የደረሰው", bagTbc:"ቀኑ በቅርቡ ይገለጻል", actT:"የትዕዛዙ ሂደት", localT:"የአካባቢ ሰዓት", helpT:"በዚህ ትዕዛዝ ላይ እርዳታ ይፈልጋሉ?",
@@ -71,6 +72,7 @@ const T = {
  },
  en: {
   wsMinD:n=>`${n}+ pieces to resell`, wsLead:n=>`Order ${n} or more pieces and pay less for each one. Pick items in the shop or paste links, then send this request. We reply on Telegram with your price.`,
+  pkColor:"Colour", pkSize:"Size", pkSold:"sold out", pkPick:"Choose a colour and size", pkPickC:"Choose a colour", pkPickS:"Choose a size", pkChart:"Sizes follow the brand's chart (US, UK or EU). We check stock again when you order.", pkClose:"Close", myBagT:"Your bag", myBagL:"Check the colour and size, then place your order.", each:"each",
   catBtn2:"Add to bag", catAdded:"Added ✓", wsBtn:"Add to quote", wsIn:"In your quote ✓", wsEach:(n,b)=>`Normal price at ${n}: about ${b} birr each`, wsAsk:"Ask us for the wholesale price",
   wsCount:n=>`${n} piece${n==1?"":"s"} in your quote`, wsGo:"Ask for price", wsNeed:(n,h)=>`Wholesale starts at ${n} pieces. You have ${h}.`,
   wsEmpty:"Your quote list is empty. Pick items in the shop or paste links below.", wsLinkItem:"Item from your link",
@@ -179,7 +181,7 @@ $("#mkts").addEventListener("click", e => {
 function renderItems(){
   const m = curMkt();
   const Z = [["s","light","lightD"],["m","med","medD"],["l","heavy","heavyD"]];
-  $("#items").innerHTML = !items.length ? `<p class="empty">${esc(t("noItems"))}</p>` : items.map((it,i) => `<div class="item" data-i="${i}">
+  $("#items").innerHTML = !items.length ? `<p class="empty">${esc(t("noItems"))}</p>` : items.map((it,i) => it.cat ? shopRow(it, i) : `<div class="item" data-i="${i}">
     <div class="ih"><select data-k="shop" aria-label="${esc(t("lShop"))}">${m.shops.map(s=>`<option value="${esc(s)}" ${s===it.shop?"selected":""}>${esc(ALIAS[s]||s)}</option>`).join("")}</select><span class="n">${esc(t("item"))} ${i+1}</span><button type="button" class="x" data-a="rm" aria-label="${esc(t("remove"))}"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <input class="lk" data-k="link" type="url" inputmode="url" placeholder="${esc(t("lLink"))}: https://..." aria-label="${esc(t("lLink"))}" autocomplete="off" value="${esc(it.link)}">
     <label>${esc(t("lNote"))}</label>
@@ -191,6 +193,24 @@ function renderItems(){
     <label>${esc(t("lSize"))}</label>
     <div class="sz">${Z.map(z => `<button type="button" data-a="size" data-z="${z[0]}" aria-pressed="${z[0]===it.size}"><b>${esc(t(z[1]))}</b><span>${esc(t(z[2]))}</span></button>`).join("")}</div>
   </div>`).join("");
+  // A bag of shop items only: call it "Your bag" and offer the shop instead of an empty link form.
+  const allCat = items.length > 0 && items.every(it => it.cat);
+  [["#knowH", allCat ? "myBagT" : "knowT"], ["#knowP", allCat ? "myBagL" : "knowL"]].forEach(([id, k]) => { $(id).dataset.t = k; $(id).textContent = t(k); });
+  $("#add").classList.toggle("hide", allCat);
+  $("#more").classList.toggle("hide", !items.some(it => it.cat));
+}
+// The colour and size the buyer chose, as one line: "Colour: Black · Size: UK 8"
+const optLine = it => [it.color && `${t("pkColor")}: ${it.color}`, it.fit && `${t("pkSize")}: ${it.fit}`].filter(Boolean).join(" · ");
+// A shop item in the bag: photo, name, colour and size, price, quantity. No link or shop price to fill in.
+function shopRow(it, i){
+  const each = W.price(SC(), $("#market").value, [{price: it.price, qty: 1, size: it.size}]).total;
+  return `<div class="item citem" data-i="${i}"><img src="${esc(it.img||"")}" alt="" width="72" height="72"><div class="cb">
+    <b>${esc(L(it.name||"", it.am||it.name||""))}</b>
+    ${optLine(it) ? `<span class="co">${esc(optLine(it))}</span>` : ""}
+    <span class="cp">${fmt(each)} ${esc(t("birr"))} <small>${esc(t("each"))}</small></span>
+    <div class="wrow"><div class="step"><button type="button" data-a="dec" aria-label="${esc(t("less"))}">−</button><input data-k="qty" type="number" min="1" step="1" inputmode="numeric" value="${esc(it.qty)}" aria-label="${esc(t("lQty"))}"><button type="button" data-a="inc" aria-label="${esc(t("more"))}">+</button></div>
+    <button type="button" class="x" data-a="rm" aria-label="${esc(t("remove"))}"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  </div></div>`;
 }
 $("#items").addEventListener("input", e => {
   const f = e.target.closest("[data-k]"); if (!f) return;
@@ -374,7 +394,10 @@ $("#f").addEventListener("submit", async e => {
   e.preventDefault(); $("#ferr").textContent = "";
   const m = curMkt(), r = calc(), phone = $("#ph").value.trim();
   if (!m.open) { $("#ferr").textContent = t("soonMsg"); return; }
-  const clean = items.map(it => ({shop: it.shop, link: String(it.link||"").trim(), price: +it.price || 0, qty: Math.max(1, Math.floor(+it.qty || 1)), size: it.size, note: String(it.note||"").trim().slice(0,120)}));
+  // Shop items carry their name, and their colour and size go in the note the desk shows (always in English for staff).
+  const clean = items.map(it => ({shop: it.shop, link: String(it.link||"").trim(), price: +it.price || 0, qty: Math.max(1, Math.floor(+it.qty || 1)), size: it.size,
+    ...(it.cat ? {name: it.name || "", from_shop: true} : {}),
+    note: (it.cat ? [it.color && `Colour: ${it.color}`, it.fit && `Size: ${it.fit}`].filter(Boolean).join(" · ") : String(it.note||"").trim()).slice(0,120)}));
   if (!clean.length || clean.some(it => !it.link || !it.price)) { $("#ferr").textContent = t("needLink"); return; }
   if (phone.replace(/\D/g,"").length < 9) { $("#ferr").textContent = t("needPhone"); return; }
   const b = $("#send"), bt = b.querySelector("span"); b.disabled = true; bt.textContent = t("sending");
@@ -383,7 +406,9 @@ $("#f").addEventListener("submit", async e => {
     const code = await W.createOrder(o);
     const site = location.href.split("#")[0].split("?")[0];
     $("#dcode").textContent = code;
-    const lines = clean.map((it,i) => `${i+1}. ${ALIAS[it.shop]||it.shop} · ${it.price} ${m.cur} × ${it.qty}${it.note ? ` · ${it.note}` : ""}\n   ${it.link}`).join("\n");
+    // Shop items are named with their colour and size; only items sent by link show the link.
+    const lines = clean.map((it,i) => it.from_shop ? `${i+1}. ${it.name} × ${it.qty}${it.note ? ` · ${it.note}` : ""}`
+      : `${i+1}. ${ALIAS[it.shop]||it.shop} · ${it.price} ${m.cur} × ${it.qty}${it.note ? ` · ${it.note}` : ""}\n   ${it.link}`).join("\n");
     $("#dmsg").textContent = `WIZ order ${code} (${[...new Set(clean.map(i => ALIAS[i.shop]||i.shop))].join(", ")}, ${r.n} ${t(r.n==1?"item1":"items")})\n${lines}\n${L("Estimate","ግምታዊ ዋጋ")}: ${fmt(r.total)} ${t("birr")}\n${o.name || "-"} · ${phone}\n${L("Track","ይከታተሉ")}: ${site}#${code}`;
     $("#tglink").href = "https://t.me/" + encodeURIComponent(W.tg);
     $("#dtrack").href = "#" + code;
@@ -562,16 +587,87 @@ $("#cgrid").addEventListener("click", e => {
     addBulk({shop: p.shop, link: p.link || "", name: p.en || "", img: p.img || "", price: +p.price || 0, size: p.size || "s", qty: wsMin()});
     renderCat(); return;
   }
-  if ($("#market").value !== (p.market || "th")) { $("#market").value = p.market || "th"; $("#market").dispatchEvent(new Event("change")); }
-  items = items.filter(it => it.link || it.price);
-  const same = items.find(it => it.link && it.link === p.link);
-  if (same) same.qty = Math.min(99, (Math.floor(+same.qty) || 1) + 1);
-  else { if (items.length >= 30) return; items.push({shop: p.shop, link: p.link || "", price: String(p.price), qty: 1, size: p.size || "s", note: ""}); }
-  $("#done").classList.add("hide");
-  renderItems(); calc();
+  // Items with colours or sizes open the chooser first; the rest go straight in the bag.
+  if ((p.colors||[]).length || (p.sizes||[]).length) { openPick(p, b); return; }
+  if (addToBag(p, "", "", 1)) flashAdded(b);
+});
+function flashAdded(b){
+  if (!b) return;
   b.textContent = t("catAdded"); b.classList.add("ok");
   setTimeout(() => { b.textContent = t("catBtn2"); b.classList.remove("ok"); }, 1400);
+}
+// Put a shop item in the bag. The same item in the same colour and size only raises the quantity.
+function addToBag(p, color, fit, qty){
+  if ($("#market").value !== (p.market || "th")) { $("#market").value = p.market || "th"; $("#market").dispatchEvent(new Event("change")); }
+  items = items.filter(it => it.link || it.price);
+  const same = items.find(it => it.cat && it.link === (p.link || "") && it.color === color && it.fit === fit);
+  if (same) same.qty = Math.min(99, (Math.floor(+same.qty) || 1) + qty);
+  else {
+    if (items.length >= 30) return false;
+    items.push({cat: 1, shop: p.shop, link: p.link || "", price: String(p.price), qty, size: p.size || "s", note: "", name: p.en || "", am: p.am || "", img: p.img || "", color, fit});
+  }
+  $("#done").classList.add("hide");
+  renderItems(); calc();
+  return true;
+}
+
+// The colour and size chooser: a sheet over the shop. Sizes the shop had run out of are shown but can't be picked.
+let pk = null;
+const pkOpts = p => ({colors: p.colors || [], sizes: p.sizes || [], sold: new Set(p.soldout || [])});
+const pkNeed = () => { const o = pkOpts(pk.p); return {color: o.colors.length > 0 && !pk.color, fit: o.sizes.length > 0 && !pk.fit}; };
+function openPick(p, from){
+  const o = pkOpts(p), open = o.sizes.filter(x => !o.sold.has(x));
+  pk = {p, from, color: o.colors.length === 1 ? o.colors[0] : "", fit: o.sizes.length === 1 && open.length === 1 ? open[0] : ""};
+  $("#pki").src = p.img || "";
+  $("#pkn").textContent = L(p.en || "", p.am || p.en || "");
+  $("#pkp").textContent = `${fmt(birrOne(p))} ${t("birr")}`;
+  $("#pkqty").value = 1; $("#pkerr").textContent = "";
+  $("#pkx").setAttribute("aria-label", t("pkClose"));
+  renderPick();
+  $("#pick").classList.remove("hide"); document.body.classList.add("noscroll");
+  setTimeout(() => ($("#pkopts button[aria-pressed=false]:not([disabled])") || $("#pkgo")).focus(), 30);
+}
+function renderPick(){
+  const o = pkOpts(pk.p), need = pkNeed();
+  const grp = (k, label, list, sel, sold) => list.length < 1 ? "" : `<fieldset class="pkg"><legend>${esc(t(label))}${sel ? `: <b>${esc(sel)}</b>` : ""}</legend><div class="pko">${list.map(v => {
+    const out = sold && sold.has(v);
+    return `<button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${v === sel}"${out ? " disabled" : ""}>${esc(v)}${out ? ` <small>${esc(t("pkSold"))}</small>` : ""}</button>`;
+  }).join("")}</div></fieldset>`;
+  $("#pkopts").innerHTML = grp("color", "pkColor", o.colors, pk.color) + grp("fit", "pkSize", o.sizes, pk.fit, o.sold) + (o.sizes.length ? `<p class="small">${esc(t("pkChart"))}</p>` : "");
+  $("#pkgo").textContent = t(need.color && need.fit ? "pkPick" : need.color ? "pkPickC" : need.fit ? "pkPickS" : "catBtn2");
+  $("#pkgo").setAttribute("aria-disabled", need.color || need.fit);
+}
+function closePick(){
+  if (!pk) return;
+  const from = pk.from; pk = null;
+  $("#pick").classList.add("hide"); document.body.classList.remove("noscroll");
+  if (from && document.body.contains(from)) from.focus();
+}
+$("#pkopts").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]"); if (!b || b.disabled || !pk) return;
+  pk[b.dataset.k] = b.dataset.v; $("#pkerr").textContent = "";
+  renderPick();
+  [...$("#pkopts").querySelectorAll("button[data-k]")].find(x => x.dataset.k === b.dataset.k && x.dataset.v === b.dataset.v)?.focus();
 });
+$("#pkf").addEventListener("click", e => {
+  const q = e.target.closest("[data-q]"); if (!q) return;
+  $("#pkqty").value = Math.min(99, Math.max(1, (Math.floor(+$("#pkqty").value) || 1) + +q.dataset.q));
+});
+$("#pkf").addEventListener("submit", e => {
+  e.preventDefault(); if (!pk) return;
+  const need = pkNeed();
+  if (need.color || need.fit) {
+    $("#pkerr").textContent = t(need.color && need.fit ? "pkPick" : need.color ? "pkPickC" : "pkPickS");
+    $("#pkopts").querySelector(`button[data-k="${need.color ? "color" : "fit"}"]:not([disabled])`)?.focus();
+    return;
+  }
+  const qty = Math.min(99, Math.max(1, Math.floor(+$("#pkqty").value) || 1)), from = pk.from;
+  if (!addToBag(pk.p, pk.color, pk.fit, qty)) return;
+  closePick(); flashAdded(from);
+});
+$("#pkx").addEventListener("click", closePick);
+$("#pick").addEventListener("click", e => { if (e.target === $("#pick")) closePick(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && pk) closePick(); });
 
 // Wholesale quote list. Saved on this phone, so it is still there when the buyer comes back.
 let bulk = [];
