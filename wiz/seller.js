@@ -162,7 +162,9 @@ function pending(){
 // An approved (or paused) shop: its items and its details.
 const STATE = p => p.review === "pending" ? ["sc-wait", L("Waiting for WIZ to check", "WIZ እስኪያረጋግጥ በመጠበቅ ላይ")]
   : p.review === "rejected" ? ["sc-no", L("Not accepted", "አልተቀበልነውም")]
-  : p.active ? ["", L("In the shop", "በሱቁ ውስጥ")] : ["soft", L("Hidden", "ተደብቋል")];
+  : p.active ? ["", L("In the shop", "በሱቁ ውስጥ")] : ["soft", L("Out of stock (hidden)", "አልቋል (ተደብቋል)")];
+// what buyers pay for one piece, in birr, with delivery to Addis and WIZ's fees
+const birrFor = (price, size) => { const r = S && +price > 0 ? W.price(S, "th", [{price: +price, size: size || "s", qty: 1}]) : null; return r && r.total || 0; };
 function myShop(){
   const s = shop, paused = s.status === "paused";
   return `<section class="card sthead">
@@ -176,33 +178,43 @@ function myShop(){
 function itemList(paused){
   const rows = items.map(p => { const [k, txt] = STATE(p);
     return `<div class="sci">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : `<span class="sci-ph"></span>`}<div>
-      <b>${esc(p.en)}</b><span class="small">${fmt(p.price)} THB</span> <span class="tag ${k}">${esc(txt)}</span>
+      <b>${esc(p.en)}</b><span class="small">${fmt(p.price)} THB${birrFor(p.price, p.size) ? ` · ${esc(L(`buyers pay about ${fmt(birrFor(p.price, p.size))} birr`, `ገዢዎች ወደ ${fmt(birrFor(p.price, p.size))} ብር ይከፍላሉ`))}` : ""}${p.wholesale === false ? "" : ` · ${esc(L("wholesale OK", "በጅምላ ይሸጣል"))}`}</span> <span class="tag ${k}">${esc(txt)}</span>
       ${p.review === "rejected" && p.review_note ? `<p class="small sc-why">${esc(p.review_note)}</p>` : ""}
-      <div class="acts"><button type="button" data-edit="${p.id}">${esc(L("Change", "ቀይር"))}</button>${p.review === "approved" ? `<button type="button" data-show="${p.id}" data-on="${p.active ? 0 : 1}">${esc(p.active ? L("Hide", "ደብቅ") : L("Show", "አሳይ"))}</button>` : ""}</div>
+      <div class="acts"><button type="button" data-edit="${p.id}">${esc(L("Change", "ቀይር"))}</button>${p.review === "approved" ? `<button type="button" data-show="${p.id}" data-on="${p.active ? 0 : 1}">${esc(p.active ? L("Mark out of stock", "አልቋል በል") : L("Back in stock", "ተመልሶ አለ"))}</button>` : ""}</div>
     </div></div>`; }).join("");
   return `<section class="card">${okMsg()}
     ${paused ? "" : `<button type="button" class="p go" data-edit="new">${esc(L("Add an item", "እቃ አክል"))}</button>`}
     ${rows || `<p class="small">${esc(L("No items yet. Add your first one: buyers see it after WIZ checks it.", "ገና እቃ የለም። የመጀመሪያውን ያክሉ፤ WIZ ካረጋገጠው በኋላ ገዢዎች ያዩታል።"))}</p>`}
   </section>`;
 }
+// The item form, in five short parts: photo, name and category, price, options, then wholesale.
+// Buyers see nothing of this until WIZ checks the item.
 function itemForm(){
-  const p = edit, img = imgUrl || p.img || "";
+  const p = edit, img = imgUrl || p.img || "", st = p.id ? STATE(p) : null;
+  const part = (n, en, am) => `<h3 class="sc-part"><span>${n}</span>${esc(L(en, am))}</h3>`;
   return `<section class="card acc">
     <h2>${esc(p.id ? L("Change item", "እቃ ቀይር") : L("Add an item", "እቃ አክል"))}</h2>
+    ${st ? `<p><span class="tag ${st[0]}">${esc(st[1])}</span></p>` : ""}
     <p class="small">${esc(L("Buyers see the item after WIZ checks it. If you change it later, we check it again.", "WIZ ካረጋገጠው በኋላ ገዢዎች እቃውን ያያሉ። በኋላ ከቀየሩት እንደገና እናረጋግጣለን።"))}</p>
     <form id="itf" novalidate>
-      ${fld("f_en", "Item name in English", "የእቃው ስም በእንግሊዝኛ", p.en, ' maxlength="120" required')}
-      ${fld("f_am", "Item name in Amharic (if you can)", "የእቃው ስም በአማርኛ (ከቻሉ)", p.am, ' maxlength="120"')}
-      ${fld("f_price", "Your price in Thai baht (THB)", "ዋጋዎ በታይ ባት (THB)", p.price, ' inputmode="decimal" step="any" min="1"', "number")}
-      <p class="small" id="f_est" aria-live="polite"></p>
-      ${pick("f_size", "How heavy is it to carry?", "ለመሸከም ምን ያህል ይከብዳል?", SIZES, p.size || "s")}
-      ${pick("f_cat", "Category", "ምድብ", CATS, p.cat || "other")}
-      ${fld("f_colors", "Colours, separated by commas", "ቀለሞች፣ በኮማ ይለዩ", (p.colors || []).join(", "), ' placeholder="Black, White"')}
-      ${fld("f_sizes", "Sizes, separated by commas", "መጠኖች፣ በኮማ ይለዩ", (p.sizes || []).join(", "), ' placeholder="S, M, L"')}
-      <label>${esc(L("Photo of the item", "የእቃው ፎቶ"))}</label>
+      ${part(1, "Photo", "ፎቶ")}
       ${img ? `<img class="sc-img" src="${esc(img)}" alt="">` : ""}
       <div class="acts"><label class="btn" style="margin:0">${esc(img ? L("Change photo", "ፎቶ ቀይር") : L("Add photo", "ፎቶ አክል"))}<input type="file" id="f_img" accept="image/*" class="hide"></label><span class="small" id="f_imgok"></span></div>
       <p class="small">${esc(L("A clear, square photo of the item itself works best.", "የእቃውን ግልጽ፣ ካሬ ፎቶ ቢያስገቡ ይመረጣል።"))}</p>
+      ${part(2, "Name and category", "ስምና ምድብ")}
+      ${fld("f_en", "Item name in English", "የእቃው ስም በእንግሊዝኛ", p.en, ' maxlength="120" required')}
+      ${fld("f_am", "Item name in Amharic (if you can)", "የእቃው ስም በአማርኛ (ከቻሉ)", p.am, ' maxlength="120"')}
+      ${pick("f_cat", "Category", "ምድብ", CATS, p.cat || "other")}
+      ${part(3, "Price", "ዋጋ")}
+      ${fld("f_price", "Your price in Thai baht (THB)", "ዋጋዎ በታይ ባት (THB)", p.price, ' inputmode="decimal" step="any" min="1"', "number")}
+      ${pick("f_size", "How heavy is it to carry?", "ለመሸከም ምን ያህል ይከብዳል?", SIZES, p.size || "s")}
+      <p class="sc-est" id="f_est" aria-live="polite"></p>
+      ${part(4, "Colours and sizes", "ቀለሞችና መጠኖች")}
+      ${fld("f_colors", "Colours, separated by commas", "ቀለሞች፣ በኮማ ይለዩ", (p.colors || []).join(", "), ' placeholder="Black, White"')}
+      ${fld("f_sizes", "Sizes, separated by commas", "መጠኖች፣ በኮማ ይለዩ", (p.sizes || []).join(", "), ' placeholder="S, M, L"')}
+      ${part(5, "Wholesale", "ጅምላ")}
+      <label class="sc-check"><input type="checkbox" id="f_ws"${p.wholesale === false ? "" : " checked"}> <span>${esc(L("I can sell 10 or more of this item to a shop", "ይህን እቃ 10 እና ከዚያ በላይ ለሱቅ መሸጥ እችላለሁ"))}</span></label>
+      <p class="small">${esc(L("Sold out later? Use “Mark out of stock” in your item list. Buyers stop seeing it at once.", "በኋላ ካለቀ በእቃ ዝርዝርዎ ላይ “አልቋል በል” ይጫኑ። ገዢዎች ወዲያው ማየት ያቆማሉ።"))}</p>
       ${RULES()}
       <p class="err" id="ferr" role="alert"></p>
       <button class="p go" type="submit">${esc(L("Send for checking", "ለማረጋገጥ ላክ"))}</button>
@@ -228,9 +240,8 @@ function details(){
 // What buyers would pay for this item in birr, with delivery and WIZ's fees, so the seller sees the real shop price.
 function estimate(){
   const el = $("#f_est"); if (!el) return;
-  const price = +($("#f_price").value || 0), size = $("#f_size").value;
-  const r = S && price > 0 ? W.price(S, "th", [{price, size, qty: 1}]) : null;
-  el.textContent = r && r.total ? L(`Buyers see about ${fmt(r.total)} birr, with delivery to Addis and WIZ's fees.`, `ገዢዎች ወደ ${fmt(r.total)} ብር ያያሉ፤ እስከ አዲስ አበባ ማድረሻ እና የWIZ ክፍያ ጨምሮ።`) : "";
+  const b = birrFor($("#f_price").value, $("#f_size").value);
+  el.textContent = b ? L(`Buyers see about ${fmt(b)} birr, with delivery to Addis and WIZ's fees.`, `ገዢዎች ወደ ${fmt(b)} ብር ያያሉ፤ እስከ አዲስ አበባ ማድረሻ እና የWIZ ክፍያ ጨምሮ።`) : "";
 }
 
 async function load(){
@@ -281,9 +292,10 @@ $("#sc").addEventListener("input", e => { if (e.target.id === "f_price") estimat
 
 // Redrawing the item form (to show a new photo) must not lose what the seller typed.
 let typed = null;
-const FORM = ["f_en", "f_am", "f_price", "f_size", "f_cat", "f_colors", "f_sizes"];
-function keepItemForm(){ typed = {}; FORM.forEach(id => { const el = $("#" + id); if (el) typed[id] = el.value; }); }
-function restoreItemForm(){ if (typed) FORM.forEach(id => { const el = $("#" + id); if (el && typed[id] != null) el.value = typed[id]; }); typed = null; }
+const FORM = ["f_en", "f_am", "f_price", "f_size", "f_cat", "f_colors", "f_sizes", "f_ws"];
+const fval = el => el.type === "checkbox" ? el.checked : el.value;
+function keepItemForm(){ typed = {}; FORM.forEach(id => { const el = $("#" + id); if (el) typed[id] = fval(el); }); }
+function restoreItemForm(){ if (typed) FORM.forEach(id => { const el = $("#" + id); if (el && typed[id] != null) { if (el.type === "checkbox") el.checked = typed[id]; else el.value = typed[id]; } }); typed = null; }
 
 $("#sc").addEventListener("submit", async e => {
   e.preventDefault();
@@ -303,7 +315,7 @@ $("#sc").addEventListener("submit", async e => {
   }
   if (f.id === "itf") {
     const p = {id: edit.id || null, en: val("#f_en"), am: val("#f_am"), price: +val("#f_price"), size: val("#f_size"), cat: val("#f_cat"),
-      colors: list(val("#f_colors")).slice(0, 20), sizes: list(val("#f_sizes")).slice(0, 20), img: imgUrl || edit.img || ""};
+      colors: list(val("#f_colors")).slice(0, 20), sizes: list(val("#f_sizes")).slice(0, 20), wholesale: $("#f_ws").checked, img: imgUrl || edit.img || ""};
     if (p.en.length < 3) return fail(L("Please type the item's name (3 letters or more).", "የእቃውን ስም ያስገቡ (ቢያንስ 3 ፊደል)።"));
     if (!(p.price > 0)) return fail(L("Please type your price in baht.", "ዋጋዎን በባት ያስገቡ።"));
     if (!p.img) return fail(L("Please add a photo of the item.", "የእቃውን ፎቶ ያክሉ።"));

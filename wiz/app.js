@@ -12,10 +12,10 @@ const T = {
   pdT:"የዋጋ ዝርዝር ይመልከቱ", sgo:"አሁን ይዘዙ", statusL:"የትዕዛዝ ሁኔታ", tcopy:"የመከታተያ ሊንኩን ኮፒ ያድርጉ", task:"በቴሌግራም ይጠይቁ", mineT:"ትዕዛዞችዎ፦", upd:"መጨረሻ የተቀየረው", noItems:"እቃዎችዎ እዚህ ይታያሉ። ዋጋውን በሱቁ ላይ እንዳለው ያስገቡ።",
   nextS:["ቀጣይ፦ እቃዎችዎን ገዝተን ባንኮክ ወደሚገኘው WIZ ይመጣሉ።","ቀጣይ፦ አረጋግጠን ለቀጣዩ ሻንጣ እናሽጋቸዋለን።","ቀጣይ፦ እቃዎችዎ ወደ አዲስ አበባ ይበራሉ።","ቀጣይ፦ ለመረከብ ወይም ለማድረስ እናገኝዎታለን።","ትዕዛዝዎ ዝግጁ ነው። ለመረከብ ወይም ለማድረስ @WIZ_MARKET ያናግሩ።"],
   lMarket:"ገበያ", lShop:"ሱቅ", lLink:"የእቃው ሊንክ", lPrice:"በሱቁ ያለው ዋጋ", lQty:"ብዛት", lSize:"ክብደቱ ምን ያህል ነው?", lNote:"መጠንና ቀለም", notePh:"ለምሳሌ፦ M፣ ጥቁር",
-  sH1:"ኦሪጅናል ብራንዶችና የታመኑ ሱቆች። በብር ይክፈሉ።", sLead:"ዋጋዎቹ እስከ አዲስ አበባ ማድረሻን ያካትታሉ። ከመክፈልዎ በፊት የመጨረሻውን ዋጋ እናረጋግጥልዎታለን።",
+  sH1a:"ኦሪጅናል ብራንዶችና የታመኑ ሱቆች።", sH1b:"በብር ይክፈሉ።", sLead:"ዋጋዎቹ እስከ አዲስ አበባ ማድረሻን ያካትታሉ። ከመክፈልዎ በፊት የመጨረሻውን ዋጋ እናረጋግጥልዎታለን።",
   mMe:"ለራሴ", mMeD:"አንድ ወይም ጥቂት እቃ", mWs:"በጅምላ", wsMinD:n=>`ለመሸጥ ${n} እና ከዚያ በላይ`,
   wsNote:"ለመሸጥ የሚፈልጉትን እቃዎች ይጨምሩ፣ ከዚያ ዋጋ ይጠይቁ። በቴሌግራም በአንድ እቃ ዝቅ ያለ ዋጋ እንልክልዎታለን።",
-  qL:"እቃ ይፈልጉ", qPh:"ይፈልጉ፦ Nike፣ ቀሚስ፣ ቦርሳ", catNone2:"እስካሁን የሚመሳሰል የለም። ሌላ ቃል ይሞክሩ ወይም በሊንክ ያዝዙ።",
+  qL:"እቃ ይፈልጉ", qPh2:"Nike፣ ቀሚስ ይፈልጉ ወይም የShopee/Shein ሊንክ ያስገቡ…", toTop:"ወደ ላይ ይመለሱ", catNone2:"እስካሁን የሚመሳሰል የለም። ሌላ ቃል ይሞክሩ ወይም በሊንክ ያዝዙ።",
   lnCardT:"እዚህ አላገኙትም?", lnCardD:"ከShopee፣ Lazada፣ Shein ወይም Temu ሊንክ ይላኩ፣ ዋጋውን በብር ይመልከቱ።",
   lnT:"በሊንክ ይዘዙ", lnL:"እኛ ያልዘረዘርነው እቃ አገኙ? ሊንኩን ይለጥፉ፣ አዲስ አበባ ድረስ ያለውን ሙሉ ዋጋ በብር ይመልከቱ።",
   tShop2:"ሱቅ", tWs:"ጅምላ", tLink:"በሊንክ", sgo3:"ይዘዙ", catBtn2:"ወደ ቦርሳ ጨምር", catAdded:"ተጨምሯል ✓",
@@ -63,7 +63,7 @@ const T = {
   ceT:"ዋጋዎ በብር", doneB:"ትዕዛዝ ደርሷል", knowT:"ሙሉ ዋጋዎን ይወቁ።", knowL:"አዲስ አበባ ድረስ የሚደርስበትን ሙሉ ዋጋ በብር ይመልከቱ።", add2:"ሌላ እቃ ይጨምሩ",
   totL:"ግምታዊ ጠቅላላ ዋጋ፣ አዲስ አበባ ድረስ", estB:"ግምት", brkT:"ዋጋው እንዴት እንደተሰላ", birrU:"ብር", obTot:"ጠቅላላ", obarN:"ከመክፈልዎ በፊት የመጨረሻውን ዋጋ እናረጋግጥልዎታለን።",
   trT:"ትዕዛዝ መከታተያ", bagL:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ", arrL:"አዲስ አበባ የደረሰው", bagTbc:"ቀኑ በቅርቡ ይገለጻል", actT:"የትዕዛዙ ሂደት", localT:"የአካባቢ ሰዓት", helpT:"በዚህ ትዕዛዝ ላይ እርዳታ ይፈልጋሉ?",
-  accT:"መለያ", sellT:"በWIZ ይሽጡ", sellL:"የራስዎን ሱቅ ይክፈቱ። እያንዳንዱን ሱቅና እቃ አስቀድመን እናረጋግጣለን።", myT:"ትዕዛዞችዎ", accL:"የትዕዛዝ ኮዶችዎ በዚህ ስልክ ላይ ተቀምጠዋል። ለመከታተል አንዱን ይንኩ።", accSoon:"በስም መግቢያ ያለው የገዢ መለያ በቅርቡ ይመጣል።", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", tapTrack:"ለመከታተል ይንኩ",
+  accT:"መለያ", sellT:"በWIZ ይሽጡ", sellL:"የራስዎን ሱቅ ይክፈቱ። እያንዳንዱን ሱቅና እቃ አስቀድመን እናረጋግጣለን።", myT:"ትዕዛዞችዎ", accL:"የትዕዛዝ ኮዶችዎ በዚህ ስልክ ላይ ተቀምጠዋል። ለመከታተል አንዱን ይንኩ።", accSoon:"በስም መግቢያ ያለው የገዢ መለያ በቅርቡ ይመጣል።", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", sellH:"በWIZ መሸጥ", deskD:"ለWIZ ቡድን፦ ትዕዛዞችን ያረጋግጡ፣ እያንዳንዱን ደረጃ በፎቶ ያሳውቁ፣ አዲስ ሱቆችንና እቃዎችን ያረጋግጡ።", tapTrack:"ለመከታተል ይንኩ",
   deskL:"የሱቅ ባለቤት ነዎት? የትዕዛዝ ዴስኩን ይክፈቱ", tShop:"መነሻ", tEst:"ዋጋ", tTrack:"መከታተያ", tAcc:"መለያ", sgo2:"ዋጋዬን አሳዩኝ",
   mktOpenL:"አሁን ክፍት ነው። አፑን ይክፈቱ፣ እቃዎችዎን ይምረጡ፣ ሊንካቸውን ኮፒ ያድርጉ።", mktSoonL:"በቅርቡ ይከፈታል። ሊንኩን ለ @WIZ_MARKET ይላኩ፤ ልናመጣው እንደምንችል እንነግርዎታለን።",
   mktApps:n=>`በ${n} ያሉ የሸመታ አፖች`, openApp:n=>`${n} ይክፈቱ`,
@@ -133,6 +133,7 @@ const CHECKS = [
 let lang = "en"; try { lang = localStorage.getItem("wiz-lang") || "en"; } catch(e){}
 const EN = {}; document.querySelectorAll("[data-t]").forEach(e => { EN[e.dataset.t] = e.textContent; });
 document.querySelectorAll("[data-tp]").forEach(e => { EN[e.dataset.tp] = e.placeholder; });
+document.querySelectorAll("[data-ta]").forEach(e => { EN[e.dataset.ta] = e.getAttribute("aria-label"); });
 const D = () => T[lang === "am" ? "am" : "en"];
 const t = k => (lang === "am" ? T.am[k] : (T.en[k] ?? EN[k])) ?? T.en[k] ?? EN[k] ?? k;
 const L = (en, am) => lang === "am" ? am : en;
@@ -143,6 +144,7 @@ function applyLang(){
   document.documentElement.lang = lang === "am" ? "am" : "en";
   document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
   document.querySelectorAll("[data-tp]").forEach(e => { e.placeholder = t(e.dataset.tp); });
+  document.querySelectorAll("[data-ta]").forEach(e => { e.setAttribute("aria-label", t(e.dataset.ta)); });
   document.querySelectorAll("#lang [data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
   renderMarkets(); renderItems(); renderInfo(); calc();
   if (lastTrack !== null) showTrack(lastTrack);
@@ -308,23 +310,32 @@ function renderCat(){
   $("#bnote").classList.toggle("hide", catSel !== "brands" || !!sp);
   $("#cchips").innerHTML = chips.length > 2 ? chips.map(([k, tk]) => `<button type="button" data-c="${k}" aria-pressed="${k === catSel}">${esc(t(tk))}</button>`).join("") : "";
   const q = fold(query).trim(), ws = mode === "ws", inQuote = new Set(bulk.map(x => x.link));
-  const list = cat.map(p => [p, all.indexOf(p)]).filter(([p]) => hit(p, q) && (catSel === "all" || (catSel === "brands" ? p.brand && (!brandSel || p.brand === brandSel) : p.cat === catSel)));
+  const list = cat.map(p => [p, all.indexOf(p)]).filter(([p]) => hit(p, q) && (!ws || p.ws) && (catSel === "all" || (catSel === "brands" ? p.brand && (!brandSel || p.brand === brandSel) : p.cat === catSel)));
   $("#cgrid").innerHTML = list.map(([p, i]) => {
     const seen = p.checked ? new Date(p.checked + "T12:00:00").toLocaleDateString(lang==="am" ? "am-ET" : "en-GB", {day:"numeric", month:"short"}) : "";
     const added = ws && inQuote.has(refOf(p));
     const price = ws ? `<span class="pp">${esc(t("wsEach")(wsMin(), fmt(birrBulk(p))))}</span><span class="pws">${esc(t("wsAsk"))}</span>`
       : `<span class="pp">${fmt(birrOne(p))} <small>${esc(t("birr"))}</small></span>${+p.addis > birrOne(p) ? `<span class="pad">${esc(t("catAddis"))} ${fmt(+p.addis)} ${esc(t("birr"))}</span>` : ""}`;
-    return `<article class="pc${ws ? " ws" : ""}" id="p${i}"><a class="pim" href="#item/${esc(p.id)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.img||"")}" alt="" loading="lazy" width="300" height="300">${p.brand ? badge() : ""}</a><div class="pb">
+    // A card, top to bottom: a clean photo, the badge, the name (2 lines at most), the price,
+    // small grey details, then the button with the shop link under it. Buttons line up at the bottom of each row.
+    return `<article class="pc${ws ? " ws" : ""}" id="p${i}"><a class="pim" href="#item/${esc(p.id)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.img||"")}" alt="" loading="lazy" decoding="async" width="300" height="300"></a><div class="pb">
+      <div class="ptop">
+      ${p.brand ? badge() : ""}
       <a class="pn" href="#item/${esc(p.id)}">${esc(L(p.en||"", p.am||p.en||""))}</a>
       ${price}
+      <div class="pmeta">
       ${wizLine(p) ? `<a class="pwz" href="#item/${esc(p.id)}#rv"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc(wizLine(p))}</a>` : ""}
       ${+p.rating || cnt(p) ? `<span class="prs">${esc(p.shop || "")} ${+p.rating ? `<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc((+p.rating).toFixed(1))}` : ""}${+p.rating && cnt(p) ? " · " : ""}${esc(cnt(p))}</span>` : ""}
       ${p.brand ? (p.storeKind === "official" && !sp ? `<a class="pof" href="#store/${esc(encodeURIComponent(p.storeSlug))}"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("brandOff")(p.brand))}</a>` : `<span class="pof"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("brandOff")(p.brand))}</span>`) : ""}
       ${p.photos ? `<span class="pph"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("catPhotos"))}</span>` : ""}
       ${p.storeKind === "shop" && !sp ? `<a class="pst" href="#store/${esc(encodeURIComponent(p.storeSlug))}">${esc(p.storeName)}</a>` : `<span class="pst">${esc(p.seller||p.shop)}</span>`}
       ${seen ? `<span class="pck">${esc(t("catSeen"))} ${esc(seen)}</span>` : ""}
-      ${/^https:\/\//.test(p.link||"") ? `<a class="pln" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t("catOpen"))}</a>` : ""}
+      </div>
+      </div>
+      <div class="pact">
       <button type="button" class="${added ? "ghost" : "p"}" data-p="${i}"${added ? ` data-in="1"` : ""}>${esc(t(ws ? (added ? "wsIn" : "wsBtn") : "catBtn2"))}</button>
+      ${/^https:\/\//.test(p.link||"") ? `<a class="pln" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t("catOpen"))}</a>` : ""}
+      </div>
     </div></article>`;
   }).join("");
   $("#cnone").classList.toggle("hide", list.length > 0);
@@ -363,7 +374,7 @@ function drawStore(sp, cat){
   const box = $("#sthead"), on = !!sp;
   $("#v-shop").classList.toggle("instore", on);
   box.classList.toggle("hide", !on);
-  $("#q").placeholder = on ? t("stQ") : t("qPh");
+  $("#q").placeholder = on ? t("stQ") : t("qPh2");
   if (!on) { storeTab = "p"; $("#strv").classList.add("hide"); $("#products").classList.remove("instab"); return; }
   const off = sp.storeKind === "official", st = storeStats(cat), shop = sp.shop || "Shopee";
   box.innerHTML = `<a class="back" href="#shop" aria-label="${esc(t("storeAll"))}"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span>${esc(t("storeAll"))}</span></a>
@@ -396,7 +407,7 @@ const findItem = id => prods().find(p => String(p.id) === String(id));
 function renderItem(){
   const p = findItem(itemSel), box = $("#itbox");
   if (!p) { box.innerHTML = `<div class="bar2"><a class="back" href="#shop" aria-label="${esc(t("itBack"))}"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><b></b><span></span></div><p class="empty">${esc(t("itNone"))}</p>`; return; }
-  const ws = mode === "ws", nm = L(p.en || "", p.am || p.en || ""), off = p.storeKind === "official";
+  const ws = mode === "ws" && p.ws, nm = L(p.en || "", p.am || p.en || ""), off = p.storeKind === "official";  // items a seller doesn't sell wholesale show the normal price
   const mine = prods().filter(x => x !== p && x.storeSlug && x.storeSlug === p.storeSlug);
   const added = ws && bulk.some(x => x.link === refOf(p));
   const price = ws ? `<span class="pp">${esc(t("wsEach")(wsMin(), fmt(birrBulk(p))))}</span><span class="pws">${esc(t("wsAsk"))}</span>`
@@ -744,6 +755,16 @@ addEventListener("hashchange", route);
 $("#cchips").addEventListener("click", e => { const b = e.target.closest("button[data-c]"); if (b) { catSel = b.dataset.c; brandSel = ""; renderCat(); } });
 $("#bchips").addEventListener("click", e => { const b = e.target.closest("button[data-b]"); if (b) { brandSel = b.dataset.b; renderCat(); } });
 $("#q").addEventListener("input", () => { query = $("#q").value; renderCat(); });
+// A shop link pasted (or typed, then Enter) in the search box goes to "By link", which works out its price in birr.
+function searchLink(){
+  const v = $("#q").value; if (!/https?:\/\/\S/.test(v)) return false;
+  $("#q").value = ""; query = ""; renderCat();
+  $("#paste").value = v; $("#pasteB").click();
+  if (location.hash !== "#estimate") go("link");  // nothing it could read: show the message on the By link screen
+  return true;
+}
+$("#q").addEventListener("paste", () => setTimeout(searchLink, 0));
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter" && searchLink()) e.preventDefault(); });
 $("#mode").addEventListener("click", e => {
   const b = e.target.closest("[data-m]"); if (!b || b.dataset.m === mode) return;
   mode = b.dataset.m; try { localStorage.setItem("wiz-mode", mode); } catch(x){}
@@ -964,8 +985,9 @@ function drawAcc(){
   box.innerHTML = `<section class="card acc">
     <h1>${esc(fg ? L("Reset your password", "የይለፍ ቃልዎን ይቀይሩ") : L("Sign in to WIZ", "ወደ WIZ ይግቡ"))}</h1>
     <p class="sub">${esc(fg ? L("We email you a link to choose a new password.", "አዲስ የይለፍ ቃል ለማስገባት ሊንክ በኢሜይል እንልክልዎታለን።") : L("See all your orders on any phone, and check out faster.", "ትዕዛዞችዎን በየትኛውም ስልክ ይመልከቱ፣ በፍጥነት ያዝዙ።"))}</p>
-    ${fg ? "" : `<div class="sttabs" role="tablist"><button type="button" role="tab" data-am="in" aria-selected="${!up}">${esc(L("Sign in", "ግባ"))}</button><button type="button" role="tab" data-am="up" aria-selected="${up}">${esc(L("Create account", "መለያ ክፈት"))}</button></div>`}
-    <form id="af" novalidate>
+    ${fg ? "" : `<div class="amode" role="tablist" aria-label="${esc(L("Sign in or create an account", "ይግቡ ወይም መለያ ይክፈቱ"))}">${[["in", L("Sign in", "ግባ")], ["up", L("Create account", "መለያ ክፈት")]].map(([k, n]) => { const on = (k === "up") === up;
+      return `<button type="button" role="tab" id="at-${k}" data-am="${k}" aria-selected="${on}" aria-controls="af" tabindex="${on ? 0 : -1}">${esc(n)}</button>`; }).join("")}</div>`}
+    <form id="af" novalidate${fg ? "" : ` role="tabpanel" aria-labelledby="at-${up ? "up" : "in"}"`}>
       ${up ? fld("anm", "Your name", "ስምዎ", "text", "name", "", ' maxlength="60"') : ""}
       ${fld("aem", "Email", "ኢሜይል", "email", "email", "", ' inputmode="email" autocapitalize="off"')}
       ${fg ? "" : fld("apw", up ? "Password (8 or more characters)" : "Password", up ? "የይለፍ ቃል (8 ወይም ከዚያ በላይ ፊደል)" : "የይለፍ ቃል", "password", up ? "new-password" : "current-password", "", up ? ' minlength="8"' : "")}
@@ -973,7 +995,7 @@ function drawAcc(){
       <button class="p go" type="submit">${esc(fg ? L("Send the link", "ሊንኩን ላክ") : up ? L("Create account", "መለያ ክፈት") : L("Sign in", "ግባ"))}</button>
       ${up ? "" : `<button type="button" class="lnk" data-am="${fg ? "in" : "forgot"}">${esc(fg ? L("Back to sign in", "ወደ መግቢያ ተመለስ") : L("Forgot password?", "የይለፍ ቃል ረሱ?"))}</button>`}
     </form>
-    <p class="small">${esc(L("You can also order without an account.", "ያለ መለያም ማዘዝ ይችላሉ።"))}</p>
+    <p class="note guest"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span><b>${esc(L("No account needed to order.", "ለማዘዝ መለያ አያስፈልግም።"))}</b> ${esc(L("Check out as a guest and follow your order with its code on Track.", "እንደ እንግዳ ያዝዙ፣ ትዕዛዝዎን በኮዱ ‘መከታተያ’ ላይ ይከታተሉ።"))}</span></p>
   </section>`;
 }
 // The order list: orders on the account, then codes this phone ordered or tracked.
@@ -983,7 +1005,10 @@ function drawOrders(){
   const rows = accOrders.map(o => { seen.add(o.code); const st = W.STEPS[o.step] || W.STEPS[0];
     return row(o.code, [new Date(o.created_at).toLocaleDateString(lang === "am" ? "am-ET" : "en-GB", {day: "numeric", month: "short"}), L(st.en[0], st.am[0]), o.final_price ? fmt(o.final_price) + " " + t("birr") : ""].filter(Boolean).join(" · ")); })
     .concat(mine().filter(c => !seen.has(c)).map(c => row(c, t("tapTrack"))));
-  $("#accl").innerHTML = rows.length ? rows.join("") : `<p class="empty">${esc(t("accNone"))}</p>`;
+  // before sign-in the list is this phone's orders; after sign-in it is the account's orders on any phone, plus this phone's
+  $("#accwhy").textContent = acct ? L("Orders on your account show on any phone you sign in on. Orders placed on this phone as a guest are here too.", "በመለያዎ የታዘዙ ትዕዛዞች በገቡበት ማንኛውም ስልክ ላይ ይታያሉ። በዚህ ስልክ እንደ እንግዳ ያዘዙትም እዚህ አሉ።")
+    : L("These are orders placed on this phone. Sign in to keep them with your account and see them on any phone.", "እነዚህ በዚህ ስልክ የታዘዙ ትዕዛዞች ናቸው። በመለያዎ እንዲቀመጡና በማንኛውም ስልክ እንዲያዩዋቸው ይግቡ።");
+  $("#accl").innerHTML = rows.length ? rows.join("") : `<div class="empty"><p>${esc(t("accNone"))}</p><div class="eacts"><a class="btn p" href="#shop">${esc(L("Start shopping", "መሸመት ይጀምሩ"))}</a><a class="btn" href="#track">${esc(L("Track an order", "ትዕዛዝ ይከታተሉ"))}</a></div></div>`;
 }
 async function loadAcc(){
   try { acct = await W.account(); } catch(e) { acct = null; }
@@ -1017,6 +1042,10 @@ $("#v-acc").addEventListener("click", async e => {
   if (m) { accMode = m.dataset.am; accMsg = ""; drawAcc(); const f = $("#aem") || $("#anm"); if (f) f.focus(); return; }
   if (e.target.closest("#aout")) { await W.signOut(); acct = null; prof = null; accOrders = []; accMode = "in"; accMsg = ""; loadAcc(); }
 });
+$("#v-acc").addEventListener("keydown", e => {
+  const b = e.target.closest(".amode [role=tab]"); if (!b || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  e.preventDefault(); accMode = accMode === "up" ? "in" : "up"; accMsg = ""; drawAcc(); $("#at-" + accMode).focus();
+});
 $("#v-acc").addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target, b = f.querySelector("button[type=submit]"), v = id => ($(id) && $(id).value || "").trim();
@@ -1042,6 +1071,23 @@ $("#v-acc").addEventListener("submit", async e => {
     } else await W.signIn(em, pw);
     accMsg = ""; await loadAcc();
   } catch(x) { err(accErr(x)); b.disabled = false; }
+});
+
+// Scrolling: the top bar gets a thin line once the page moves, the category bar sticks just under it,
+// and a "Back to top" button shows after you scroll far down the shop.
+const hd = $("#top"), totop = $("#totop");
+const setHd = () => document.documentElement.style.setProperty("--hh", hd.offsetHeight + "px");
+function onScroll(){
+  hd.classList.toggle("scrolled", scrollY > 4);
+  totop.classList.toggle("hide", view !== "shop" || scrollY < 1200);
+}
+addEventListener("scroll", onScroll, {passive:true});
+addEventListener("hashchange", onScroll);
+if ("ResizeObserver" in window) new ResizeObserver(setHd).observe(hd); else addEventListener("resize", setHd);
+setHd();
+totop.addEventListener("click", () => {
+  scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  hd.querySelector(".logo").focus({preventScroll:true});
 });
 
 // Fix 4: "See the 6 quick checks" opens the checks box and scrolls to it

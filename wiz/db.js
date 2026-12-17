@@ -37,7 +37,7 @@ function fromRow(r){
     storeSlug: st ? st.slug : (r.brand ? slugOf(r.brand) : "wiz"), storeName: st ? st.name : (r.brand ? r.brand + " official store" : "WIZ Market"),
     storeKind: st ? st.kind : (r.brand ? "official" : "house"), storeAbout: st && st.about || "", storeCity: st && st.city || "", en:r.en || "", am:r.am || "",
     price:+r.price || 0, size:r.size || "s", cat:r.cat || "", rating:+r.rating || 0, reviews:+r.reviews || 0, sold:+r.sold || 0,
-    photos:!!r.photos, img:r.img || "", link:r.link || "", checked:r.checked || "", colors:arr(r.colors), sizes:arr(r.sizes), soldout:arr(r.soldout), addis:+r.addis || 0};
+    photos:!!r.photos, img:r.img || "", link:r.link || "", checked:r.checked || "", colors:arr(r.colors), sizes:arr(r.sizes), soldout:arr(r.soldout), addis:+r.addis || 0, ws:r.wholesale !== false};
 }
 function toRow(p){
   return {id:p.id, market:p.market || "th", shop:p.shop || "", store:p.seller || "", brand:p.brand || "", en:p.en || "", am:p.am || "",
@@ -108,7 +108,7 @@ if (C.SUPABASE_URL && !LIVE) {
     },
     // Products for the shop come from the "products" table. Buyers only get items that are switched on, from approved sellers.
     async fetchProducts(){
-      const r = await sb.from("products").select("id,market,shop,store,brand,en,am,price,size,cat,rating,reviews,sold,photos,img,link,checked,colors,sizes,soldout,addis,sellers(slug,name,kind,about,city)").order("sort").order("id");
+      const r = await sb.from("products").select("id,market,shop,store,brand,en,am,price,size,cat,rating,reviews,sold,photos,img,link,checked,colors,sizes,soldout,addis,wholesale,sellers(slug,name,kind,about,city)").order("sort").order("id");
       if (r.error) throw r.error;
       return r.data.map(fromRow);
     },
@@ -341,7 +341,7 @@ if (C.SUPABASE_URL && !LIVE) {
       Object.assign(s, {name:t("name"), about:t("about"), city:t("city"), phone:t("phone"), sells:t("sells"), doc_path:t("doc"), status:"pending"}); save();
       return api.sellerMe();
     },
-    async sellerProducts(){ const s = myShop(); if (!s) return []; await api.allProducts(); return st.products.filter(p => p.seller_id === s.id).map(p => ({id:p.id, en:p.en, am:p.am, price:p.price, size:p.size, cat:p.cat, img:p.img, colors:p.colors, sizes:p.sizes, active:p.active !== false, review:p.review || "approved", review_note:p.review_note || "", updated_at:p.updated_at})).reverse(); },
+    async sellerProducts(){ const s = myShop(); if (!s) return []; await api.allProducts(); return st.products.filter(p => p.seller_id === s.id).map(p => ({id:p.id, en:p.en, am:p.am, price:p.price, size:p.size, cat:p.cat, img:p.img, colors:p.colors, sizes:p.sizes, wholesale:p.wholesale !== false, active:p.active !== false, review:p.review || "approved", review_note:p.review_note || "", updated_at:p.updated_at})).reverse(); },
     async uploadSellerImg(file){ if (!me2()) throw new Error("Please sign in first"); return await toUrl(await shrink(file, 640)); },
     async sellerSaveProduct(p){
       const s = myShop(); if (!s) throw new Error("Apply to sell first");
@@ -350,7 +350,7 @@ if (C.SUPABASE_URL && !LIVE) {
       if (!(+p.price > 0)) throw new Error("Please check the price");
       if (!p.img) throw new Error("Please add a photo of the item");
       await api.allProducts();
-      const row = {en:String(p.en).trim(), am:String(p.am || "").trim(), price:+p.price, size:p.size || "s", cat:p.cat || "other", img:p.img, colors:arr(p.colors), sizes:arr(p.sizes), store:s.name, review:"pending", review_note:"", updated_at:new Date().toISOString()};
+      const row = {en:String(p.en).trim(), am:String(p.am || "").trim(), price:+p.price, size:p.size || "s", cat:p.cat || "other", img:p.img, colors:arr(p.colors), sizes:arr(p.sizes), wholesale:p.wholesale !== false, store:s.name, review:"pending", review_note:"", updated_at:new Date().toISOString()};
       if (p.id) { const x = st.products.find(v => v.id === p.id && v.seller_id === s.id); if (!x) throw new Error("Item not found"); Object.assign(x, row); save(); return x.id; }
       const id = Math.max(0, ...st.products.map(x => x.id)) + 1;
       st.products.push({...row, id, seller_id:s.id, market:"th", shop:"WIZ seller", brand:"", link:"", soldout:[], photos:false, active:true, sort:1000}); save(); return id;
