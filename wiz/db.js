@@ -35,7 +35,7 @@ function fromRow(r){
   const st = r.sellers || null;
   return {id:r.id, market:r.market || "th", shop:r.shop || "", seller:r.store || "", brand:r.brand || "",
     storeSlug: st ? st.slug : (r.brand ? slugOf(r.brand) : "wiz"), storeName: st ? st.name : (r.brand ? r.brand + " official store" : "WIZ Market"),
-    storeKind: st ? st.kind : (r.brand ? "official" : "house"), en:r.en || "", am:r.am || "",
+    storeKind: st ? st.kind : (r.brand ? "official" : "house"), storeAbout: st && st.about || "", storeCity: st && st.city || "", en:r.en || "", am:r.am || "",
     price:+r.price || 0, size:r.size || "s", cat:r.cat || "", rating:+r.rating || 0, reviews:+r.reviews || 0, sold:+r.sold || 0,
     photos:!!r.photos, img:r.img || "", link:r.link || "", checked:r.checked || "", colors:arr(r.colors), sizes:arr(r.sizes), soldout:arr(r.soldout), addis:+r.addis || 0};
 }
@@ -50,7 +50,7 @@ let api;
 if (C.SUPABASE_URL && !LIVE) {
   // Settings are filled in but the database library didn't load (bad connection). Never fall back to demo here.
   const fail = async () => { throw new Error("Connection problem. Please try again."); };
-  api = {live:true, sendPayRef:fail, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail, submitReview:fail, reviews:async()=>[], allReviews:fail, updateReview:fail, deleteReview:fail, fetchProducts:async()=>null, allProducts:fail, saveProduct:fail, uploadProductImg:fail, sellers:fail, addStore:fail, productRatings:async()=>[], productReviews:async()=>[], orderProducts:fail, submitProductReview:fail, allProductReviews:fail, updateProductReview:fail, deleteProductReview:fail};
+  api = {live:true, sendPayRef:fail, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail, submitReview:fail, reviews:async()=>[], allReviews:fail, updateReview:fail, deleteReview:fail, fetchProducts:async()=>null, isStaff:async()=>false, account:async()=>null, onAccount(){}, signUp:fail, signIn:fail, signOut:fail, resetPassword:fail, setPassword:fail, profile:async()=>null, saveProfile:fail, myOrders:async()=>[], sellerMe:fail, uploadSellerDoc:fail, sellerApply:fail, sellerProducts:fail, uploadSellerImg:fail, sellerSaveProduct:fail, sellerSetActive:fail, sellerApps:fail, docUrl:async()=>"", setSellerStatus:fail, waitingProducts:fail, reviewProduct:fail, allProducts:fail, saveProduct:fail, uploadProductImg:fail, sellers:fail, addStore:fail, productRatings:async()=>[], productReviews:async()=>[], orderProducts:fail, submitProductReview:fail, allProductReviews:fail, updateProductReview:fail, deleteProductReview:fail};
 } else if (LIVE) {
   const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
   const pub = p => sb.storage.from("photos").getPublicUrl(p).data.publicUrl;
@@ -108,7 +108,7 @@ if (C.SUPABASE_URL && !LIVE) {
     },
     // Products for the shop come from the "products" table. Buyers only get items that are switched on, from approved sellers.
     async fetchProducts(){
-      const r = await sb.from("products").select("id,market,shop,store,brand,en,am,price,size,cat,rating,reviews,sold,photos,img,link,checked,colors,sizes,soldout,addis,sellers(slug,name,kind)").order("sort").order("id");
+      const r = await sb.from("products").select("id,market,shop,store,brand,en,am,price,size,cat,rating,reviews,sold,photos,img,link,checked,colors,sizes,soldout,addis,sellers(slug,name,kind,about,city)").order("sort").order("id");
       if (r.error) throw r.error;
       return r.data.map(fromRow);
     },
@@ -141,7 +141,64 @@ if (C.SUPABASE_URL && !LIVE) {
       ok(await sb.storage.from("photos").upload(path, blob, {contentType:"image/jpeg"}));
       return pub(path);
     },
-    fileUrl: p => p ? pub(p) : ""
+    fileUrl: p => p ? pub(p) : "",
+
+    // ACCOUNTS. Buyers and sellers use the same kind of account (email and password), like on other shopping apps.
+    // Being signed in never makes someone staff: the desk checks isStaff(), which reads the admins list in the database.
+    async isStaff(){ const r = await sb.rpc("is_admin"); return !r.error && r.data === true; },
+    async account(){ const r = await sb.auth.getSession(); return r.data.session?.user || null; },
+    onAccount(fn){ sb.auth.onAuthStateChange((ev, s) => fn(ev, s?.user || null)); },
+    // Sign up. When the project asks people to confirm their email first, there is no session yet: the page says "check your email".
+    async signUp(email, password, name, back){
+      const r = ok(await sb.auth.signUp({email, password, options: {data: {name}, emailRedirectTo: back}}));
+      if (r.session && name) await api.saveProfile({name});
+      return {confirm: !r.session};
+    },
+    async signIn(email, password){ ok(await sb.auth.signInWithPassword({email, password})); },
+    async signOut(){ await sb.auth.signOut(); },
+    async resetPassword(email, back){ ok(await sb.auth.resetPasswordForEmail(email, {redirectTo: back})); },
+    async setPassword(password){ ok(await sb.auth.updateUser({password})); },
+    // The buyer's own name, phone and city, used to fill in checkout.
+    async profile(){
+      const u = await api.account(); if (!u) return null;
+      const r = ok(await sb.from("profiles").select("name,phone,city").eq("id", u.id).maybeSingle());
+      return r || {name: u.user_metadata?.name || "", phone: "", city: ""};
+    },
+    async saveProfile(p){
+      const u = await api.account(); if (!u) throw new Error("Please sign in first");
+      const row = {id: u.id}; ["name", "phone", "city"].forEach(k => { if (p[k] != null) row[k] = String(p[k]).trim(); });
+      ok(await sb.from("profiles").upsert(row));
+    },
+    async myOrders(){ return ok(await sb.rpc("my_orders")) || []; },
+
+    // SELLER CENTRE (seller.html). The database only lets a seller see and change their own store and items.
+    async sellerMe(){ return ok(await sb.rpc("seller_me")) || null; },
+    async uploadSellerDoc(file){
+      const u = await api.account(); if (!u) throw new Error("Please sign in first");
+      const path = u.id + "/shop-" + Date.now() + ".jpg";
+      ok(await sb.storage.from("seller-docs").upload(path, await shrink(file, 1600), {contentType: "image/jpeg"}));
+      return path;
+    },
+    async sellerApply(f){ return ok(await sb.rpc("seller_apply", {p_name: f.name, p_phone: f.phone, p_city: f.city, p_sells: f.sells, p_about: f.about, p_doc: f.doc})); },
+    async sellerProducts(){ return ok(await sb.rpc("seller_products")) || []; },
+    async uploadSellerImg(file){
+      const u = await api.account(); if (!u) throw new Error("Please sign in first");
+      const path = "sellers/" + u.id + "/" + Date.now() + ".jpg";
+      ok(await sb.storage.from("photos").upload(path, await shrink(file, 900), {contentType: "image/jpeg"}));
+      return pub(path);
+    },
+    async sellerSaveProduct(p){ return ok(await sb.rpc("seller_save_product", {p})); },
+    async sellerSetActive(id, on){ ok(await sb.rpc("seller_set_active", {p_id: id, p_active: !!on})); },
+
+    // DESK: staff check new sellers and new seller items.
+    async sellerApps(){ return ok(await sb.from("sellers").select("id,name,slug,status,about,city,created_at,seller_accounts(phone,sells,doc_path,staff_note)").eq("kind", "shop").order("created_at", {ascending: false})); },
+    async docUrl(path){ const r = await sb.storage.from("seller-docs").createSignedUrl(path, 600); return r.error ? "" : r.data.signedUrl; },
+    async setSellerStatus(id, status, note){
+      ok(await sb.from("sellers").update({status}).eq("id", id));
+      ok(await sb.from("seller_accounts").update({staff_note: String(note || "").slice(0, 300)}).eq("seller_id", id));
+    },
+    async waitingProducts(){ return ok(await sb.from("products").select("id,en,am,price,size,cat,img,colors,sizes,review,review_note,updated_at,sellers(name,slug)").neq("review", "approved").order("updated_at")); },
+    async reviewProduct(id, review, note){ ok(await sb.from("products").update({review, review_note: String(note || "").slice(0, 300)}).eq("id", id)); }
   };
 } else {
   const K = "wiz-demo";
@@ -154,10 +211,14 @@ if (C.SUPABASE_URL && !LIVE) {
   const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch(e){} };
   const toUrl = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); });
   let user = null;
+  // Accounts in the demo live in this browser only.
+  const authFns = [], fire = ev => { const u = me2(); authFns.forEach(f => { try { f(ev, u ? {id:u.id, email:u.email} : null); } catch(e){} }); };
+  const me2 = () => (st.users || []).find(x => x.id === st.sess) || null;
+  const myShop = () => { const u = me2(); return u && (st.sellers || []).find(x => x.owner === u.id) || null; };
   api = {
     live: false,
     async settings(){ return {...DEF, ...st.settings}; },
-    async createOrder(o){ const code = newCode(); const now = new Date().toISOString(); st.orders.unshift({...o, code, created_at:now, updated_at:now, step_times:{"0":now}, step:0, final_price:null, deposit_paid:false, note:""}); save(); return code; },
+    async createOrder(o){ const code = newCode(); const now = new Date().toISOString(); st.orders.unshift({...o, user_id: st.sess || null, code, created_at:now, updated_at:now, step_times:{"0":now}, step:0, final_price:null, deposit_paid:false, note:""}); save(); return code; },
     async track(code){
       const o = st.orders.find(x => x.code === code.trim().toUpperCase()); if (!o) return null;
       const rv = (st.reviews||[]).find(r => r.code === o.code);
@@ -207,7 +268,14 @@ if (C.SUPABASE_URL && !LIVE) {
     async updateProductReview(id, patch){ const r = (st.previews||[]).find(x => x.id === id); if (r) Object.assign(r, patch); save(); },
     async deleteProductReview(id){ st.previews = (st.previews||[]).filter(x => x.id !== id); save(); },
     // Demo products start as the list in config.js and stay in this browser once the desk changes them.
-    async fetchProducts(){ return st.products ? st.products.filter(p => p.active !== false).sort((a,b) => (a.sort||0) - (b.sort||0)).map(fromRow) : null; },
+    // Like the database: only switched-on, approved items from approved stores reach the shop.
+    async fetchProducts(){
+      if (!st.products) return null;
+      const ss = st.sellers || [];
+      return st.products.filter(p => p.active !== false && (!p.review || p.review === "approved") && (!ss.length || ss.some(x => x.id === p.seller_id && x.status === "approved")))
+        .sort((a,b) => (a.sort||0) - (b.sort||0))
+        .map(p => { const x = ss.find(v => v.id === p.seller_id); return fromRow({...p, sellers: x ? {slug:x.slug, name:x.name, kind:x.kind, about:x.about || "", city:x.city || ""} : p.sellers}); });
+    },
     async allProducts(){
       if (!st.products) st.products = (C.PRODUCTS || []).map((p, i) => ({...toRow({...p, id: i + 1, sort: (i + 1) * 10}), seller_id: p.brand ? slugOf(p.brand) : "wiz"}));
       // in the demo a store's id is its web name, and each row carries its store like the database does
@@ -233,6 +301,66 @@ if (C.SUPABASE_URL && !LIVE) {
       st.sellers.push(s); save(); return s;
     },
     async uploadProductImg(file){ return await toUrl(await shrink(file, 640)); },
+    async isStaff(){ return !!user; },
+    async account(){ const u = me2(); return u ? {id:u.id, email:u.email, user_metadata:{name:u.name}} : null; },
+    onAccount(fn){ authFns.push(fn); },
+    async signUp(email, password, name){
+      email = String(email || "").trim().toLowerCase(); st.users = st.users || [];
+      if (st.users.some(u => u.email === email)) throw new Error("User already registered");
+      if (String(password || "").length < 8) throw new Error("Password should be at least 8 characters");
+      const u = {id: "u" + Date.now(), email, pw: password, name: String(name || "").trim(), phone: "", city: ""};
+      st.users.push(u); st.sess = u.id; save(); fire("SIGNED_IN"); return {confirm: false};
+    },
+    async signIn(email, password){
+      const u = (st.users || []).find(x => x.email === String(email || "").trim().toLowerCase() && x.pw === password);
+      if (!u) throw new Error("Invalid login credentials");
+      st.sess = u.id; save(); fire("SIGNED_IN");
+    },
+    async signOut(){ st.sess = null; save(); fire("SIGNED_OUT"); },
+    async resetPassword(){},
+    async setPassword(pw){ const u = me2(); if (u) { u.pw = pw; save(); } },
+    async profile(){ const u = me2(); return u ? {name: u.name || "", phone: u.phone || "", city: u.city || ""} : null; },
+    async saveProfile(p){ const u = me2(); if (!u) throw new Error("Please sign in first"); ["name", "phone", "city"].forEach(k => { if (p[k] != null) u[k] = String(p[k]).trim(); }); save(); },
+    async myOrders(){ const u = me2(); return u ? st.orders.filter(o => o.user_id === u.id).map(o => ({code:o.code, created_at:o.created_at, step:o.step, item_count:o.item_count, estimate:o.estimate, final_price:o.final_price, currency:o.currency, kind:o.kind || "personal", deposit_paid:o.deposit_paid})) : []; },
+    // The seller centre in the demo: same rules as the database, kept in this browser.
+    async sellerMe(){ const s = myShop(); return s ? {id:s.id, name:s.name, slug:s.slug, status:s.status, about:s.about, city:s.city, phone:s.phone, sells:s.sells, doc_path:s.doc_path, staff_note:s.staff_note || "", created_at:s.created_at} : null; },
+    async uploadSellerDoc(file){ if (!me2()) throw new Error("Please sign in first"); return await toUrl(await shrink(file, 640)); },
+    async sellerApply(f){
+      const u = me2(); if (!u) throw new Error("Please sign in first");
+      await api.sellers(); const t = k => String(f[k] || "").trim(); let s = myShop();
+      if (t("phone").length < 6 || t("phone").length > 30) throw new Error("Please check the phone number");
+      if (s && (s.status === "approved" || s.status === "paused")) { Object.assign(s, {about:t("about"), city:t("city"), phone:t("phone"), sells:t("sells")}); save(); return api.sellerMe(); }
+      if (t("name").length < 2 || t("name").length > 60) throw new Error("Shop name: 2 to 60 letters");
+      if (/\bofficial\b/i.test(t("name"))) throw new Error("Shop names cannot say official");
+      if (!t("doc")) throw new Error("Please add a photo of your shop or trade licence");
+      if (!s) {
+        const base = slugOf(t("name")).slice(0, 34) || "shop"; let slug = base, n = 1;
+        while (st.sellers.some(x => x.slug === slug) || ["wiz","shop","admin","seller","store","official"].includes(slug)) slug = base + "-" + (++n);
+        s = {id: slug, slug, kind: "shop", source: "WIZ seller", brand: "", owner: u.id, created_at: new Date().toISOString()}; st.sellers.push(s);
+      }
+      Object.assign(s, {name:t("name"), about:t("about"), city:t("city"), phone:t("phone"), sells:t("sells"), doc_path:t("doc"), status:"pending"}); save();
+      return api.sellerMe();
+    },
+    async sellerProducts(){ const s = myShop(); if (!s) return []; await api.allProducts(); return st.products.filter(p => p.seller_id === s.id).map(p => ({id:p.id, en:p.en, am:p.am, price:p.price, size:p.size, cat:p.cat, img:p.img, colors:p.colors, sizes:p.sizes, active:p.active !== false, review:p.review || "approved", review_note:p.review_note || "", updated_at:p.updated_at})).reverse(); },
+    async uploadSellerImg(file){ if (!me2()) throw new Error("Please sign in first"); return await toUrl(await shrink(file, 640)); },
+    async sellerSaveProduct(p){
+      const s = myShop(); if (!s) throw new Error("Apply to sell first");
+      if (s.status !== "approved") throw new Error("You can add items once your shop is approved");
+      if (String(p.en || "").trim().length < 3) throw new Error("Item name: 3 to 120 letters");
+      if (!(+p.price > 0)) throw new Error("Please check the price");
+      if (!p.img) throw new Error("Please add a photo of the item");
+      await api.allProducts();
+      const row = {en:String(p.en).trim(), am:String(p.am || "").trim(), price:+p.price, size:p.size || "s", cat:p.cat || "other", img:p.img, colors:arr(p.colors), sizes:arr(p.sizes), store:s.name, review:"pending", review_note:"", updated_at:new Date().toISOString()};
+      if (p.id) { const x = st.products.find(v => v.id === p.id && v.seller_id === s.id); if (!x) throw new Error("Item not found"); Object.assign(x, row); save(); return x.id; }
+      const id = Math.max(0, ...st.products.map(x => x.id)) + 1;
+      st.products.push({...row, id, seller_id:s.id, market:"th", shop:"WIZ seller", brand:"", link:"", soldout:[], photos:false, active:true, sort:1000}); save(); return id;
+    },
+    async sellerSetActive(id, on){ const s = myShop(); const x = s && (st.products || []).find(v => v.id === id && v.seller_id === s.id); if (!x) throw new Error("Item not found"); x.active = !!on; save(); },
+    async sellerApps(){ return (await api.sellers()).filter(s => s.kind === "shop").map(s => ({id:s.id, name:s.name, slug:s.slug, status:s.status, about:s.about || "", city:s.city || "", created_at:s.created_at, seller_accounts:{phone:s.phone, sells:s.sells, doc_path:s.doc_path, staff_note:s.staff_note || ""}})).reverse(); },
+    async docUrl(path){ return path || ""; },
+    async setSellerStatus(id, status, note){ const s = (st.sellers || []).find(x => x.id === id); if (s) { s.status = status; s.staff_note = String(note || "").slice(0, 300); save(); } },
+    async waitingProducts(){ const ps = await api.allProducts(); return ps.filter(p => p.review && p.review !== "approved").map(p => ({...p, sellers: p.sellers ? {name:p.sellers.name, slug:p.sellers.slug} : null})); },
+    async reviewProduct(id, review, note){ const x = (st.products || []).find(v => v.id === id); if (x) { x.review = review; x.review_note = String(note || "").slice(0, 300); save(); } },
     fileUrl: p => p || ""
   };
 }

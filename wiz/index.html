@@ -251,11 +251,10 @@
 </main>
 <!-- SCREEN 4: ACCOUNT -->
 <main class="view hide" id="v-acc">
-  <div class="bar2"><a class="back" href="#shop" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><b data-t="accT">My orders</b><span></span></div>
-  <h1 data-t="myT">Your orders</h1>
-  <p class="sub" data-t="accL">Your order codes are saved on this phone. Tap one to track it.</p>
-  <div id="accl"></div>
-  <div class="note"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span data-t="accSoon">Buyer accounts with login are coming soon.</span></div>
+  <div class="bar2"><a class="back" href="#shop" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><b data-t="accT">Account</b><span></span></div>
+  <div id="accbox"></div>
+  <section class="card"><h2 data-t="myT">Your orders</h2><div id="accl"></div></section>
+  <a class="acco sell" href="seller.html"><span class="ici"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg></span><span><b data-t="sellT">Sell on WIZ</b><span class="small" data-t="sellL">Open your own store. We check every shop and item first.</span></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>
   <p class="small"><a href="admin.html" data-t="deskL">Shop owner? Open the order desk</a></p>
 </main>
 <nav class="tabs" aria-label="Main">
@@ -263,7 +262,7 @@
   <a href="#wholesale" data-v="ws"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span data-t="tWs">Wholesale</span></a>
   <a href="#link" data-v="link"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span data-t="tLink">By link</span></a>
   <a href="#track" data-v="track"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><span data-t="tTrack">Track</span></a>
-  <a href="#account" data-v="acc"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span data-t="tAcc">My orders</span></a>
+  <a href="#account" data-v="acc"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span data-t="tAcc">Account</span></a>
 </nav>
 <!-- Colour and size: a sheet that opens before a shop item goes in the bag -->
 <div class="shade hide" id="pick" role="dialog" aria-modal="true" aria-labelledby="pkn">

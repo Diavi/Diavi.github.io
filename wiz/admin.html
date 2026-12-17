@@ -36,7 +36,7 @@
 <body>
 <div id="demo" class="demo hide">Demo mode: any email and password signs in, and changes stay in this browser.</div>
 <header><div class="w"><a class="logo" href="index.html">WIZ <b>desk</b></a>
-  <nav><a href="#orders">Orders</a><a href="#items">Products</a><a href="#reviews">Reviews</a><a href="#settings">Prices and markets</a><a href="index.html">Shop</a><button type="button" id="out" class="hide" style="min-height:40px;padding:6px 12px">Sign out</button></nav>
+  <nav><a href="#orders">Orders</a><a href="#items">Products</a><a href="#reviews">Reviews</a><a href="#sellers">Sellers</a><a href="#settings">Prices and markets</a><a href="index.html">Shop</a><button type="button" id="out" class="hide" style="min-height:40px;padding:6px 12px">Sign out</button></nav>
 </div></header>
 
 <section class="band" id="login" style="border:0"><div class="w" style="max-width:440px">
@@ -46,6 +46,12 @@
     <div class="full"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div>
     <div class="acts"><button class="p" type="submit">Sign in</button><span class="err" id="lerr"></span></div>
   </form>
+</div></section>
+
+<section class="band hide" id="nostaff" style="border:0"><div class="w" style="max-width:440px">
+  <h2>This account is not staff</h2>
+  <p class="small">You are signed in, but this account is not on the WIZ staff list, so the desk stays closed. Buyer and seller accounts can't open it. Sign out, then sign in with a staff account.</p>
+  <div class="acts"><button type="button" id="out2">Sign out</button><a class="btn" href="index.html">Go to the shop</a></div>
 </div></section>
 
 <main id="app" class="hide">
@@ -69,7 +75,7 @@
     <div class="row">
       <div><label for="p_price">Shop price (THB)</label><input id="p_price" type="number" inputmode="decimal" step="any" min="1" required></div>
       <div><label for="p_size">Weight in the bag</label><select id="p_size"><option value="s">Light</option><option value="m">Medium</option><option value="l">Heavy</option></select></div>
-      <div><label for="p_cat">Category</label><select id="p_cat"><option value="dress">Dresses</option><option value="set">Sets</option><option value="sleep">Sleepwear</option><option value="beauty">Beauty</option><option value="bag">Bags</option><option value="shoes">Shoes</option><option value="sport">Sport</option></select></div>
+      <div><label for="p_cat">Category</label><select id="p_cat"><option value="dress">Dresses</option><option value="set">Sets</option><option value="sleep">Sleepwear</option><option value="beauty">Beauty</option><option value="bag">Bags</option><option value="shoes">Shoes</option><option value="sport">Sport</option><option value="other">Other</option></select></div>
     </div>
     <div class="row">
       <div><label for="p_shop">Shopping app</label><input id="p_shop" value="Shopee" maxlength="40"></div>
@@ -110,6 +116,15 @@
   <h3 style="margin-top:22px">Item reviews</h3>
   <p class="small">A buyer rates each item after it arrives. Approved ones show on that item in the shop, as "WIZ buyer reviews".</p>
   <div id="prvlist"></div>
+</div></section>
+
+<section class="band" id="sellers"><div class="w" style="max-width:900px">
+  <h2 id="slhead">Sellers</h2>
+  <p class="small">People who applied on the seller page (seller.html). A seller's shop and items show to buyers only after you approve them here. Look at the photo of the shop or trade licence, and message the seller on Telegram if anything is unclear.</p>
+  <div id="sllist"></div>
+  <h3 style="margin-top:22px" id="sihead">Items from sellers</h3>
+  <p class="small">New and changed items from sellers wait here. Check the photo, the name and that the price looks real. If you turn one down, write why: the seller sees your note.</p>
+  <div id="silist"></div>
 </div></section>
 
 <section class="band" id="settings"><div class="w" style="max-width:900px">

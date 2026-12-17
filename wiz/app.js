@@ -59,12 +59,12 @@ const T = {
   pasteNow:"ለጥፍ", pasteHint:"ሳጥኑን ተጭነው ይያዙ፣ ከዚያ Paste ይንኩ።", askT:"ጥያቄ አለዎት? በቴሌግራም ያናግሩን", guideS:"6 ቀላል ማረጋገጫዎች",
   phH:"ትዕዛዝዎን ለማረጋገጥ በዚህ ቁጥር እንደውላለን ወይም በቴሌግራም እንጽፍልዎታለን።", less:"ቀንስ", more:"ጨምር",
   estT:"ዋጋ ያስሉ", pastePh:"የእቃ ሊንኮችን እዚህ ያስገቡ", pasteB2:"ዋጋውን በብር ይመልከቱ", byMkt:"በሀገር ይሸምቱ", mktLink:"ክፍያዎች",
-  pkColor:"ቀለም", pkSize:"መጠን", pkSold:"አልቋል", pkPick:"ቀለምና መጠን ይምረጡ", pkPickC:"ቀለም ይምረጡ", pkPickS:"መጠን ይምረጡ", pkChart:"መጠኖቹ የብራንዱን ሰንጠረዥ ይከተላሉ (US፣ UK ወይም EU)። ሲደርሰን እናረጋግጣለን።", pkClose:"ዝጋ", myBagT:"ቦርሳዎ", myBagL:"ቀለሙንና መጠኑን አይተው ትዕዛዝዎን ያስገቡ።", moreShop:"ከሱቁ ተጨማሪ ይምረጡ", each:"አንዱ",
+  pkColor:"ቀለም", pkSize:"መጠን", pkSold:"አልቋል", pkPick:"ቀለምና መጠን ይምረጡ", pkPickC:"ቀለም ይምረጡ", pkPickS:"መጠን ይምረጡ", pkChart:"መጠኖቹ የብራንዱን ሰንጠረዥ ይከተላሉ (US፣ UK ወይም EU)። ሲደርሰን እናረጋግጣለን።", pkChart2:"መጠኖቹ የሻጩ ናቸው። ሲያዝዙ ክምችቱን እንደገና እናረጋግጣለን።", pkClose:"ዝጋ", myBagT:"ቦርሳዎ", myBagL:"ቀለሙንና መጠኑን አይተው ትዕዛዝዎን ያስገቡ።", moreShop:"ከሱቁ ተጨማሪ ይምረጡ", each:"አንዱ",
   ceT:"ዋጋዎ በብር", doneB:"ትዕዛዝ ደርሷል", knowT:"ሙሉ ዋጋዎን ይወቁ።", knowL:"አዲስ አበባ ድረስ የሚደርስበትን ሙሉ ዋጋ በብር ይመልከቱ።", add2:"ሌላ እቃ ይጨምሩ",
   totL:"ግምታዊ ጠቅላላ ዋጋ፣ አዲስ አበባ ድረስ", estB:"ግምት", brkT:"ዋጋው እንዴት እንደተሰላ", birrU:"ብር", obTot:"ጠቅላላ", obarN:"ከመክፈልዎ በፊት የመጨረሻውን ዋጋ እናረጋግጥልዎታለን።",
   trT:"ትዕዛዝ መከታተያ", bagL:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ", arrL:"አዲስ አበባ የደረሰው", bagTbc:"ቀኑ በቅርቡ ይገለጻል", actT:"የትዕዛዙ ሂደት", localT:"የአካባቢ ሰዓት", helpT:"በዚህ ትዕዛዝ ላይ እርዳታ ይፈልጋሉ?",
-  accT:"ትዕዛዞቼ", myT:"ትዕዛዞችዎ", accL:"የትዕዛዝ ኮዶችዎ በዚህ ስልክ ላይ ተቀምጠዋል። ለመከታተል አንዱን ይንኩ።", accSoon:"በስም መግቢያ ያለው የገዢ መለያ በቅርቡ ይመጣል።", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", tapTrack:"ለመከታተል ይንኩ",
-  deskL:"የሱቅ ባለቤት ነዎት? የትዕዛዝ ዴስኩን ይክፈቱ", tShop:"መነሻ", tEst:"ዋጋ", tTrack:"መከታተያ", tAcc:"ትዕዛዞቼ", sgo2:"ዋጋዬን አሳዩኝ",
+  accT:"መለያ", sellT:"በWIZ ይሽጡ", sellL:"የራስዎን ሱቅ ይክፈቱ። እያንዳንዱን ሱቅና እቃ አስቀድመን እናረጋግጣለን።", myT:"ትዕዛዞችዎ", accL:"የትዕዛዝ ኮዶችዎ በዚህ ስልክ ላይ ተቀምጠዋል። ለመከታተል አንዱን ይንኩ።", accSoon:"በስም መግቢያ ያለው የገዢ መለያ በቅርቡ ይመጣል።", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", tapTrack:"ለመከታተል ይንኩ",
+  deskL:"የሱቅ ባለቤት ነዎት? የትዕዛዝ ዴስኩን ይክፈቱ", tShop:"መነሻ", tEst:"ዋጋ", tTrack:"መከታተያ", tAcc:"መለያ", sgo2:"ዋጋዬን አሳዩኝ",
   mktOpenL:"አሁን ክፍት ነው። አፑን ይክፈቱ፣ እቃዎችዎን ይምረጡ፣ ሊንካቸውን ኮፒ ያድርጉ።", mktSoonL:"በቅርቡ ይከፈታል። ሊንኩን ለ @WIZ_MARKET ይላኩ፤ ልናመጣው እንደምንችል እንነግርዎታለን።",
   mktApps:n=>`በ${n} ያሉ የሸመታ አፖች`, openApp:n=>`${n} ይክፈቱ`,
   titleS:["ትዕዛዝዎ ደርሶናል።","እቃዎችዎ ባንኮክ ደርሰዋል።","እቃዎችዎ ታሽገዋል።","እቃዎችዎ አዲስ አበባ ደርሰዋል።","ትዕዛዝዎ ዝግጁ ነው።"],
@@ -72,7 +72,7 @@ const T = {
  },
  en: {
   wsMinD:n=>`${n}+ pieces to resell`, wsLead:n=>`Order ${n} or more pieces and pay less for each one. Pick items in the shop or paste links, then send this request. We reply on Telegram with your price.`,
-  pkColor:"Colour", pkSize:"Size", pkSold:"sold out", pkPick:"Choose a colour and size", pkPickC:"Choose a colour", pkPickS:"Choose a size", pkChart:"Sizes follow the brand's chart (US, UK or EU). We check stock again when you order.", pkClose:"Close", myBagT:"Your bag", myBagL:"Check the colour and size, then place your order.", each:"each",
+  pkColor:"Colour", pkSize:"Size", pkSold:"sold out", pkPick:"Choose a colour and size", pkPickC:"Choose a colour", pkPickS:"Choose a size", pkChart:"Sizes follow the brand's chart (US, UK or EU). We check stock again when you order.", pkChart2:"Sizes are the seller's own. We check stock again when you order.", pkClose:"Close", myBagT:"Your bag", myBagL:"Check the colour and size, then place your order.", each:"each",
   catBtn2:"Add to bag", catAdded:"Added ✓", wsBtn:"Add to quote", wsIn:"In your quote ✓", wsEach:(n,b)=>`Normal price at ${n}: about ${b} birr each`, wsAsk:"Ask us for the wholesale price",
   wsCount:n=>`${n} piece${n==1?"":"s"} in your quote`, wsGo:"Ask for price", wsNeed:(n,h)=>`Wholesale starts at ${n} pieces. You have ${h}.`,
   wsEmpty:"Your quote list is empty. Pick items in the shop or paste links below.", wsLinkItem:"Item from your link",
@@ -146,7 +146,7 @@ function applyLang(){
   document.querySelectorAll("#lang [data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
   renderMarkets(); renderItems(); renderInfo(); calc();
   if (lastTrack !== null) showTrack(lastTrack);
-  drawReviews();
+  drawReviews(); drawAcc(); drawOrders();
 }
 $("#lang").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (!b || b.dataset.l === lang) return; lang = b.dataset.l; try { localStorage.setItem("wiz-lang", lang); } catch(e){} applyLang(); });
 
@@ -281,6 +281,8 @@ const wsMin = () => +S.wholesale_min > 1 ? +S.wholesale_min : 10;
 const birrBulk = p => W.price(S, p.market || "th", [{price:p.price, qty:wsMin(), size:p.size || "s"}]).each;
 // search matches the name in both languages, the brand, the shop and the category
 const fold = x => String(x || "").toLowerCase();
+// Each item's reference in an order and in the quote list: its shop link, or for items from WIZ sellers (no outside link) its own page here.
+const refOf = p => p.link || location.href.split("#")[0].split("?")[0] + "#item/" + p.id;
 const hit = (p, q) => !q || q.split(/\s+/).every(w => [p.en, p.am, p.brand, p.seller, p.shop, p.cat, t(((CATS.find(c => c[0] === p.cat)) || [])[1] || "")].some(v => fold(v).includes(w)));
 // WIZ buyer reviews per product: star average and count, from approved reviews only
 let RT = {};
@@ -306,10 +308,10 @@ function renderCat(){
   $("#bnote").classList.toggle("hide", catSel !== "brands" || !!sp);
   $("#cchips").innerHTML = chips.length > 2 ? chips.map(([k, tk]) => `<button type="button" data-c="${k}" aria-pressed="${k === catSel}">${esc(t(tk))}</button>`).join("") : "";
   const q = fold(query).trim(), ws = mode === "ws", inQuote = new Set(bulk.map(x => x.link));
-  const list = cat.map((p, i) => [p, i]).filter(([p]) => hit(p, q) && (catSel === "all" || (catSel === "brands" ? p.brand && (!brandSel || p.brand === brandSel) : p.cat === catSel)));
+  const list = cat.map(p => [p, all.indexOf(p)]).filter(([p]) => hit(p, q) && (catSel === "all" || (catSel === "brands" ? p.brand && (!brandSel || p.brand === brandSel) : p.cat === catSel)));
   $("#cgrid").innerHTML = list.map(([p, i]) => {
     const seen = p.checked ? new Date(p.checked + "T12:00:00").toLocaleDateString(lang==="am" ? "am-ET" : "en-GB", {day:"numeric", month:"short"}) : "";
-    const added = ws && inQuote.has(p.link);
+    const added = ws && inQuote.has(refOf(p));
     const price = ws ? `<span class="pp">${esc(t("wsEach")(wsMin(), fmt(birrBulk(p))))}</span><span class="pws">${esc(t("wsAsk"))}</span>`
       : `<span class="pp">${fmt(birrOne(p))} <small>${esc(t("birr"))}</small></span>${+p.addis > birrOne(p) ? `<span class="pad">${esc(t("catAddis"))} ${fmt(+p.addis)} ${esc(t("birr"))}</span>` : ""}`;
     return `<article class="pc${ws ? " ws" : ""}" id="p${i}"><a class="pim" href="#item/${esc(p.id)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.img||"")}" alt="" loading="lazy" width="300" height="300">${p.brand ? badge() : ""}</a><div class="pb">
@@ -319,7 +321,7 @@ function renderCat(){
       ${+p.rating || cnt(p) ? `<span class="prs">${esc(p.shop || "")} ${+p.rating ? `<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc((+p.rating).toFixed(1))}` : ""}${+p.rating && cnt(p) ? " · " : ""}${esc(cnt(p))}</span>` : ""}
       ${p.brand ? (p.storeKind === "official" && !sp ? `<a class="pof" href="#store/${esc(encodeURIComponent(p.storeSlug))}"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("brandOff")(p.brand))}</a>` : `<span class="pof"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("brandOff")(p.brand))}</span>`) : ""}
       ${p.photos ? `<span class="pph"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("catPhotos"))}</span>` : ""}
-      <span class="pst">${esc(p.seller||p.shop)}</span>
+      ${p.storeKind === "shop" && !sp ? `<a class="pst" href="#store/${esc(encodeURIComponent(p.storeSlug))}">${esc(p.storeName)}</a>` : `<span class="pst">${esc(p.seller||p.shop)}</span>`}
       ${seen ? `<span class="pck">${esc(t("catSeen"))} ${esc(seen)}</span>` : ""}
       ${/^https:\/\//.test(p.link||"") ? `<a class="pln" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t("catOpen"))}</a>` : ""}
       <button type="button" class="${added ? "ghost" : "p"}" data-p="${i}"${added ? ` data-in="1"` : ""}>${esc(t(ws ? (added ? "wsIn" : "wsBtn") : "catBtn2"))}</button>
@@ -348,12 +350,12 @@ function storeStats(cat){
   return {items: cat.length, shop: sw ? (ss / sw).toFixed(1) : "", shopN: cat.reduce((s, p) => s + (+p.reviews || 0), 0), wiz: wn ? (ws / wn).toFixed(1) : "", wizN: wn};
 }
 function storeCard(p, cat, small){
-  const off = p.storeKind === "official", st = storeStats(cat), shop = p.shop || "Shopee";
-  const name = off ? t("brandOff")(p.brand) : t("itWiz");
-  return `<div class="sth${small ? " sm" : ""}"><span class="sav${off ? "" : " wiz"}" aria-hidden="true">${esc(off ? initials(p.brand) : "W")}</span><div class="stn"><h2>${esc(name)}</h2>${off ? badge() : ""}</div></div>
+  const off = p.storeKind === "official", own = p.storeKind === "shop", st = storeStats(cat), shop = p.shop || "Shopee";
+  const name = off ? t("brandOff")(p.brand) : own ? p.storeName : t("itWiz");
+  return `<div class="sth${small ? " sm" : ""}"><span class="sav${off || own ? "" : " wiz"}" aria-hidden="true">${esc(off ? initials(p.brand) : own ? initials(p.storeName) : "W")}</span><div class="stn"><h2>${esc(name)}</h2>${off ? badge() : own ? `<span class="small">${esc(L("Seller checked by WIZ", "በWIZ የተረጋገጠ ሻጭ"))}</span>` : ""}</div></div>
     <dl class="stat">
       <div><dt>${esc(t("stI"))}</dt><dd>${st.items}</dd></div>
-      <div><dt>${esc(t("stS")(shop))}</dt><dd>${st.shop ? `<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc(st.shop)}` : "–"}</dd></div>
+      ${own ? `<div><dt>${esc(L("City", "ከተማ"))}</dt><dd>${esc(p.storeCity || "–")}</dd></div>` : `<div><dt>${esc(t("stS")(shop))}</dt><dd>${st.shop ? `<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc(st.shop)}` : "–"}</dd></div>`}
       <div><dt>${esc(t("stW"))}</dt><dd>${st.wiz ? `<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>${esc(st.wiz)} <small>(${st.wizN})</small>` : `<small>${esc(t("stNew"))}</small>`}</dd></div>
     </dl>`;
 }
@@ -366,7 +368,7 @@ function drawStore(sp, cat){
   const off = sp.storeKind === "official", st = storeStats(cat), shop = sp.shop || "Shopee";
   box.innerHTML = `<a class="back" href="#shop" aria-label="${esc(t("storeAll"))}"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span>${esc(t("storeAll"))}</span></a>
     ${storeCard(sp, cat)}
-    <p class="stabout">${esc(off ? t("storeD")(sp.brand, shop) : t("stWizD"))}</p>
+    <p class="stabout">${esc(off ? t("storeD")(sp.brand, shop) : sp.storeKind === "shop" ? [sp.storeAbout, L("An independent seller on WIZ. We checked this shop before it opened, and we check each item before it shows here.", "በWIZ ላይ ያለ ራሱን የቻለ ሻጭ። ሱቁ ከመከፈቱ በፊት አረጋግጠናል፤ እያንዳንዱን እቃም እዚህ ከመታየቱ በፊት እናረጋግጣለን።")].filter(Boolean).join(" ") : t("stWizD"))}</p>
     <div class="sttabs" role="tablist"><button type="button" role="tab" data-st="p" aria-selected="${storeTab === "p"}">${esc(t("stTabP"))}</button><button type="button" role="tab" data-st="r" aria-selected="${storeTab === "r"}">${esc(t("stTabR")(st.wizN))}</button></div>`;
   $("#products").classList.toggle("instab", storeTab === "r");
   $("#strv").classList.toggle("hide", storeTab !== "r");
@@ -396,7 +398,7 @@ function renderItem(){
   if (!p) { box.innerHTML = `<div class="bar2"><a class="back" href="#shop" aria-label="${esc(t("itBack"))}"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><b></b><span></span></div><p class="empty">${esc(t("itNone"))}</p>`; return; }
   const ws = mode === "ws", nm = L(p.en || "", p.am || p.en || ""), off = p.storeKind === "official";
   const mine = prods().filter(x => x !== p && x.storeSlug && x.storeSlug === p.storeSlug);
-  const added = ws && bulk.some(x => x.link === p.link);
+  const added = ws && bulk.some(x => x.link === refOf(p));
   const price = ws ? `<span class="pp">${esc(t("wsEach")(wsMin(), fmt(birrBulk(p))))}</span><span class="pws">${esc(t("wsAsk"))}</span>`
     : `<span class="pp">${fmt(birrOne(p))} <small>${esc(t("birr"))}</small></span>${+p.addis > birrOne(p) ? `<span class="pad">${esc(t("catAddis"))} ${fmt(+p.addis)} ${esc(t("birr"))}</span>` : ""}`;
   const shopLine = +p.rating || cnt(p) ? `${+p.rating ? `<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><b>${esc((+p.rating).toFixed(1))}</b>` : ""}${+p.rating && cnt(p) ? " · " : ""}${esc(cnt(p))}` : "";
@@ -442,8 +444,8 @@ $("#itbox").addEventListener("click", e => {
   const b = e.target.closest("#itadd"); if (!b) return;
   const p = findItem(itemSel); if (!p) return;
   if (mode === "ws") {
-    if (bulk.some(x => x.link === p.link)) { go("wholesale"); return; }
-    addBulk({shop: p.shop, link: p.link || "", name: p.en || "", img: p.img || "", price: +p.price || 0, size: p.size || "s", qty: wsMin()});
+    if (bulk.some(x => x.link === refOf(p))) { go("wholesale"); return; }
+    addBulk({shop: p.shop, link: refOf(p), name: p.en || "", img: p.img || "", price: +p.price || 0, size: p.size || "s", qty: wsMin()});
     renderCat(); return;
   }
   if ((p.colors||[]).length || (p.sizes||[]).length) { openPick(p, b); return; }
@@ -525,7 +527,7 @@ $("#f").addEventListener("submit", async e => {
   if (!m.open) { $("#ferr").textContent = t("soonMsg"); return; }
   // Shop items carry their name, and their colour and size go in the note the desk shows (always in English for staff).
   const clean = items.map(it => ({shop: it.shop, link: String(it.link||"").trim(), price: +it.price || 0, qty: Math.max(1, Math.floor(+it.qty || 1)), size: it.size,
-    ...(it.cat ? {name: it.name || "", from_shop: true} : {}),
+    ...(it.cat ? {name: it.name || "", from_shop: true, ...(it.pid ? {pid: it.pid} : {})} : {}),
     note: (it.cat ? [it.color && `Colour: ${it.color}`, it.fit && `Size: ${it.fit}`].filter(Boolean).join(" · ") : String(it.note||"").trim()).slice(0,120)}));
   if (!clean.length || clean.some(it => !it.link || !it.price)) { $("#ferr").textContent = t("needLink"); return; }
   if (phone.replace(/\D/g,"").length < 9) { $("#ferr").textContent = t("needPhone"); return; }
@@ -544,7 +546,7 @@ $("#f").addEventListener("submit", async e => {
     $("#payinfo").innerHTML = payBox(null, r.total); $("#payinfo").classList.remove("hide");
     $("#done").classList.remove("hide");
     scrollTo(0, 0);
-    remember(code); items = []; $("#nm").value = ""; $("#ph").value = ""; renderItems(); calc();
+    remember(code); keepDetails(o); items = []; $("#nm").value = ""; $("#ph").value = ""; renderItems(); calc(); fillDetails();
   } catch(err) { $("#ferr").textContent = t("fail"); console.error(err); }
   b.disabled = false; bt.textContent = t("send");
 });
@@ -687,7 +689,7 @@ function renderMine(){
   const m = mine(), html = m.length ? `<span class="small" style="align-self:center">${esc(t("mineT"))}</span>` + m.map(c => `<button type="button" data-code="${esc(c)}">${esc(c)}</button>`).join("") : "";
   $("#recent").innerHTML = html;
   $("#mine").innerHTML = m.length ? `<a href="#${esc(m[0])}" class="btn">${esc(L("Track my order", "ትዕዛዜን ልከታተል"))} ${esc(m[0])}</a>` : ""; $("#mine").classList.toggle("hide", !m.length);
-  $("#accl").innerHTML = m.length ? m.map(c => `<a class="acco" href="#${esc(c)}"><span class="ici"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><span><b>${esc(c)}</b><span class="small">${esc(t("tapTrack"))}</span></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>`).join("") : `<p class="empty">${esc(t("accNone"))}</p>`;
+  drawOrders();
 }
 $("#recent").addEventListener("click", e => { const b = e.target.closest("button[data-code]"); if (b) location.hash = "#" + b.dataset.code; });
 $("#tcopy").addEventListener("click", () => {
@@ -709,7 +711,8 @@ const TABS = {item:"shop", shop:"shop", products:"shop", wholesale:"ws", link:"l
 let view = "shop";
 const go = v => { if (location.hash === "#" + v) route(); else location.hash = "#" + v; };
 function route(){
-  const h = decodeURIComponent(location.hash.slice(1)), q = new URLSearchParams(location.search).get("track");
+  let h = decodeURIComponent(location.hash.slice(1)); const q = new URLSearchParams(location.search).get("track");
+  if (/(^|&)(access_token|error_code|error)=/.test(h)) h = "account";  // an email link from sign-up or "forgot password"
   let v = "shop", code = "", spot = null;
   const sm = /^store\/([a-z0-9-]+)$/.exec(h);
   const was = storeSel; storeSel = sm ? sm[1] : "";
@@ -752,7 +755,7 @@ $("#cgrid").addEventListener("click", e => {
   const p = prods()[+b.dataset.p]; if (!p) return;
   if (mode === "ws") {
     if (b.dataset.in) { go("wholesale"); return; }
-    addBulk({shop: p.shop, link: p.link || "", name: p.en || "", img: p.img || "", price: +p.price || 0, size: p.size || "s", qty: wsMin()});
+    addBulk({shop: p.shop, link: refOf(p), name: p.en || "", img: p.img || "", price: +p.price || 0, size: p.size || "s", qty: wsMin()});
     renderCat(); return;
   }
   // Items with colours or sizes open the chooser first; the rest go straight in the bag.
@@ -768,11 +771,11 @@ function flashAdded(b){
 function addToBag(p, color, fit, qty){
   if ($("#market").value !== (p.market || "th")) { $("#market").value = p.market || "th"; $("#market").dispatchEvent(new Event("change")); }
   items = items.filter(it => it.link || it.price);
-  const same = items.find(it => it.cat && it.link === (p.link || "") && it.color === color && it.fit === fit);
+  const same = items.find(it => it.cat && it.link === refOf(p) && it.color === color && it.fit === fit);
   if (same) same.qty = Math.min(99, (Math.floor(+same.qty) || 1) + qty);
   else {
     if (items.length >= 30) return false;
-    items.push({cat: 1, pid: p.id || null, shop: p.shop, link: p.link || "", price: String(p.price), qty, size: p.size || "s", note: "", name: p.en || "", am: p.am || "", img: p.img || "", color, fit});
+    items.push({cat: 1, pid: p.id || null, shop: p.shop, link: refOf(p), price: String(p.price), qty, size: p.size || "s", note: "", name: p.en || "", am: p.am || "", img: p.img || "", color, fit});
   }
   $("#done").classList.add("hide");
   renderItems(); calc();
@@ -803,7 +806,7 @@ function renderPick(){
     const out = sold && sold.has(v);
     return `<button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${v === sel}"${out ? " disabled" : ""}>${esc(v)}${out ? ` <small>${esc(t("pkSold"))}</small>` : ""}</button>`;
   }).join("")}</div></fieldset>`;
-  $("#pkopts").innerHTML = grp("color", "pkColor", o.colors, pk.color) + grp("fit", "pkSize", o.sizes, pk.fit, o.sold) + (o.sizes.length ? `<p class="small">${esc(t("pkChart"))}</p>` : "");
+  $("#pkopts").innerHTML = grp("color", "pkColor", o.colors, pk.color) + grp("fit", "pkSize", o.sizes, pk.fit, o.sold) + (o.sizes.length ? `<p class="small">${esc(t(pk.p.brand ? "pkChart" : "pkChart2"))}</p>` : "");
   $("#pkgo").textContent = t(need.color && need.fit ? "pkPick" : need.color ? "pkPickC" : need.fit ? "pkPickS" : "catBtn2");
   $("#pkgo").setAttribute("aria-disabled", need.color || need.fit);
 }
@@ -910,13 +913,137 @@ $("#wf").addEventListener("submit", async e => {
     $("#wtg").href = "https://t.me/" + encodeURIComponent(W.tg);
     $("#wtrack").href = "#" + code;
     $("#wdone").classList.remove("hide"); $("#wf").classList.add("hide");
-    remember(code); bulk = []; saveBulk(); renderCat(); scrollTo(0, 0);
+    remember(code); keepDetails(o); bulk = []; saveBulk(); renderCat(); scrollTo(0, 0);
   } catch(err) { $("#werr").textContent = t("fail"); console.error(err); }
   b.disabled = false; bt.textContent = t("wsSend");
 });
 $("#wcp").addEventListener("click", () => {
   navigator.clipboard.writeText($("#wmsg").textContent).then(() => { $("#wcpn").textContent = t("copied"); }, () => { $("#wcpn").textContent = t("copyFail"); });
 });
+// ACCOUNT (the "Account" tab). Sign in with email and password, like other shopping apps.
+// Signed in, a buyer sees all their orders on any phone and checkout fills in their details.
+// Ordering without an account still works: codes ordered on this phone stay in the list too.
+let acct = null, prof = null, accOrders = [], accMode = "in", accMsg = "";
+const SITE = location.href.split("#")[0].split("?")[0];
+const AE = {
+  "Invalid login credentials": ["Wrong email or password.", "ኢሜይሉ ወይም የይለፍ ቃሉ ትክክል አይደለም።"],
+  "User already registered": ["This email already has an account. Sign in instead.", "ይህ ኢሜይል መለያ አለው። ይግቡ።"],
+  "Email not confirmed": ["Please open the link we emailed you first.", "መጀመሪያ በኢሜይል የላክንልዎትን ሊንክ ይክፈቱ።"],
+  "Password should be at least 8 characters": ["Use at least 8 characters for the password.", "የይለፍ ቃሉ ቢያንስ 8 ፊደል ይሁን።"]
+};
+const accErr = e => { const m = String(e && e.message || ""), k = Object.keys(AE).find(x => m.includes(x));
+  if (k) return L(AE[k][0], AE[k][1]);
+  if (/rate limit|too many/i.test(m)) return L("Too many tries. Please wait a few minutes.", "ብዙ ሙከራ ሆኗል። ጥቂት ደቂቃ ይጠብቁ።");
+  return L("Something went wrong. Please try again.", "ችግር ተፈጥሯል። እንደገና ይሞክሩ።"); };
+const fld = (id, en, am, type, ac, val, extra) => `<label for="${id}">${esc(L(en, am))}</label><input id="${id}" type="${type}" autocomplete="${ac}" value="${esc(val || "")}"${extra || ""}>`;
+
+function drawAcc(){
+  const box = $("#accbox"); if (!box) return;
+  if (accMode === "newpw") {
+    box.innerHTML = `<section class="card acc"><h1>${esc(L("Choose a new password", "አዲስ የይለፍ ቃል ያስገቡ"))}</h1>
+      <form id="af" novalidate>${fld("apw", "New password (8 or more characters)", "አዲስ የይለፍ ቃል (8 ወይም ከዚያ በላይ ፊደል)", "password", "new-password", "", ' minlength="8"')}
+      <p class="err" id="aerr" role="alert">${esc(accMsg)}</p><button class="p go" type="submit">${esc(L("Save password", "የይለፍ ቃሉን አስቀምጥ"))}</button></form></section>`;
+    return;
+  }
+  if (acct) {
+    const nm = prof && prof.name || "";
+    box.innerHTML = `<section class="card acc">
+      <div class="sth sm"><span class="sav wiz" aria-hidden="true">${esc(initials(nm || acct.email))}</span><div class="stn"><h2>${esc(nm || L("Your account", "መለያዎ"))}</h2><span class="small">${esc(acct.email || "")}</span></div></div>
+      <form id="pf" novalidate>
+        <p class="small">${esc(L("We fill these in for you at checkout.", "ሲያዝዙ እነዚህን እኛ እንሞላልዎታለን።"))}</p>
+        ${fld("pnm", "Name", "ስም", "text", "name", nm, ' maxlength="60"')}
+        ${fld("pph", "Phone (Telegram)", "ስልክ (ቴሌግራም)", "tel", "tel", prof && prof.phone, ' maxlength="30" inputmode="tel"')}
+        ${fld("pcity", "City or area", "ከተማ ወይም አካባቢ", "text", "address-level2", prof && prof.city, ' maxlength="60"')}
+        <div class="acts"><button class="p" type="submit">${esc(L("Save", "አስቀምጥ"))}</button><span class="small" id="pok" role="status">${esc(accMsg)}</span></div>
+      </form>
+      <button type="button" class="ghost" id="aout">${esc(L("Sign out", "ውጣ"))}</button>
+    </section>`;
+    return;
+  }
+  const up = accMode === "up", fg = accMode === "forgot";
+  box.innerHTML = `<section class="card acc">
+    <h1>${esc(fg ? L("Reset your password", "የይለፍ ቃልዎን ይቀይሩ") : L("Sign in to WIZ", "ወደ WIZ ይግቡ"))}</h1>
+    <p class="sub">${esc(fg ? L("We email you a link to choose a new password.", "አዲስ የይለፍ ቃል ለማስገባት ሊንክ በኢሜይል እንልክልዎታለን።") : L("See all your orders on any phone, and check out faster.", "ትዕዛዞችዎን በየትኛውም ስልክ ይመልከቱ፣ በፍጥነት ያዝዙ።"))}</p>
+    ${fg ? "" : `<div class="sttabs" role="tablist"><button type="button" role="tab" data-am="in" aria-selected="${!up}">${esc(L("Sign in", "ግባ"))}</button><button type="button" role="tab" data-am="up" aria-selected="${up}">${esc(L("Create account", "መለያ ክፈት"))}</button></div>`}
+    <form id="af" novalidate>
+      ${up ? fld("anm", "Your name", "ስምዎ", "text", "name", "", ' maxlength="60"') : ""}
+      ${fld("aem", "Email", "ኢሜይል", "email", "email", "", ' inputmode="email" autocapitalize="off"')}
+      ${fg ? "" : fld("apw", up ? "Password (8 or more characters)" : "Password", up ? "የይለፍ ቃል (8 ወይም ከዚያ በላይ ፊደል)" : "የይለፍ ቃል", "password", up ? "new-password" : "current-password", "", up ? ' minlength="8"' : "")}
+      <p class="err" id="aerr" role="alert">${esc(accMsg)}</p>
+      <button class="p go" type="submit">${esc(fg ? L("Send the link", "ሊንኩን ላክ") : up ? L("Create account", "መለያ ክፈት") : L("Sign in", "ግባ"))}</button>
+      ${up ? "" : `<button type="button" class="lnk" data-am="${fg ? "in" : "forgot"}">${esc(fg ? L("Back to sign in", "ወደ መግቢያ ተመለስ") : L("Forgot password?", "የይለፍ ቃል ረሱ?"))}</button>`}
+    </form>
+    <p class="small">${esc(L("You can also order without an account.", "ያለ መለያም ማዘዝ ይችላሉ።"))}</p>
+  </section>`;
+}
+// The order list: orders on the account, then codes this phone ordered or tracked.
+function drawOrders(){
+  if (!$("#accl")) return;
+  const seen = new Set(), row = (c, line) => `<a class="acco" href="#${esc(c)}"><span class="ici"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><span><b>${esc(c)}</b><span class="small">${esc(line)}</span></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>`;
+  const rows = accOrders.map(o => { seen.add(o.code); const st = W.STEPS[o.step] || W.STEPS[0];
+    return row(o.code, [new Date(o.created_at).toLocaleDateString(lang === "am" ? "am-ET" : "en-GB", {day: "numeric", month: "short"}), L(st.en[0], st.am[0]), o.final_price ? fmt(o.final_price) + " " + t("birr") : ""].filter(Boolean).join(" · ")); })
+    .concat(mine().filter(c => !seen.has(c)).map(c => row(c, t("tapTrack"))));
+  $("#accl").innerHTML = rows.length ? rows.join("") : `<p class="empty">${esc(t("accNone"))}</p>`;
+}
+async function loadAcc(){
+  try { acct = await W.account(); } catch(e) { acct = null; }
+  prof = null; accOrders = [];
+  if (acct) { try { [prof, accOrders] = await Promise.all([W.profile(), W.myOrders()]); } catch(e) { console.error(e); } }
+  drawAcc(); drawOrders(); fillDetails();
+}
+// Checkout fields start with the account's name, phone and city (only empty fields, so nothing typed is lost).
+function fillDetails(){
+  if (!prof) return;
+  [["#nm", "name"], ["#ph", "phone"], ["#city", "city"], ["#wnm", "name"], ["#wph", "phone"], ["#wcity", "city"]].forEach(([id, k]) => { const el = $(id); if (el && !el.value.trim() && prof[k]) el.value = prof[k]; });
+}
+// After an order, the account keeps the details the buyer typed, if it had none yet.
+function keepDetails(o){
+  if (!acct) return;
+  const p = prof || {}, add = {};
+  if (!p.name && o.name) add.name = o.name.slice(0, 60);
+  if (!p.phone && o.phone) add.phone = o.phone.slice(0, 30);
+  if (!p.city && o.city) add.city = o.city.slice(0, 60);
+  (Object.keys(add).length ? W.saveProfile(add) : Promise.resolve()).catch(e => console.error(e)).then(loadAcc);
+}
+function startAcc(){
+  W.onAccount(ev => {
+    if (ev === "PASSWORD_RECOVERY") { accMode = "newpw"; accMsg = ""; go("account"); }
+    if (ev === "SIGNED_IN" || ev === "SIGNED_OUT" || ev === "PASSWORD_RECOVERY") setTimeout(loadAcc, 0);
+  });
+  loadAcc();
+}
+$("#v-acc").addEventListener("click", async e => {
+  const m = e.target.closest("[data-am]");
+  if (m) { accMode = m.dataset.am; accMsg = ""; drawAcc(); const f = $("#aem") || $("#anm"); if (f) f.focus(); return; }
+  if (e.target.closest("#aout")) { await W.signOut(); acct = null; prof = null; accOrders = []; accMode = "in"; accMsg = ""; loadAcc(); }
+});
+$("#v-acc").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, b = f.querySelector("button[type=submit]"), v = id => ($(id) && $(id).value || "").trim();
+  const err = m => { accMsg = m; const x = $("#aerr") || $("#pok"); if (x) x.textContent = m; };
+  if (f.id === "pf") {
+    if (v("#pph") && v("#pph").replace(/\D/g, "").length < 9) { err(t("needPhone")); return; }
+    b.disabled = true;
+    try { await W.saveProfile({name: v("#pnm"), phone: v("#pph"), city: v("#pcity")}); prof = {name: v("#pnm"), phone: v("#pph"), city: v("#pcity")}; accMsg = L("Saved ✓", "ተቀምጧል ✓"); drawAcc(); accMsg = ""; }
+    catch(x) { err(accErr(x)); b.disabled = false; }
+    return;
+  }
+  const em = v("#aem"), pw = $("#apw") ? $("#apw").value : "";
+  if (accMode !== "newpw" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err(L("Please type your email.", "ኢሜይልዎን ያስገቡ።")); return; }
+  if ((accMode === "up" || accMode === "newpw") && pw.length < 8) { err(L("Use at least 8 characters for the password.", "የይለፍ ቃሉ ቢያንስ 8 ፊደል ይሁን።")); return; }
+  if (accMode === "in" && !pw) { err(L("Please type your password.", "የይለፍ ቃልዎን ያስገቡ።")); return; }
+  b.disabled = true; err("");
+  try {
+    if (accMode === "forgot") { await W.resetPassword(em, SITE); accMode = "in"; accMsg = L("If that email has an account, a link is on its way. Check your inbox.", "ኢሜይሉ መለያ ካለው ሊንኩ ይደርስዎታል። ኢሜይልዎን ይመልከቱ።"); drawAcc(); return; }
+    if (accMode === "newpw") { await W.setPassword(pw); accMode = "in"; accMsg = ""; await loadAcc(); return; }
+    if (accMode === "up") {
+      const r = await W.signUp(em, pw, v("#anm"), SITE);
+      if (r.confirm) { accMode = "in"; accMsg = L("Almost done: open the link we emailed you, then sign in.", "ሊጨርሱ ነው፦ በኢሜይል የላክንልዎትን ሊንክ ይክፈቱ፣ ከዚያ ይግቡ።"); drawAcc(); return; }
+    } else await W.signIn(em, pw);
+    accMsg = ""; await loadAcc();
+  } catch(x) { err(accErr(x)); b.disabled = false; }
+});
+
 // Fix 4: "See the 6 quick checks" opens the checks box and scrolls to it
 $("#toGuide").addEventListener("click", e => { e.preventDefault(); const g = $("#guide"); g.open = true; if (view !== "link") go("link"); setTimeout(() => g.scrollIntoView({behavior:"smooth", block:"start"}), 30); });
 
@@ -928,6 +1055,6 @@ $("#toGuide").addEventListener("click", e => { e.preventDefault(); const g = $("
   await loading;
   $("#market").innerHTML = ""; renderMarkets();
   items = [];
-  applyLang(); renderMine(); route(); loadReviews(); loadRatings();
+  applyLang(); renderMine(); route(); loadReviews(); loadRatings(); startAcc();
 })();
 }
