@@ -412,3 +412,44 @@ nav.tabs a{font-size:12.5px}
 .doc p,.doc li{line-height:1.6}
 .doc ul{padding-left:20px;margin:0}
 .doc li{margin:0 0 6px}
+
+/* Store (Dec 17): For me / Wholesale switch, search, the "can't find it" link card, wholesale quote list */
+.app .hero{margin-bottom:12px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.mode button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;min-height:58px;padding:9px 13px;border-radius:14px;background:var(--pan);border:1.5px solid var(--line);color:var(--ink)}
+.mode button b{font-size:15px}
+.mode button span{font-size:12.5px;font-weight:500;color:var(--mute)}
+.mode button[aria-pressed=true]{border-color:var(--ink);background:var(--navy);color:#fff}
+.mode button[aria-pressed=true] span{color:var(--nmute)}
+.note#wsnote{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px}
+.note#wsnote.hide{display:none}
+.srch{background:var(--pan)}
+.srch input{border:0;background:transparent;padding:12px 0;min-height:46px;font-size:16px;width:100%}
+.srch input:focus-visible{outline:0}
+.lcard{display:flex;align-items:center;gap:12px;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:4px 0 14px;text-decoration:none;color:var(--ink)}
+.lcard b{display:block;font-size:15px}
+.lcard .small{display:block}
+.lcard>.ic:last-child{margin-left:auto;color:var(--mute);flex:none}
+.app .pc .pws{font-size:13px;font-weight:600;color:var(--acc2)}
+.app .pc.ws .pp{font-size:15.5px;line-height:1.3}
+.app .pc button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.app .pc button.ghost{border-style:solid;margin-bottom:0}
+#v-link>.sub{margin-top:-4px}
+.witem{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:10px;margin:0 0 8px}
+.witem img,.wph{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--soft)}
+.wph{display:grid;place-items:center;color:var(--acc2)}
+.wbody{display:flex;flex-direction:column;gap:2px}
+.wbody>b{font-size:14.5px;line-height:1.3}
+.wbody .wl{overflow-wrap:anywhere}
+.wrow{display:flex;gap:8px;align-items:center;margin-top:6px}
+.wrow .step{flex:1;max-width:170px}
+.wrow .step button{min-height:40px}
+.wrow>button.ghost{width:auto;margin:0;min-height:40px;padding:4px 12px;border-style:solid;font-size:13px}
+#wpick{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:4px 0 14px;border-style:dashed;background:transparent}
+#wf>label{margin-top:4px}
+#wf textarea#wnote{width:100%}
+@media(min-width:900px){
+  .mode{max-width:520px}
+  .app #v-shop .cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #v-bulk{max-width:720px;margin-inline:auto}
+}

@@ -55,10 +55,11 @@ function render(){
   const counts = [0,0,0,0,0]; orders.forEach(o => counts[o.step]++);
   const waiting = orders.filter(o => o.step === 0 && !o.final_price).length;
   $("#headline").textContent = waiting ? `${waiting} new order${waiting>1?"s":""} to confirm` : `${orders.length} order${orders.length===1?"":"s"}, none waiting to confirm`;
-  const T = [["all", `All ${orders.length}`]].concat(W.STEPS.map((s,i) => [String(i), `${s.en[0]} ${counts[i]}`]));
+  const ws = orders.filter(o => o.kind === "wholesale").length;
+  const T = [["all", `All ${orders.length}`]].concat(W.STEPS.map((s,i) => [String(i), `${s.en[0]} ${counts[i]}`]), ws ? [["ws", `Wholesale ${ws}`]] : []);
   $("#tabs").innerHTML = T.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${k===tab}">${esc(l)}</button>`).join("");
   const q = $("#q").value.trim().toLowerCase();
-  const show = orders.filter(o => (tab === "all" || String(o.step) === tab) &&
+  const show = orders.filter(o => (tab === "all" || (tab === "ws" ? o.kind === "wholesale" : String(o.step) === tab)) &&
     (!q || [o.code, o.name, o.phone, o.pay_ref, ...(o.items||[]).map(i=>i.link)].some(v => String(v||"").toLowerCase().includes(q))));
   $("#list").innerHTML = show.length ? show.map(card).join("") : `<p class="small" style="margin-top:14px">No orders here yet.</p>`;
 }
@@ -68,14 +69,16 @@ function card(o){
   const m = W.market(S, o.market), st = W.STEPS[o.step], d = new Date(o.created_at);
   const photos = o.photos.filter(p => p.step === o.step);
   return `<details class="panel ord" data-c="${esc(o.code)}" ${open.has(o.code)?"open":""}>
-  <summary><div><b>${esc(o.code)}</b> · ${esc(o.name||"No name")} · ${esc(o.item_count)} item${o.item_count==1?"":"s"}<div class="small">${d.toLocaleDateString()} · estimate ${fmt(o.estimate)} birr${o.final_price?` · final ${fmt(o.final_price)}`:""}${o.deposit_paid?" · paid":o.pay_ref?" · <b>paid? check number</b>":""}</div></div>
+  <summary><div><b>${esc(o.code)}</b>${o.kind === "wholesale" ? ` <span class="pill ws">Wholesale</span>` : ""} · ${esc(o.name||"No name")} · ${esc(o.item_count)} item${o.item_count==1?"":"s"}<div class="small">${d.toLocaleDateString()} · estimate ${fmt(o.estimate)} birr${o.final_price?` · final ${fmt(o.final_price)}`:""}${o.deposit_paid?" · paid":o.pay_ref?" · <b>paid? check number</b>":""}</div></div>
   <span class="pill s${o.step}">${esc(st.en[0])}</span></summary>
   <div class="kv">
     <div><span>Phone</span><a href="tel:${esc(o.phone)}">${esc(o.phone||"-")}</a> ${esc(o.phone||"")}</div>
     <div><span>City</span>${esc(o.city||"-")}</div>
     <div><span>Market</span>${esc(m.name)}</div>
   </div>
-  <ol style="margin:0 0 16px;padding-left:22px">${(o.items||[]).map(it => `<li style="margin-bottom:6px">${esc(it.shop)} · ${esc(it.price)} ${esc(o.currency||m.cur)} × ${esc(it.qty)} · ${esc(sizeName[it.size]||it.size||"")}${it.note ? ` · <b>${esc(it.note)}</b>` : ""} · <a href="${esc(/^https?:\/\//i.test(it.link)?it.link:"#")}" rel="noopener">Open</a><div class="small" style="overflow-wrap:anywhere">${esc(it.link)}</div></li>`).join("")}</ol>
+  ${o.kind === "wholesale" ? `<p class="small" style="margin:0 0 10px">Wholesale request: send this buyer a price per piece on Telegram, then put the total in Final price.</p>` : ""}
+  ${o.buyer_note ? `<div class="kv"><div><span>Buyer's note</span><span style="white-space:pre-wrap">${esc(o.buyer_note)}</span></div></div>` : ""}
+  <ol style="margin:0 0 16px;padding-left:22px">${(o.items||[]).map(it => `<li style="margin-bottom:6px">${it.name ? `<b>${esc(it.name)}</b> · ` : ""}${esc(it.shop || "Shop not known")} · ${+it.price ? `${esc(it.price)} ${esc(o.currency||m.cur)}` : "price not given"} × ${esc(it.qty)} · ${esc(sizeName[it.size]||it.size||"")}${it.note ? ` · <b>${esc(it.note)}</b>` : ""} · <a href="${esc(/^https?:\/\//i.test(it.link)?it.link:"#")}" rel="noopener">Open</a><div class="small" style="overflow-wrap:anywhere">${esc(it.link)}</div></li>`).join("")}</ol>
   <div class="row">
     <div><label>Final price (birr)</label><input data-f="final_price" type="number" inputmode="numeric" value="${esc(o.final_price ?? "")}" placeholder="${esc(o.estimate)}"></div>
     <div><label>Note the buyer sees</label><input data-f="note" value="${esc(o.note||"")}" placeholder="e.g. Flying on Tuesday's bag"></div>
