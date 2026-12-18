@@ -46,7 +46,7 @@ const T = {
   doneB:"ትዕዛዝ ደርሷል",
   birrU:"ብር", obTot:"ጠቅላላ", obarN2:"ከመክፈልዎ በፊት ትዕዛዝዎን እናረጋግጥልዎታለን።",
   trT:"ትዕዛዝ መከታተያ", bagL:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ", arrL:"አዲስ አበባ የደረሰው", bagTbc:"ቀኑ በቅርቡ ይገለጻል", actT:"የትዕዛዙ ሂደት", helpT:"በዚህ ትዕዛዝ ላይ እርዳታ ይፈልጋሉ?",
-  accT:"መለያ", sellT2:"የሻጮች ማዕከል", sellL2:"በWIZ ይሽጡ፦ ያመልክቱ፣ እቃዎችዎን በብር ዋጋ ያስገቡ፣ ትዕዛዞችዎን ይመልከቱ። እያንዳንዱን ሱቅና እቃ አስቀድመን እናረጋግጣለን።", myT:"ትዕዛዞችዎ", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", sellH:"በWIZ መሸጥ", tapTrack:"ለመከታተል ይንኩ",
+  accT:"መለያ", sellT2:"የሻጮች ማዕከል", sellL2:"በWIZ ይሽጡ፦ ያመልክቱ፣ እቃዎችዎን በብር ዋጋ ያስገቡ፣ ትዕዛዞችዎን ይመልከቱ። እያንዳንዱን ሱቅና እቃ አስቀድመን እናረጋግጣለን።", myT:"ትዕዛዞችዎ", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", sellH:"በWIZ መሸጥ", appT:"WIZን በስልክዎ ላይ ያስቀምጡ", appD:"WIZን በስልክዎ መነሻ ገጽ ላይ እንደ መተግበሪያ ምልክት ያስቀምጡ። እንደ መተግበሪያ ሙሉ ገጽ ይከፈታል፤ ከመተግበሪያ መደብር ማውረድ አያስፈልግም።", appB:"በመነሻ ገጽ ላይ አስቀምጥ", appI1:"በSafari ውስጥ ከታች ያለውን የማጋሪያ (Share) ቁልፍ ይንኩ።", appI2:"“Add to Home Screen” ን ይንኩ፣ ከዚያ Add ን ይንኩ።", appA1:"የአሳሽዎን ምናሌ ይክፈቱ (ከላይ ያለው ⋮)።", appA2:"“Add to Home screen” ወይም “Install app” ን ይንኩ።", tapTrack:"ለመከታተል ይንኩ",
   staffL:"የWIZ ሰራተኞች፦ የትዕዛዝ ዴስክ", tTrack:"መከታተያ", tAcc:"መለያ",
   titleS:["ትዕዛዝዎ ደርሶናል።","እቃዎችዎ ባንኮክ ደርሰዋል።","እቃዎችዎ ታሽገዋል።","እቃዎችዎ አዲስ አበባ ደርሰዋል።","ትዕዛዝዎ ዝግጁ ነው።"],
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ እቃዎች፦ ${t.off}% ቅናሽ`).join(" · ") + (w?` · ሱቆችና ነጋዴዎች ${w}+ እቃ ሲያዙ ለጅምላ ዋጋ @WIZ_MARKET ያናግሩ።`:"")
@@ -594,6 +594,32 @@ function route(){
   if (code) track(code);
 }
 addEventListener("hashchange", route);
+
+// WIZ as a phone app. The browser reads manifest.json (name and icon) and sw.js (opens fast, works with weak internet).
+// sw.js runs only on the real https site; anywhere else this quietly does nothing.
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+}
+// The "Add WIZ to your phone" card in Account: a button on Android/Chrome, steps on iPhone, hidden inside the app itself.
+let installAsk = null;
+function drawAppCard(){
+  const card = $("#appcard"); if (!card) return;
+  const inApp = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  const ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  card.classList.toggle("hide", inApp);
+  $("#appbtn").classList.toggle("hide", !installAsk);
+  $("#appios").classList.toggle("hide", !!installAsk || !ios);
+  $("#appand").classList.toggle("hide", !!installAsk || ios);
+}
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installAsk = e; drawAppCard(); });
+addEventListener("appinstalled", () => { installAsk = null; const c = $("#appcard"); if (c) c.classList.add("hide"); });
+$("#appbtn").addEventListener("click", async () => {
+  if (!installAsk) return;
+  const ask = installAsk; installAsk = null;
+  ask.prompt(); try { await ask.userChoice; } catch(e) {}
+  drawAppCard();
+});
+drawAppCard();
 $("#cchips").addEventListener("click", e => { const b = e.target.closest("button[data-c]"); if (b) { catSel = b.dataset.c; brandSel = ""; renderCat(); } });
 $("#bchips").addEventListener("click", e => { const b = e.target.closest("button[data-b]"); if (b) { brandSel = b.dataset.b; renderCat(); } });
 $("#q").addEventListener("input", () => { query = $("#q").value; renderCat(); });

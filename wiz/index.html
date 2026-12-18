@@ -12,7 +12,11 @@
 <meta name="theme-color" content="#f7f7f2">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WIZ">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261217h">
@@ -186,6 +190,14 @@
   <div class="bar2"><a class="back" href="#shop" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><b data-t="accT">Account</b><span></span></div>
   <div id="accbox"></div>
   <section class="card"><h2 data-t="myT">Your orders</h2><p class="small" id="accwhy"></p><div id="accl"></div></section>
+  <!-- WIZ as a phone app: how to add it to the home screen. Hidden once WIZ is opened from the home screen. -->
+  <section class="card hide" id="appcard">
+    <h2 data-t="appT">Add WIZ to your phone</h2>
+    <p class="small" data-t="appD">Keep WIZ as an app icon on your home screen. It opens full screen like an app, with nothing to download from an app store.</p>
+    <button type="button" class="p go hide" id="appbtn" data-t="appB">Add to home screen</button>
+    <ol class="appsteps hide" id="appios"><li data-t="appI1">In Safari, tap the Share button at the bottom of the screen.</li><li data-t="appI2">Tap “Add to Home Screen”, then tap Add.</li></ol>
+    <ol class="appsteps hide" id="appand"><li data-t="appA1">Open your browser menu (⋮ at the top).</li><li data-t="appA2">Tap “Add to Home screen” or “Install app”.</li></ol>
+  </section>
   <!-- Seller side, kept apart from shopping: the Seller Centre, and a small link to the staff Order Desk -->
   <h2 class="sellh" data-t="sellH">Selling on WIZ</h2>
   <a class="acco sell" href="seller.html"><span class="ici"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg></span><span><b data-t="sellT2">Seller Centre</b><span class="small" data-t="sellL2">Sell on WIZ: apply, add your items with your birr price, and see your orders. We check every shop and item first.</span></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>
