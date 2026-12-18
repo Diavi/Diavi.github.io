@@ -134,3 +134,40 @@ grant execute on function public.place_order(jsonb) to anon, authenticated;
 
 -- 7. Orders now come in only through place_order, never straight from the browser.
 drop policy if exists orders_insert on public.orders;
+
+-- 8. Sellers see only their own part of each order, and say when it is ready.
+--    "ready" holds, for each shop in the order, the time that shop marked its items ready: {"<seller id>": "<time>"}.
+--    Staff see it on the desk (they can already read orders). Sellers never read the orders table itself.
+alter table public.orders add column if not exists ready jsonb not null default '{}';
+
+-- The seller's orders: only the lines their shop sells. No buyer name, phone or city, and no other shop's items.
+create or replace function public.seller_orders() returns setof jsonb
+language sql stable security definer set search_path = '' as $function$
+  select jsonb_build_object('code', o.code, 'created_at', o.created_at, 'kind', o.kind, 'paid', o.deposit_paid, 'step', o.step,
+    'ready_at', o.ready->>(a.seller_id::text),
+    'lines', (select jsonb_agg(jsonb_build_object('pid', it->'pid', 'name', it->>'name', 'color', it->>'color', 'fit', it->>'fit',
+                'qty', it->'qty', 'price', it->'price', 'days', it->'days'))
+              from jsonb_array_elements(o.items) it where it->>'seller_id' = a.seller_id::text))
+  from public.orders o join public.seller_accounts a on a.owner = (select auth.uid())
+  where o.items @> jsonb_build_array(jsonb_build_object('seller_id', a.seller_id::text))
+  order by o.created_at desc limit 200;
+$function$;
+revoke all on function public.seller_orders() from public;
+grant execute on function public.seller_orders() to authenticated;
+
+-- A seller marks their part of a paid order as ready. Only for an order that has their items and that staff marked paid.
+create or replace function public.seller_mark_ready(p_code text) returns timestamptz
+language plpgsql security definer set search_path = '' as $function$
+declare v_sid uuid; v_now timestamptz := now();
+begin
+  select a.seller_id into v_sid from public.seller_accounts a where a.owner = (select auth.uid());
+  if v_sid is null then raise exception 'Please sign in to your Seller Centre'; end if;
+  update public.orders o set ready = o.ready || jsonb_build_object(v_sid::text, v_now), updated_at = v_now
+    where o.code = upper(trim(coalesce(p_code, ''))) and o.deposit_paid
+      and o.items @> jsonb_build_array(jsonb_build_object('seller_id', v_sid::text))
+      and not o.ready ? v_sid::text;
+  if not found then raise exception 'This order is not paid yet, or it is already marked ready'; end if;
+  return v_now;
+end $function$;
+revoke all on function public.seller_mark_ready(text) from public;
+grant execute on function public.seller_mark_ready(text) to authenticated;

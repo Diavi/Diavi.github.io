@@ -667,6 +667,12 @@ button.lnk{background:none;border:0;padding:10px 0;min-height:44px;color:var(--i
 .sci{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .card>.go+.sci,.card>.sci:first-child{border-top:0}
 .sci img,.sci-ph{width:64px;height:64px;object-fit:cover;border-radius:12px;background:var(--line);display:block}
+/* A seller's order on the Seller Centre: code, date, state, their lines, then Mark ready */
+.sco{padding:14px 0;border-top:1px solid var(--line)}
+.sco:first-of-type{border-top:0}
+.sco-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.sco-l{margin:8px 0 6px;padding-left:18px}
+.sco-l li{margin:2px 0;overflow-wrap:anywhere}
 .sci b{display:block;font-size:15px;line-height:1.3}
 .sci .tag{margin-left:4px}
 .sci .acts{margin-top:8px}

@@ -50,7 +50,7 @@ let api;
 if (C.SUPABASE_URL && !LIVE) {
   // Settings are filled in but the database library didn't load (bad connection). Never fall back to demo here.
   const fail = async () => { throw new Error("Connection problem. Please try again."); };
-  api = {live:true, sendPayRef:fail, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail, submitReview:fail, reviews:async()=>[], allReviews:fail, updateReview:fail, deleteReview:fail, fetchProducts:async()=>null, isStaff:async()=>false, account:async()=>null, onAccount(){}, signUp:fail, signIn:fail, signOut:fail, resetPassword:fail, setPassword:fail, profile:async()=>null, saveProfile:fail, myOrders:async()=>[], sellerMe:fail, uploadSellerDoc:fail, sellerApply:fail, sellerProducts:fail, uploadSellerImg:fail, sellerSaveProduct:fail, sellerSetActive:fail, sellerApps:fail, docUrl:async()=>"", setSellerStatus:fail, waitingProducts:fail, reviewProduct:fail, allProducts:fail, saveProduct:fail, uploadProductImg:fail, sellers:fail, addStore:fail, productRatings:async()=>[], productReviews:async()=>[], orderProducts:fail, submitProductReview:fail, allProductReviews:fail, updateProductReview:fail, deleteProductReview:fail};
+  api = {live:true, sendPayRef:fail, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail, submitReview:fail, reviews:async()=>[], allReviews:fail, updateReview:fail, deleteReview:fail, fetchProducts:async()=>null, isStaff:async()=>false, account:async()=>null, onAccount(){}, signUp:fail, signIn:fail, signOut:fail, resetPassword:fail, setPassword:fail, profile:async()=>null, saveProfile:fail, myOrders:async()=>[], sellerMe:fail, uploadSellerDoc:fail, sellerApply:fail, sellerProducts:fail, uploadSellerImg:fail, sellerSaveProduct:fail, sellerSetActive:fail, sellerOrders:fail, sellerMarkReady:fail, sellerApps:fail, docUrl:async()=>"", setSellerStatus:fail, waitingProducts:fail, reviewProduct:fail, allProducts:fail, saveProduct:fail, uploadProductImg:fail, sellers:fail, addStore:fail, productRatings:async()=>[], productReviews:async()=>[], orderProducts:fail, submitProductReview:fail, allProductReviews:fail, updateProductReview:fail, deleteProductReview:fail};
 } else if (LIVE) {
   const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
   const pub = p => sb.storage.from("photos").getPublicUrl(p).data.publicUrl;
@@ -182,6 +182,9 @@ if (C.SUPABASE_URL && !LIVE) {
     },
     async sellerSaveProduct(p){ return ok(await sb.rpc("seller_save_product", {p})); },
     async sellerSetActive(id, on){ ok(await sb.rpc("seller_set_active", {p_id: id, p_active: !!on})); },
+    // The seller's own orders: only their shop's lines, never the buyer's name or phone.
+    async sellerOrders(){ return ok(await sb.rpc("seller_orders")) || []; },
+    async sellerMarkReady(code){ return ok(await sb.rpc("seller_mark_ready", {p_code: code})); },
 
     // DESK: staff check new sellers and new seller items.
     async sellerApps(){ return ok(await sb.from("sellers").select("id,name,slug,status,about,city,created_at,seller_accounts(phone,sells,doc_path,staff_note)").eq("kind", "shop").order("created_at", {ascending: false})); },
@@ -382,6 +385,18 @@ if (C.SUPABASE_URL && !LIVE) {
       st.products.push({...row, id, seller_id:s.id, market:"et", shop:"WIZ seller", brand:"", link:"", soldout:[], photos:false, active:true, sort:1000}); save(); return id;
     },
     async sellerSetActive(id, on){ const s = myShop(); const x = s && (st.products || []).find(v => v.id === id && v.seller_id === s.id); if (!x) throw new Error("Item not found"); x.active = !!on; save(); },
+    // Same rules as the database: only this shop's lines, no buyer details, ready only once the desk marked it paid.
+    async sellerOrders(){
+      const s = myShop(); if (!s) return [];
+      return st.orders.filter(o => (o.items || []).some(i => i.seller_id === s.id)).map(o => ({code:o.code, created_at:o.created_at, kind:o.kind || "personal", paid:!!o.deposit_paid, step:o.step, ready_at:(o.ready || {})[s.id] || null,
+        lines:o.items.filter(i => i.seller_id === s.id).map(i => ({pid:i.pid, name:i.name, color:i.color, fit:i.fit, qty:i.qty, price:i.price, days:i.days}))})).reverse();
+    },
+    async sellerMarkReady(code){
+      const s = myShop(); if (!s) throw new Error("Please sign in to your Seller Centre");
+      const o = st.orders.find(x => x.code === String(code || "").trim().toUpperCase() && x.deposit_paid && (x.items || []).some(i => i.seller_id === s.id) && !(x.ready || {})[s.id]);
+      if (!o) throw new Error("This order is not paid yet, or it is already marked ready");
+      const now = new Date().toISOString(); o.ready = {...(o.ready || {}), [s.id]: now}; o.updated_at = now; save(); return now;
+    },
     async sellerApps(){ return (await api.sellers()).filter(s => s.kind === "shop").map(s => ({id:s.id, name:s.name, slug:s.slug, status:s.status, about:s.about || "", city:s.city || "", created_at:s.created_at, seller_accounts:{phone:s.phone, sells:s.sells, doc_path:s.doc_path, staff_note:s.staff_note || ""}})).reverse(); },
     async docUrl(path){ return path || ""; },
     async setSellerStatus(id, status, note){ const s = (st.sellers || []).find(x => x.id === id); if (s) { s.status = status; s.staff_note = String(note || "").slice(0, 300); save(); } },

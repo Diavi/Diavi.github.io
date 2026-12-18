@@ -15,9 +15,10 @@ const L = (en, am) => lang === "am" ? am : en;
 let acct = null;     // the signed-in account, or null
 let shop = null;     // this account's shop (from seller_me), or null if they haven't applied
 let items = [];      // this shop's items
+let orders = [];     // this shop's part of each order (no buyer name or phone)
 let authMode = "in"; // in | up | forgot | newpw
 let applying = false;// true while a pending or rejected shop edits its application
-let tab = "items";   // items | details (for an approved shop)
+let tab = "items";   // items | orders | details (for an approved shop)
 let edit = null;     // the item being added ({}) or changed, or null
 let docPath = "";    // the shop photo just uploaded
 let imgUrl = "";     // the item photo just uploaded
@@ -47,6 +48,8 @@ const ERR = {
   "Please check the colours and sizes": ["Please check the colours and sizes (up to 20 each, short names).", "ቀለሞቹን እና መጠኖቹን ያረጋግጡ።"],
   "You have the most items allowed for now": ["Your shop has the most items allowed for now (300).", "ሱቅዎ ለጊዜው የሚፈቀደውን ያህል እቃ (300) ይዟል።"],
   "Item not found": ["We couldn't find that item. Please reload the page.", "እቃው አልተገኘም። ገጹን እንደገና ይክፈቱ።"],
+  "This order is not paid yet, or it is already marked ready": ["This order isn't paid yet, or it's already marked ready. Please reload the page.", "ይህ ትዕዛዝ ገና አልተከፈለም፣ ወይም ዝግጁ ተብሏል። ገጹን እንደገና ይክፈቱ።"],
+  "Please sign in to your Seller Centre": ["Please sign in to your Seller Centre.", "ወደ ሻጭ ማዕከልዎ ይግቡ።"],
   "Could not read photo": ["We couldn't read that photo. Please try another one.", "ፎቶውን ማንበብ አልተቻለም። ሌላ ይሞክሩ።"]
 };
 const errText = e => {
@@ -168,8 +171,8 @@ function myShop(){
       <span class="tag${paused ? " soft" : ""}">${esc(paused ? L("Paused", "ቆሟል") : L("Open", "ክፍት"))}</span></div></div>
     ${paused ? `<p>${esc(L("Your shop is paused, so buyers can't see it right now.", "ሱቅዎ ቆሟል፤ ገዢዎች አሁን ሊያዩት አይችሉም።"))}${s.staff_note ? " " + esc(s.staff_note) : ""}</p>` : `<a class="btn" href="./#store/${esc(s.slug)}">${esc(L("See your shop", "ሱቅዎን ይመልከቱ"))}</a>`}
   </section>
-  <div class="sttabs" role="tablist"><button type="button" role="tab" data-tab="items" aria-selected="${tab === "items"}">${esc(L("Items", "እቃዎች"))} ${items.length}</button><button type="button" role="tab" data-tab="details" aria-selected="${tab === "details"}">${esc(L("Shop details", "የሱቅ መረጃ"))}</button></div>
-  ${tab === "details" ? details() : edit ? itemForm() : itemList(paused)}`;
+  <div class="sttabs" role="tablist"><button type="button" role="tab" data-tab="items" aria-selected="${tab === "items"}">${esc(L("Items", "እቃዎች"))} ${items.length}</button><button type="button" role="tab" data-tab="orders" aria-selected="${tab === "orders"}">${esc(L("Orders", "ትዕዛዞች"))} ${orders.length}</button><button type="button" role="tab" data-tab="details" aria-selected="${tab === "details"}">${esc(L("Shop details", "የሱቅ መረጃ"))}</button></div>
+  ${tab === "details" ? details() : tab === "orders" ? orderList() : edit ? itemForm() : itemList(paused)}`;
 }
 function itemList(paused){
   const rows = items.map(p => { const [k, txt] = STATE(p);
@@ -219,6 +222,28 @@ function itemForm(){
     </form>
   </section>`;
 }
+// The shop's orders: only its own items in each order. The buyer's name and phone stay with WIZ,
+// because WIZ collects the items and delivers them. WIZ staff mark an order paid on the desk;
+// after that the shop packs its items and presses "Mark ready" so WIZ knows to collect them.
+const when = d => new Date(d).toLocaleDateString(lang === "am" ? "am-ET" : "en-GB", {day: "numeric", month: "short"});
+function orderList(){
+  const last = (W.STEPS || []).length - 1;
+  const rows = orders.map(o => {
+    const lines = o.lines || [], total = lines.reduce((n, l) => n + (+l.price || 0) * (+l.qty || 1), 0);
+    const delivered = last > 0 && o.step === last;
+    const [k, txt] = delivered ? ["", L("Delivered to the buyer", "ለገዢው ደርሷል")] : o.paid ? ["", L("Paid", "ተከፍሏል")] : ["sc-wait", L("Waiting for payment", "ክፍያ በመጠበቅ ላይ")];
+    const act = delivered ? "" : o.ready_at ? `<p class="small sc-ok">${esc(L("You marked it ready", "ዝግጁ ብለዋል"))} ✓ ${esc(when(o.ready_at))}. ${esc(L("WIZ will collect it.", "WIZ ይወስደዋል።"))}</p>`
+      : o.paid ? `<div class="acts"><button type="button" class="p go" data-ready="${esc(o.code)}">${esc(L("Mark ready", "ዝግጁ ነው በል"))}</button></div><p class="small">${esc(L("Press this when the items are packed and ready for WIZ to collect.", "እቃዎቹ ታሽገው WIZ ሊወስዳቸው ሲዘጋጁ ይህን ይጫኑ።"))}</p>`
+      : `<p class="small">${esc(L("Please wait: WIZ tells you here once the buyer has paid. Don't pack it before then.", "እባክዎ ይጠብቁ፦ ገዢው ሲከፍል WIZ እዚህ ያሳውቅዎታል። ከዚያ በፊት አያሽጉት።"))}</p>`;
+    return `<div class="sco"><div class="sco-h"><b>${esc(o.code)}</b> <span class="small">${esc(when(o.created_at))}${o.kind === "wholesale" ? ` · ${esc(L("wholesale", "ጅምላ"))}` : ""}</span> <span class="tag ${k}">${esc(txt)}</span></div>
+      <ul class="sco-l">${lines.map(l => `<li>${esc(l.name || L("Item", "እቃ"))}${[l.color, l.fit].filter(Boolean).length ? ` <span class="small">(${esc([l.color, l.fit].filter(Boolean).join(", "))})</span>` : ""} × ${esc(+l.qty || 1)} · <b>${fmt((+l.price || 0) * (+l.qty || 1))} ${esc(L("birr", "ብር"))}</b></li>`).join("")}</ul>
+      <p class="small">${esc(L("Your items in this order:", "በዚህ ትዕዛዝ ያሉ የእርስዎ እቃዎች፦"))} <b>${fmt(total)} ${esc(L("birr", "ብር"))}</b></p>
+      ${act}</div>`; }).join("");
+  return `<section class="card">${okMsg()}
+    <p class="small">${esc(L("You see only your own items in each order. WIZ keeps the buyer's details and delivers to them.", "በእያንዳንዱ ትዕዛዝ የራስዎን እቃዎች ብቻ ያያሉ። የገዢውን መረጃ WIZ ይይዛል፣ ያደርስላቸዋልም።"))}</p>
+    ${rows || `<p class="small">${esc(L("No orders yet. When a buyer orders your items, they show here.", "ገና ትዕዛዝ የለም። ገዢ እቃዎችዎን ሲያዝ እዚህ ይታያል።"))}</p>`}
+  </section>`;
+}
 function details(){
   const s = shop;
   return `<section class="card acc">${okMsg()}
@@ -237,11 +262,12 @@ function details(){
 
 async function load(){
   try { acct = await W.account(); } catch(e) { acct = null; }
-  shop = null; items = [];
+  shop = null; items = []; orders = [];
   if (acct) {
     try { shop = await W.sellerMe(); } catch(e) { console.error(e); note = errText(e); }
     if (shop && (shop.status === "approved" || shop.status === "paused")) {
       try { items = await W.sellerProducts(); } catch(e) { console.error(e); note = errText(e); }
+      try { orders = await W.sellerOrders(); } catch(e) { console.error(e); note = errText(e); }
     }
   }
   draw();
@@ -258,6 +284,9 @@ $("#sc").addEventListener("click", async e => {
   if (ed) { edit = ed.dataset.edit === "new" ? {} : items.find(p => String(p.id) === ed.dataset.edit) || {}; imgUrl = ""; draw(); window.scrollTo(0, 0); return; }
   const sh = t.closest("[data-show]");
   if (sh) { sh.disabled = true; try { await W.sellerSetActive(+sh.dataset.show, sh.dataset.on === "1"); items = await W.sellerProducts(); draw(); } catch(x) { sh.disabled = false; note = errText(x); draw(); } return; }
+  const rd = t.closest("[data-ready]");
+  if (rd) { rd.disabled = true; try { await W.sellerMarkReady(rd.dataset.ready); note = L("Marked ready ✓ WIZ will collect it.", "ዝግጁ ተብሏል ✓ WIZ ይወስደዋል።"); }
+    catch(x) { note = errText(x); } try { orders = await W.sellerOrders(); } catch(x) {} draw(); return; }
   const d = t.closest("[data-do]"); if (!d) return;
   if (d.dataset.do === "out") { await W.signOut(); acct = null; shop = null; authMode = "in"; applying = false; edit = null; load(); }
   if (d.dataset.do === "apply") { applying = true; docPath = ""; draw(); }
