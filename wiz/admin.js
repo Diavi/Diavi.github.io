@@ -105,7 +105,7 @@ function card(o){
   <ol style="margin:0 0 16px;padding-left:22px">${(o.items||[]).map(it => orderItem(o, m, it)).join("")}</ol>
   <div class="row">
     <div><label>Final price (birr)</label><input data-f="final_price" type="number" inputmode="numeric" value="${esc(o.final_price ?? "")}" placeholder="${esc(o.estimate)}"></div>
-    <div><label>Note the buyer sees</label><input data-f="note" value="${esc(o.note||"")}" placeholder="e.g. Flying on Tuesday's bag"></div>
+    <div><label>Note the buyer sees</label><input data-f="note" value="${esc(o.note||"")}" placeholder="e.g. Ships on Tuesday"></div>
   </div>
   ${o.final_price == null && !o.deposit_paid ? `<p class="small" style="margin:-4px 0 12px">Save a final price after you confirm it with the buyer. Only then can the buyer send their payment number on Track.</p>` : ""}
   ${o.pay_ref ? `<div class="kv"><div><span>Transaction no.</span><b style="overflow-wrap:anywhere">${esc(o.pay_ref)}</b></div></div>` : ""}
@@ -123,7 +123,7 @@ function card(o){
 }
 
 function upd(o){
-  // orders from shops in Ethiopia use the step names without the flight
+  // orders from shops in Ethiopia use the step names without shipping from abroad
   const st = W.stepsFor(o.market)[o.step], link = `${SITE}#${o.code}`;
   return `WIZ ${o.code}: ${st.en[0]}. ${st.en[1]}.${o.final_price ? ` Price: ${fmt(o.final_price)} birr.` : ""}${o.note ? ` ${o.note}` : ""}\n` +
          `WIZ ${o.code}፦ ${st.am[0]}። ${st.am[1]}።${o.final_price ? ` ዋጋ፦ ${fmt(o.final_price)} ብር።` : ""}\n` +

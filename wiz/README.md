@@ -17,8 +17,8 @@ Live shop: https://diavi.github.io/wiz/ . Order desk (staff only): https://diavi
 Change the number after ?v= in index.html, admin.html, seller.html and terms.html (for example v=20261217c), so phones load the new files.
 
 ## Before launch
-1. Desk > Prices and markets: fill in how buyers pay (and the QR picture), and the next bag date.
-2. config.js: check DELIVERY_DAYS matches how long a bag really takes.
+1. Desk > Prices and markets: fill in how buyers pay (and the QR picture), and the next shipment date.
+2. config.js: check DELIVERY_DAYS matches how long shipping really takes.
 3. Place one test order end to end: order, set the price, mark paid, move through every step with a photo, leave a review, approve it. Then delete it in Supabase > Table Editor.
 4. Check a few product prices against Addis shops, and re-check Shopee prices (many were a 16 to 24 Dec sale).
 5. Have an Amharic speaker read every screen.

@@ -4,7 +4,7 @@ window.WIZ_CONFIG = {
   SUPABASE_URL: "https://bbkzuzbkrxpvgunhigao.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_rZyefYX805FA4r5Ck23CnA_gbUfKN1v",
   TELEGRAM: "WIZ_MARKET",
-  // Days from the bag leaving Bangkok to the item being ready in Addis, shortest and longest, like [7, 10]. [] hides the line.
+  // Days from the shipment leaving Bangkok to the item being ready in Addis, shortest and longest, like [7, 10]. [] hides the line.
   DELIVERY_DAYS: [],
   // Real delivered orders. Put each photo in the wiz/proof folder, then add a line like:
   // {img:"proof/naol-bag.jpg", en:"Naol, Addis: backpack from Shopee", am:"ናኦል፣ አዲስ አበባ፦ ከShopee ቦርሳ"},
@@ -23,7 +23,7 @@ window.WIZ_CONFIG = {
   //   colors, sizes  the choices the buyer picks before checkout (leave out when there is only one)
   //   soldout        sizes the shop had run out of when we checked; shown greyed out
   // Picking rules (Dav, Dec 16): rating 4.7 or more, 100+ sold (50+ only for a new Mall shop), buyer photos in the reviews,
-  // official Mall or top-rated seller, fits Ethiopian taste (modest, popular colours), light and safe for the bag
+  // official Mall or top-rated seller, fits Ethiopian taste (modest, popular colours), light and safe to ship
   // (no batteries, no liquids over 100 ml, no fakes), and a clear margin under Addis shop prices.
   // All checked on Shopee 17 Dec 2026. Many brand prices were part of a 16 to 24 Dec sale, so check the price again before buying.
   PRODUCTS: [

@@ -445,11 +445,11 @@ api.nextTier = (s, n) => (s.bulk || []).filter(t => t.min > n).sort((a,b) => a.m
 api.STEPS = [
   {en:["Ordered","Order and payment confirmed"], am:["ታዟል","ትዕዛዙ እና ክፍያው ተረጋግጧል"]},
   {en:["In Bangkok","Your item reached WIZ in Bangkok"], am:["ባንኮክ ደርሷል","እቃዎ ባንኮክ ውስጥ WIZ ጋር ደርሷል"]},
-  {en:["Packed","Packed for the flight to Addis"], am:["ታሽጓል","ወደ አዲስ አበባ ለሚሄደው በረራ ታሽጓል"]},
-  {en:["In Addis","Landed in Addis Ababa"], am:["አዲስ አበባ ደርሷል","አዲስ አበባ ገብቷል"]},
+  {en:["Packed","Packed and ready to ship to Addis"], am:["ታሽጓል","ወደ አዲስ አበባ ለመላክ ታሽጓል"]},
+  {en:["In Addis","Arrived in Addis Ababa"], am:["አዲስ አበባ ደርሷል","አዲስ አበባ ገብቷል"]},
   {en:["Ready","Ready for pickup or delivery"], am:["ዝግጁ","ለመረከብ ወይም ለማድረስ ዝግጁ"]}
 ];
-// The same 5 steps for an order from shops in Ethiopia: nothing flies, so the middle steps say where the item is instead.
+// The same 5 steps for an order from shops in Ethiopia: nothing is shipped from abroad, so the middle steps say where the item is instead.
 api.STEPS_LOCAL = [
   api.STEPS[0],
   {en:["With the shop","The shop is getting your item ready"], am:["ሱቁ ጋር","ሱቁ እቃዎን እያዘጋጀ ነው"]},

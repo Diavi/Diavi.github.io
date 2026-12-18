@@ -69,7 +69,7 @@ const list = s => String(s || "").split(",").map(x => x.trim()).filter(Boolean);
 const okMsg = () => note ? `<p class="small sc-ok" role="status">${esc(note)}</p>` : "";
 const RULES = () => `<ul class="sc-rules">
   <li>${esc(L("Real items only. No fakes or copies of brands.", "እውነተኛ እቃዎች ብቻ። የተመሰሉ ወይም የተቀዱ የብራንድ እቃዎች አይፈቀዱም።"))}</li>
-  <li>${esc(L("Items fly to Addis in a bag: no batteries or power banks, and no liquids over 100 ml.", "እቃዎች በቦርሳ ይበራሉ፦ ባትሪ ወይም ፓወር ባንክ፣ እና ከ100 ሚሊ በላይ ፈሳሽ አይፈቀድም።"))}</li>
+  <li>${esc(L("No batteries or power banks, and no liquids over 100 ml.", "ባትሪ ወይም ፓወር ባንክ፣ እና ከ100 ሚሊ በላይ ፈሳሽ አይፈቀድም።"))}</li>
   <li>${esc(L("Clear photos of the item itself, and the price you really sell at.", "የእቃውን ግልጽ ፎቶ፣ እና በእውነት የሚሸጡበትን ዋጋ ያስገቡ።"))}</li>
 </ul>`;
 
