@@ -152,7 +152,7 @@ language sql stable security definer set search_path = '' as $function$
   where o.items @> jsonb_build_array(jsonb_build_object('seller_id', a.seller_id::text))
   order by o.created_at desc limit 200;
 $function$;
-revoke all on function public.seller_orders() from public;
+revoke all on function public.seller_orders() from public, anon;
 grant execute on function public.seller_orders() to authenticated;
 
 -- A seller marks their part of a paid order as ready. Only for an order that has their items and that staff marked paid.
@@ -169,5 +169,5 @@ begin
   if not found then raise exception 'This order is not paid yet, or it is already marked ready'; end if;
   return v_now;
 end $function$;
-revoke all on function public.seller_mark_ready(text) from public;
+revoke all on function public.seller_mark_ready(text) from public, anon;
 grant execute on function public.seller_mark_ready(text) to authenticated;
