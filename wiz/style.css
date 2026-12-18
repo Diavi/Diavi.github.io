@@ -23,6 +23,8 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
+/* nothing may make the page wider than the phone, so it can never be dragged sideways into an empty area */
+html{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter","Noto Sans Ethiopic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--acc2)}
 h1,h2,h3{margin:0 0 6px;line-height:1.15}
@@ -69,9 +71,11 @@ footer{padding:24px 0;font-size:12.5px;color:var(--mute)}
 /* the top bar stays on screen while you scroll: see-through with a blur, and a thin line once the page has moved (app.js adds .scrolled).
    The blur sits on ::before, so the bottom tab bar inside it can still stick to the bottom of the screen. */
 .app .top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 12px;padding:12px 0 10px}
-.app .top::before{content:"";position:absolute;inset:0 -100vmax;z-index:-1;background:rgba(247,247,242,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.app .top::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:rgba(247,247,242,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
 .app .top.scrolled::before{border-bottom-color:var(--line)}
 .app .logo{display:flex;align-items:center;gap:10px;font-size:24px;flex:none}
+/* small phones (under 400px wide): a smaller logo and language switch, so the top bar fits */
+@media(max-width:399px){.app .logo{font-size:20px;gap:8px}.app .lsq{width:36px;height:36px;border-radius:12px}.app .top .seg button{padding:4px 9px;font-size:13px}}
 .lsq{width:42px;height:42px;border-radius:14px;background:var(--acc);display:grid;place-items:center;color:var(--onacc)}
 .lsq .ic{width:24px;height:24px}
 .app .pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--pan);font-size:13px;font-weight:700;color:var(--ink)}
@@ -384,6 +388,7 @@ nav.tabs a{font-size:12.5px}
 .app .pb{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:10px}
 .app .ptop{display:flex;flex-direction:column;gap:4px;min-width:0}
 .app .pc .pbadge{align-self:flex-start}
+.app .pc .pmeta>*{overflow-wrap:anywhere}
 .app .pc .pn{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .app .pp{font-size:19px;font-weight:800;line-height:1.2}
 .app .pp small{font-size:13px;font-weight:600}
