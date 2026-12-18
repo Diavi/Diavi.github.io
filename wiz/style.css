@@ -153,6 +153,9 @@ button.go{width:100%;justify-content:space-between;padding:12px 15px;min-height:
 .sbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));width:min(100% - 24px,496px);z-index:6;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 10px 10px 16px;background:var(--navy);color:#fff;border-radius:16px;box-shadow:0 12px 30px -12px #0006}
 .sbar .small{color:var(--nmute)}.sbar b{display:block;font-size:18px}
 .sbar button{min-height:42px}
+/* while the total bar shows, leave room under the last products so the bar never covers them */
+body:has(#sbar:not(.hide)) .app{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+@media(min-width:900px){body:has(#sbar:not(.hide)) .app{padding-bottom:110px}}
 
 /* screen top bar with the back button */
 .bar2{display:flex;align-items:center;gap:12px;margin:0 0 14px}
@@ -221,6 +224,7 @@ button.ghost{width:100%;border-style:dashed;background:transparent;margin-bottom
 .route b{display:block;font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1}
 .route span{font-size:11.5px;color:var(--nmute)}
 .route .r{text-align:right}
+#rfrom,#rto{min-width:0;max-width:38vw}#rfrom span,#rto span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .route .line{position:relative;height:30px}
 .route .line::before{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:var(--navy2)}
 .route .line i{position:absolute;left:0;top:14px;height:2px;background:var(--acc);width:0}
@@ -572,6 +576,11 @@ body.noscroll{overflow:hidden}
 .itbar .itbp b{font-size:18px;font-weight:800;white-space:nowrap}
 .itbar .itbp span{font-size:12.5px;color:var(--mute)}
 .itbar .go{flex:1;margin:0;min-height:48px;justify-content:center}
+/* the round bag button beside "Add to bag": shows once the bag has something, with the number of pieces */
+.itbag{position:relative;flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);color:inherit}
+.itbag .ic{width:22px;height:22px}
+.itbag i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--acc);color:var(--onacc);font:700 11.5px/20px Inter,system-ui,sans-serif;font-style:normal;text-align:center}
+.itbag.hide{display:none}
 #v-item{padding-bottom:150px}
 @media(min-width:900px){.itbar{position:static;transform:none;width:auto;box-shadow:none;border:0;padding:0;background:transparent;margin:8px 0 4px}#v-item{padding-bottom:0}}
 .itst{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:4px}

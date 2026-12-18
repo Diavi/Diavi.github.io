@@ -7,7 +7,7 @@ const T = {
   h1:"ዓለምን ይሸምቱ፣ በብር ይክፈሉ",
   s3:"የእርስዎ መረጃ",
   sgo:"አሁን ይዘዙ", statusL:"የትዕዛዝ ሁኔታ", tcopy:"የመከታተያ ሊንኩን ኮፒ ያድርጉ", task:"በቴሌግራም ይጠይቁ", mineT:"ትዕዛዞችዎ፦", upd:"መጨረሻ የተቀየረው",
-  nextS:["ቀጣይ፦ እቃዎችዎን ገዝተን ባንኮክ ወደሚገኘው WIZ ይመጣሉ።","ቀጣይ፦ አረጋግጠን ለቀጣዩ ሻንጣ እናሽጋቸዋለን።","ቀጣይ፦ እቃዎችዎ ወደ አዲስ አበባ ይበራሉ።","ቀጣይ፦ ለመረከብ ወይም ለማድረስ እናገኝዎታለን።","ትዕዛዝዎ ዝግጁ ነው። ለመረከብ ወይም ለማድረስ @WIZ_MARKET ያናግሩ።"],
+  nextL:["ቀጣይ፦ ሱቁ እቃዎችዎን ያዘጋጃል።","ቀጣይ፦ ሱቁ እቃዎችዎን አሽጎ ለWIZ ያስረክባል።","ቀጣይ፦ WIZ እቃዎችዎን ከሱቁ ይወስዳል።","ቀጣይ፦ ለመረከብ ወይም ለማድረስ እናገኝዎታለን።","ትዕዛዝዎ ዝግጁ ነው። ለመረከብ ወይም ለማድረስ @WIZ_MARKET ያናግሩ።"], rShop:"ሱቅ", rYou:"እርስዎ", nextS:["ቀጣይ፦ እቃዎችዎን ገዝተን ባንኮክ ወደሚገኘው WIZ ይመጣሉ።","ቀጣይ፦ አረጋግጠን ለቀጣዩ ሻንጣ እናሽጋቸዋለን።","ቀጣይ፦ እቃዎችዎ ወደ አዲስ አበባ ይበራሉ።","ቀጣይ፦ ለመረከብ ወይም ለማድረስ እናገኝዎታለን።","ትዕዛዝዎ ዝግጁ ነው። ለመረከብ ወይም ለማድረስ @WIZ_MARKET ያናግሩ።"],
   lQty:"ብዛት",
   sH1a:"ኦሪጅናል ብራንዶችና የታመኑ ሱቆች።", sH1b:"በብር ይክፈሉ።", sLead2:"እያንዳንዱ ሱቅ ዋጋውን በብር ያስቀምጣል። ከመክፈልዎ በፊት ትዕዛዝዎን እናረጋግጥልዎታለን።",
   mMe:"ለራሴ", mMeD:"አንድ ወይም ጥቂት እቃ", mWs:"በጅምላ", wsMinD:n=>`ለመሸጥ ${n} እና ከዚያ በላይ`,
@@ -23,7 +23,7 @@ const T = {
   wsEmpty:"የጥያቄ ዝርዝርዎ ባዶ ነው። ከሱቁ እቃ ይምረጡ።",
   wsUsual2:a=>`በሱቆቹ መደበኛ ዋጋ ${a} ብር ይሆናል። የጅምላ ዋጋዎ ከዚህ ያንሳል።`,
   wsMsg:"የጅምላ ጥያቄ", wsPieces:"እቃ", wsNoteL:"ማስታወሻ",
-  revT:"የገዢዎች አስተያየት", rvAsk:"እቃዎ ደርሷል። እንዴት ነበር?", rvStars:"ኮከቦች", rvBody:"አጭር አስተያየት (አማራጭ)", rvName:"ስምዎ (አማራጭ፣ የመጀመሪያ ስም ብቻ)", rvSend:"አስተያየት ላክ", rvPick:"እባክዎ ኮከብ ይምረጡ።", rvWait:"እናመሰግናለን! አስተያየትዎ ካየነው በኋላ ይታያል።", rvDone:"እናመሰግናለን! አስተያየትዎ በገጹ ላይ ይታያል።", rvEdit:"አስተያየቴን ልቀይር", rvAnon:"የWIZ ገዢ", termsL:"ደንቦችና ግላዊነት", termsL2:"ትዕዛዝ እንዴት እንደሚሰራ", proofT:"የደረሱ እውነተኛ ትዕዛዞች", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ተሽጧል`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ግምገማዎች`, catPhotos:"የገዢዎች ፎቶ አለው", catAddis:"አዲስ አበባ ሱቆች፦ ወደ", cAll:"ሁሉም", cDress:"ቀሚሶች", cSet:"ሙሉ ልብሶች", cSleep:"የመኝታ ልብስ", cBeauty:"ውበት", cBag:"ቦርሳዎች", cShoes:"ጫማዎች", cSport:"የስፖርት ልብስ", cBrands:"ብራንዶች", cBrandAll:"ሁሉም ብራንዶች", storeD:(b,s)=>`የ${b} ይፋዊ ሱቅ በ${s} ላይ። WIZ ከዚህ ሱቅ እቃዎችን መርጦ ወደ አዲስ አበባ ያመጣል። WIZ የ${b} አካል አይደለም።`, storeAll:"ሁሉም ሱቆች", stTabP:"እቃዎች", stTabR:n=>`አስተያየቶች (${n})`, stI:"እቃዎች", stS:s=>`የ${s} ደረጃ`, stW:"የWIZ አስተያየቶች", stNew:"እስካሁን የለም", stRvNone:"ለዚህ ሱቅ እስካሁን የWIZ ገዢዎች አስተያየት የለም። ገዢዎች እቃው ከደረሳቸው በኋላ አስተያየት መስጠት ይችላሉ።", stShopSum:(s,a,n)=>`በ${s} ላይ፦ ${a} ኮከብ ከ${n} ደረጃዎች። እያንዳንዱ የእቃ ገጽ ወደ አስተያየቶቹ ይወስዳል።`, stWizD:"WIZ እነዚህን እቃዎች በታይላንድ ካሉ የታመኑ ሱቆች ይመርጣል።", stQ:"በዚህ ሱቅ ውስጥ ይፈልጉ", itBack:"ተመለስ", itSold:"ሻጭ", arrive:n=>`በ${n} ${n===1 ? "ቀን" : "ቀናት"} ገደማ ይደርሳል`, arriveS:n=>`በ${n} ${n===1 ? "ቀን" : "ቀናት"} ይደርሳል`, itVisit:"ሱቁን ይጎብኙ", itMore:"ከዚህ ሱቅ ተጨማሪ", itNone:"ይህ እቃ አሁን በሱቁ ውስጥ የለም።", itShopRevT:s=>`የ${s} ገዢዎች አስተያየት`, itShopRevD:s=>`እነዚህ WIZ እቃውን ከሚገዛበት ከ${s} የመጡ ናቸው።`, itRead:s=>`አስተያየቶቹን በ${s} ላይ ያንብቡ`, itWiz:"WIZ Market", wizRev:(a,n)=>`${a} · ${n} የWIZ ገዢዎች አስተያየት`, pkrvT:"የWIZ ገዢዎች አስተያየት", pkrvNone:"እስካሁን የWIZ ገዢዎች አስተያየት የለም። ገዢዎች እቃው ከደረሳቸው በኋላ አስተያየት መስጠት ይችላሉ።", tprT:"እያንዳንዱን እቃ ይገምግሙ", tprD:"ኮከቦችዎ ሌሎች ገዢዎችን ይረዳሉ። WIZ ካየው በኋላ በእቃው ላይ ይታያሉ።", tprSend:"ላክ", brandOff:b=>`ይፋዊ የ${b} ሱቅ`, orig:"ኦሪጅናል", brandD:"ከብራንዱ ይፋዊ ሱቅ ብቻ። ኦሪጅናል ነው።", catSeen:"ዋጋ የታየው", catOpen:"በሱቁ ይመልከቱ",
+  revT:"የገዢዎች አስተያየት", rvAsk:"እቃዎ ደርሷል። እንዴት ነበር?", rvStars:"ኮከቦች", rvBody:"አጭር አስተያየት (አማራጭ)", rvName:"ስምዎ (አማራጭ፣ የመጀመሪያ ስም ብቻ)", rvSend:"አስተያየት ላክ", rvPick:"እባክዎ ኮከብ ይምረጡ።", rvWait:"እናመሰግናለን! አስተያየትዎ ካየነው በኋላ ይታያል።", rvDone:"እናመሰግናለን! አስተያየትዎ በገጹ ላይ ይታያል።", rvEdit:"አስተያየቴን ልቀይር", rvAnon:"የWIZ ገዢ", termsL:"ደንቦችና ግላዊነት", termsL2:"ትዕዛዝ እንዴት እንደሚሰራ", proofT:"የደረሱ እውነተኛ ትዕዛዞች", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ተሽጧል`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ግምገማዎች`, catPhotos:"የገዢዎች ፎቶ አለው", catAddis:"አዲስ አበባ ሱቆች፦ ወደ", cAll:"ሁሉም", cDress:"ቀሚሶች", cSet:"ሙሉ ልብሶች", cSleep:"የመኝታ ልብስ", cBeauty:"ውበት", cBag:"ቦርሳዎች", cShoes:"ጫማዎች", cSport:"የስፖርት ልብስ", cBrands:"ብራንዶች", cBrandAll:"ሁሉም ብራንዶች", storeD:(b,s)=>`የ${b} ይፋዊ ሱቅ በ${s} ላይ። WIZ ከዚህ ሱቅ እቃዎችን መርጦ ወደ አዲስ አበባ ያመጣል። WIZ የ${b} አካል አይደለም።`, storeAll:"ሁሉም ሱቆች", stTabP:"እቃዎች", stTabR:n=>`አስተያየቶች (${n})`, stI:"እቃዎች", stS:s=>`የ${s} ደረጃ`, stW:"የWIZ አስተያየቶች", stNew:"እስካሁን የለም", stRvNone:"ለዚህ ሱቅ እስካሁን የWIZ ገዢዎች አስተያየት የለም። ገዢዎች እቃው ከደረሳቸው በኋላ አስተያየት መስጠት ይችላሉ።", stShopSum:(s,a,n)=>`በ${s} ላይ፦ ${a} ኮከብ ከ${n} ደረጃዎች። እያንዳንዱ የእቃ ገጽ ወደ አስተያየቶቹ ይወስዳል።`, stWizD:"WIZ እነዚህን እቃዎች በታይላንድ ካሉ የታመኑ ሱቆች ይመርጣል።", stQ:"በዚህ ሱቅ ውስጥ ይፈልጉ", itBack:"ተመለስ", itSold:"ሻጭ", arrive:n=>`በ${n} ${n===1 ? "ቀን" : "ቀናት"} ገደማ ይደርሳል`, arriveS:n=>`በ${n} ${n===1 ? "ቀን" : "ቀናት"} ይደርሳል`, fromM:m=>`ከ${m}`, bagGo:"ቦርሳዎን ይክፈቱ", itVisit:"ሱቁን ይጎብኙ", itMore:"ከዚህ ሱቅ ተጨማሪ", itNone:"ይህ እቃ አሁን በሱቁ ውስጥ የለም።", itShopRevT:s=>`የ${s} ገዢዎች አስተያየት`, itShopRevD:s=>`እነዚህ WIZ እቃውን ከሚገዛበት ከ${s} የመጡ ናቸው።`, itRead:s=>`አስተያየቶቹን በ${s} ላይ ያንብቡ`, itWiz:"WIZ Market", wizRev:(a,n)=>`${a} · ${n} የWIZ ገዢዎች አስተያየት`, pkrvT:"የWIZ ገዢዎች አስተያየት", pkrvNone:"እስካሁን የWIZ ገዢዎች አስተያየት የለም። ገዢዎች እቃው ከደረሳቸው በኋላ አስተያየት መስጠት ይችላሉ።", tprT:"እያንዳንዱን እቃ ይገምግሙ", tprD:"ኮከቦችዎ ሌሎች ገዢዎችን ይረዳሉ። WIZ ካየው በኋላ በእቃው ላይ ይታያሉ።", tprSend:"ላክ", brandOff:b=>`ይፋዊ የ${b} ሱቅ`, orig:"ኦሪጅናል", brandD:"ከብራንዱ ይፋዊ ሱቅ ብቻ። ኦሪጅናል ነው።", catSeen:"ዋጋ የታየው", catOpen:"በሱቁ ይመልከቱ",
   add:"+ በእጅ አንድ ይጨምሩ", remove:"ያስወግዱ", item:"እቃ",
   tot:"አዲስ አበባ ድረስ", birr:"ብር",
   est2:"እያንዳንዱ ሱቅ ዋጋውን ራሱ ያስቀምጣል። ከመክፈልዎ በፊት WIZ ትዕዛዝዎን ያረጋግጥልዎታል።", sTot:"ጠቅላላ", noItems2:"ቦርሳዎ ባዶ ነው። ከሱቁ እቃ ይምረጡ።", needItem:"ቦርሳዎ ባዶ ነው። መጀመሪያ ከሱቁ እቃ ይጨምሩ።", goneItem:"በቦርሳዎ ያለ አንድ እቃ ከሱቁ ተነስቷል። ያስወግዱትና እንደገና ይሞክሩ።",
@@ -38,7 +38,7 @@ const T = {
   needPhone:"ሙሉ ስልክ ቁጥርዎን ያስገቡ።",
   notFound:"በዚህ ኮድ ትዕዛዝ አልተገኘም። ኮዱን ደግመው ይመልከቱ።", done:"ተጠናቋል", now:"አሁን", next:"ቀጣይ", noPhoto:"ፎቶ በቅርቡ",
   price:"የመጨረሻ ዋጋ", copied:"ኮፒ ተደርጓል።", copyFail:"ጽሑፉን መርጠው ኮፒ ያድርጉ።", sending:"በመላክ ላይ…", fail:"አልተላከም። እንደገና ይሞክሩ።",
-  bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", days:(a,b)=>`ሻንጣው ከተነሳ በኋላ ከ${a} እስከ ${b} ቀናት ውስጥ አዲስ አበባ ይደርሳል።`, whenT:"መቼ ይደርሳል?", payT:"እንዴት እንደሚከፍሉ", payWait:a=>`ግምታዊ ዋጋ፦ ${a} ብር ገደማ። የመጨረሻውን ዋጋ በቴሌግራም እስክናረጋግጥልዎ ድረስ አይክፈሉ።`, payNow:a=>`የሚከፍሉት የመጨረሻ ዋጋ፦ ${a} ብር`, payProof:"ከከፈሉ በኋላ የክፍያውን ስክሪንሾት ከትዕዛዝ ኮድዎ ጋር ለ @WIZ_MARKET ይላኩ።", payNone:"የመክፈያ መንገዱን በቴሌግራም እንልክልዎታለን።", payDone:"ክፍያዎ ደርሶናል። እናመሰግናለን!", refT:"ከፍለዋል? የክፍያውን ቁጥር (Transaction ID) እዚህ ያስገቡ", refPh:"ለምሳሌ ከቴሌብር ወይም ከባንክ መልዕክት የመጣው ቁጥር", refB:"ላክ", refSent:a=>`የክፍያ ቁጥርዎ ${a} ደርሶናል። አረጋግጠን ክፍያዎን እናፀድቃለን።`, refChange:"ቁጥሩን ይቀይሩ", refShort:"እባክዎ ሙሉውን ቁጥር ያስገቡ።", items:"እቃዎች", item1:"እቃ",
+  bag:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ፦ ትዕዛዝ የሚዘጋው", days:(a,b)=>`ሻንጣው ከተነሳ በኋላ ከ${a} እስከ ${b} ቀናት ውስጥ አዲስ አበባ ይደርሳል።`, whenT:"ከውጭ የሚመጡ እቃዎች መቼ ይደርሳሉ?", payT:"እንዴት እንደሚከፍሉ", payWait:a=>`ግምታዊ ዋጋ፦ ${a} ብር ገደማ። የመጨረሻውን ዋጋ በቴሌግራም እስክናረጋግጥልዎ ድረስ አይክፈሉ።`, payNow:a=>`የሚከፍሉት የመጨረሻ ዋጋ፦ ${a} ብር`, payProof:"ከከፈሉ በኋላ የክፍያውን ስክሪንሾት ከትዕዛዝ ኮድዎ ጋር ለ @WIZ_MARKET ይላኩ።", payNone:"የመክፈያ መንገዱን በቴሌግራም እንልክልዎታለን።", payDone:"ክፍያዎ ደርሶናል። እናመሰግናለን!", refT:"ከፍለዋል? የክፍያውን ቁጥር (Transaction ID) እዚህ ያስገቡ", refPh:"ለምሳሌ ከቴሌብር ወይም ከባንክ መልዕክት የመጣው ቁጥር", refB:"ላክ", refSent:a=>`የክፍያ ቁጥርዎ ${a} ደርሶናል። አረጋግጠን ክፍያዎን እናፀድቃለን።`, refChange:"ቁጥሩን ይቀይሩ", refShort:"እባክዎ ሙሉውን ቁጥር ያስገቡ።", items:"እቃዎች", item1:"እቃ",
   hBadge:"እስከ ኢትዮጵያ እናደርሳለን",
   askT:"ጥያቄ አለዎት? በቴሌግራም ያናግሩን",
   phH:"ትዕዛዝዎን ለማረጋገጥ በዚህ ቁጥር እንደውላለን ወይም በቴሌግራም እንጽፍልዎታለን።", less:"ቀንስ", more:"ጨምር",
@@ -48,7 +48,7 @@ const T = {
   trT:"ትዕዛዝ መከታተያ", bagL:"ቀጣዩ ሻንጣ ወደ አዲስ አበባ", arrL:"አዲስ አበባ የደረሰው", bagTbc:"ቀኑ በቅርቡ ይገለጻል", actT:"የትዕዛዙ ሂደት", helpT:"በዚህ ትዕዛዝ ላይ እርዳታ ይፈልጋሉ?",
   accT:"መለያ", sellT2:"የሻጮች ማዕከል", sellL2:"በWIZ ይሽጡ፦ ያመልክቱ፣ እቃዎችዎን በብር ዋጋ ያስገቡ፣ ትዕዛዞችዎን ይመልከቱ። እያንዳንዱን ሱቅና እቃ አስቀድመን እናረጋግጣለን።", myT:"ትዕዛዞችዎ", accNone:"በዚህ ስልክ ላይ እስካሁን ትዕዛዝ የለም።", sellH:"በWIZ መሸጥ", appT:"WIZን በስልክዎ ላይ ያስቀምጡ", appD:"WIZን በስልክዎ መነሻ ገጽ ላይ እንደ መተግበሪያ ምልክት ያስቀምጡ። እንደ መተግበሪያ ሙሉ ገጽ ይከፈታል፤ ከመተግበሪያ መደብር ማውረድ አያስፈልግም።", appB:"በመነሻ ገጽ ላይ አስቀምጥ", appI1:"በSafari ውስጥ ከታች ያለውን የማጋሪያ (Share) ቁልፍ ይንኩ።", appI2:"“Add to Home Screen” ን ይንኩ፣ ከዚያ Add ን ይንኩ።", appA1:"የአሳሽዎን ምናሌ ይክፈቱ (ከላይ ያለው ⋮)።", appA2:"“Add to Home screen” ወይም “Install app” ን ይንኩ።", tapTrack:"ለመከታተል ይንኩ",
   staffL:"የWIZ ሰራተኞች፦ የትዕዛዝ ዴስክ", tTrack:"መከታተያ", tAcc:"መለያ",
-  titleS:["ትዕዛዝዎ ደርሶናል።","እቃዎችዎ ባንኮክ ደርሰዋል።","እቃዎችዎ ታሽገዋል።","እቃዎችዎ አዲስ አበባ ደርሰዋል።","ትዕዛዝዎ ዝግጁ ነው።"],
+  titleL:["ትዕዛዝዎ ደርሶናል።","ሱቁ እቃዎችዎን እያዘጋጀ ነው።","እቃዎችዎ ታሽገዋል።","እቃዎችዎ WIZ ጋር ደርሰዋል።","ትዕዛዝዎ ዝግጁ ነው።"], titleS:["ትዕዛዝዎ ደርሶናል።","እቃዎችዎ ባንኮክ ደርሰዋል።","እቃዎችዎ ታሽገዋል።","እቃዎችዎ አዲስ አበባ ደርሰዋል።","ትዕዛዝዎ ዝግጁ ነው።"],
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ እቃዎች፦ ${t.off}% ቅናሽ`).join(" · ") + (w?` · ሱቆችና ነጋዴዎች ${w}+ እቃ ሲያዙ ለጅምላ ዋጋ @WIZ_MARKET ያናግሩ።`:"")
  },
  en: {
@@ -60,15 +60,15 @@ const T = {
   wsUsual2:a=>`At the shops' normal prices these come to ${a} birr. Your wholesale price will be lower.`,
   wsMsg:"wholesale request", wsPieces:"pieces", wsNoteL:"Note",
   arrL:"Arrived in Addis", bagTbc:"Date coming soon", accNone:"No orders on this phone yet.", tapTrack:"Tap to track",
-  titleS:["We got your order.","Your items are in Bangkok.","Your items are packed.","Your items are in Addis.","Your order is ready."],
+  titleL:["We got your order.","The shop is getting your items ready.","Your items are packed.","WIZ has your items.","Your order is ready."], titleS:["We got your order.","Your items are in Bangkok.","Your items are packed.","Your items are in Addis.","Your order is ready."],
   open:"Open now",
   remove:"Remove", item:"Item", noItems2:"Your bag is empty. Pick items in the shop.", needItem:"Your bag is empty. Add an item from the shop first.", goneItem:"An item in your bag was taken off the shop. Remove it and try again.", less:"Less", more:"More", mineT:"Your orders:", upd:"Last updated",
-  nextS:["Next: we buy your items and they travel to WIZ in Bangkok.","Next: we check them and pack them for the next bag to Addis.","Next: your items fly to Addis Ababa.","Next: we contact you to pick up or deliver.","Your order is ready. Message @WIZ_MARKET to pick it up or get it delivered."], lQty:"Quantity",
-  catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} sold`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} reviews`, catPhotos:"Buyer photos in reviews", catAddis:"In Addis shops: about", cAll:"All", cDress:"Dresses", cSet:"Sets", cSleep:"Sleepwear", cBeauty:"Beauty", cBag:"Bags", cShoes:"Shoes", cSport:"Sportswear", cBrands:"Brands", cBrandAll:"All brands", storeD:(b,s)=>`${b}'s own official store on ${s}. WIZ picks items from it and brings them to Addis. WIZ is not part of ${b}.`, storeAll:"All stores", stTabP:"Products", stTabR:n=>`Reviews (${n})`, stI:"Items", stS:s=>`${s} rating`, stW:"WIZ reviews", stNew:"None yet", stRvNone:"No WIZ buyer reviews for this store yet. Buyers can review an item after it reaches them.", stShopSum:(s,a,n)=>`On ${s}: ${a} stars from ${n} ratings. Each product page links to its reviews there.`, stWizD:"WIZ picks these items from trusted shops in Thailand.", stQ:"Search in this store", itBack:"Back", itSold:"Sold by", arrive:n=>`Arrives in about ${n} ${n===1 ? "day" : "days"}`, arriveS:n=>`${n} ${n===1 ? "day" : "days"} to arrive`, itVisit:"Visit store", itMore:"More from this store", itNone:"This item is no longer in the shop.", itShopRevT:s=>`${s} buyer reviews`, itShopRevD:s=>`These are from ${s}, where WIZ buys this item.`, itRead:s=>`Read the reviews on ${s}`, itWiz:"WIZ Market", wizRev:(a,n)=>`${a} · ${n} WIZ buyer review${n===1?"":"s"}`, pkrvT:"WIZ buyer reviews", pkrvNone:"No WIZ buyer reviews yet. Buyers can review an item after it reaches them.", tprT:"Rate each item", tprD:"Your stars help other buyers. They show on the item after WIZ checks them.", tprSend:"Send", brandOff:b=>`Official ${b} store`, orig:"Original", brandD:"Only from the brand's own official store, so it's original.", catSeen:"Price checked", catOpen:"See it in the shop",
+  nextL:["Next: the shop gets your items ready.","Next: the shop packs your items for WIZ to collect.","Next: WIZ collects your items from the shop.","Next: we contact you to pick up or deliver.","Your order is ready. Message @WIZ_MARKET to pick it up or get it delivered."], rShop:"Shop", rYou:"You", nextS:["Next: we buy your items and they travel to WIZ in Bangkok.","Next: we check them and pack them for the next bag to Addis.","Next: your items fly to Addis Ababa.","Next: we contact you to pick up or deliver.","Your order is ready. Message @WIZ_MARKET to pick it up or get it delivered."], lQty:"Quantity",
+  catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} sold`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} reviews`, catPhotos:"Buyer photos in reviews", catAddis:"In Addis shops: about", cAll:"All", cDress:"Dresses", cSet:"Sets", cSleep:"Sleepwear", cBeauty:"Beauty", cBag:"Bags", cShoes:"Shoes", cSport:"Sportswear", cBrands:"Brands", cBrandAll:"All brands", storeD:(b,s)=>`${b}'s own official store on ${s}. WIZ picks items from it and brings them to Addis. WIZ is not part of ${b}.`, storeAll:"All stores", stTabP:"Products", stTabR:n=>`Reviews (${n})`, stI:"Items", stS:s=>`${s} rating`, stW:"WIZ reviews", stNew:"None yet", stRvNone:"No WIZ buyer reviews for this store yet. Buyers can review an item after it reaches them.", stShopSum:(s,a,n)=>`On ${s}: ${a} stars from ${n} ratings. Each product page links to its reviews there.`, stWizD:"WIZ picks these items from trusted shops in Thailand.", stQ:"Search in this store", itBack:"Back", itSold:"Sold by", arrive:n=>`Arrives in about ${n} ${n===1 ? "day" : "days"}`, arriveS:n=>`${n} ${n===1 ? "day" : "days"} to arrive`, fromM:m=>`from ${m}`, bagGo:"Open your bag", itVisit:"Visit store", itMore:"More from this store", itNone:"This item is no longer in the shop.", itShopRevT:s=>`${s} buyer reviews`, itShopRevD:s=>`These are from ${s}, where WIZ buys this item.`, itRead:s=>`Read the reviews on ${s}`, itWiz:"WIZ Market", wizRev:(a,n)=>`${a} · ${n} WIZ buyer review${n===1?"":"s"}`, pkrvT:"WIZ buyer reviews", pkrvNone:"No WIZ buyer reviews yet. Buyers can review an item after it reaches them.", tprT:"Rate each item", tprD:"Your stars help other buyers. They show on the item after WIZ checks them.", tprSend:"Send", brandOff:b=>`Official ${b} store`, orig:"Original", brandD:"Only from the brand's own official store, so it's original.", catSeen:"Price checked", catOpen:"See it in the shop",
   needPhone:"Add your full phone number.",
   notFound:"No order found with that code. Check it and try again.", done:"Done", now:"Now", next:"Next", noPhoto:"Photo coming",
   price:"Final price", copied:"Copied.", copyFail:"Select the text and copy it.", sending:"Sending…", fail:"Not sent. Please try again.",
-  bag:"Next bag to Addis: orders close", days:(a,b)=>`It reaches Addis about ${a} to ${b} days after the bag leaves.`, whenT:"When will it arrive?", payT:"How to pay", payWait:a=>`Estimate: about ${a} birr. Please wait until we confirm the final price on Telegram before you pay.`, payNow:a=>`Final price to pay: ${a} birr`, payProof:"After you pay, send a screenshot of the payment with your order code to @WIZ_MARKET.", payNone:"We'll send you how to pay on Telegram.", rvAsk:"Your order arrived. How was it?", rvStars:"stars", rvBody:"A short review (optional)", rvName:"Your name (optional, first name only)", rvSend:"Send review", rvPick:"Please pick the stars.", rvWait:"Thank you! Your review shows after we check it.", rvDone:"Thank you! Your review is on the site.", rvEdit:"Change my review", rvAnon:"WIZ buyer", payDone:"We received your payment. Thank you!", refT:"Paid? Type the transaction number here", refPh:"The number in your telebirr or bank message", refB:"Send", refSent:a=>`We got your transaction number ${a}. We'll check it and confirm your payment.`, refChange:"Change number", refShort:"Please type the full number.", items:"items", item1:"item",
+  bag:"Next bag to Addis: orders close", days:(a,b)=>`It reaches Addis about ${a} to ${b} days after the bag leaves.`, whenT:"When do items from abroad arrive?", payT:"How to pay", payWait:a=>`Estimate: about ${a} birr. Please wait until we confirm the final price on Telegram before you pay.`, payNow:a=>`Final price to pay: ${a} birr`, payProof:"After you pay, send a screenshot of the payment with your order code to @WIZ_MARKET.", payNone:"We'll send you how to pay on Telegram.", rvAsk:"Your order arrived. How was it?", rvStars:"stars", rvBody:"A short review (optional)", rvName:"Your name (optional, first name only)", rvSend:"Send review", rvPick:"Please pick the stars.", rvWait:"Thank you! Your review shows after we check it.", rvDone:"Thank you! Your review is on the site.", rvEdit:"Change my review", rvAnon:"WIZ buyer", payDone:"We received your payment. Thank you!", refT:"Paid? Type the transaction number here", refPh:"The number in your telebirr or bank message", refB:"Send", refSent:a=>`We got your transaction number ${a}. We'll check it and confirm your payment.`, refChange:"Change number", refShort:"Please type the full number.", items:"items", item1:"item",
   bulk:(tiers,w)=>tiers.map(t=>`${t.min}+ items: ${t.off}% off`).join(" · ") + (w?` · Shops and resellers ordering ${w}+ items: message @WIZ_MARKET for wholesale prices.`:"")}
 };
 // Short names for shops in old orders and reviews ("Shopee Mall" shows as Shopee).
@@ -181,7 +181,7 @@ function renderCat(){
       ${p.brand ? badge() : ""}
       <a class="pn" href="#item/${esc(p.id)}">${esc(L(p.en||"", p.am||p.en||""))}</a>
       <div class="pprow">${price}${ws ? "" : `<button type="button" class="p pqa" data-p="${i}" aria-label="${esc(t("catBtn2"))}"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>`}</div>
-      <div class="pmeta">${rate}${+p.days > 0 ? `<span class="pdy"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>${esc(t("arriveS")(+p.days))}</span>` : ""}<span class="pst">${esc(seller)}</span></div>
+      <div class="pmeta">${rate}${+p.days > 0 ? `<span class="pdy"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>${esc(t("arriveS")(+p.days) + fromTxt(p, " · "))}</span>` : ""}<span class="pst">${esc(seller)}</span></div>
       ${ws ? `<button type="button" class="${added ? "ghost" : "p"} pwb" data-p="${i}"${added ? ` data-in="1"` : ""}>${esc(t(added ? "wsIn" : "wsBtn"))}</button>` : ""}
     </div></article>`;
   }).join("");
@@ -252,7 +252,14 @@ $("#sthead").addEventListener("click", e => { const b = e.target.closest("[data-
 let itemSel = null, itemRv = [], itemRvFor = null, itemFrom = "", lastHash = "";
 const findItem = id => prods().find(p => String(p.id) === String(id));
 // How long the item takes to reach the buyer, as its seller set it. Items without a number show nothing.
-function dayLine(p){ return +p.days > 0 ? `<span class="pdy"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>${esc(t("arrive")(+p.days))}</span>` : ""; }
+function dayLine(p){ return +p.days > 0 ? `<span class="pdy"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>${esc(t("arrive")(+p.days) + fromTxt(p, lang === "am" ? "፣ " : ", "))}</span>` : ""; }
+// Items that come from abroad (WIZ's own Thai items): " · from Thailand". Items from shops in Ethiopia (market "et"): nothing.
+const abroad = m => (m || "th") !== "et";
+function fromTxt(p, sep){
+  if (!abroad(p.market)) return "";
+  const m = ((S && S.markets) || []).find(x => x.id === (p.market || "th"));
+  return m ? sep + t("fromM")(L(m.name, m.am || m.name)) : "";
+}
 function renderItem(){
   const p = findItem(itemSel), box = $("#itbox");
   if (!p) { box.innerHTML = `<div class="bar2"><a class="back" href="#shop" aria-label="${esc(t("itBack"))}"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><b></b><span></span></div><p class="empty">${esc(t("itNone"))}</p>`; return; }
@@ -276,8 +283,8 @@ function renderItem(){
       ${p.photos ? `<span class="pph"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("catPhotos"))}</span>` : ""}
       ${seen ? `<span class="pck">${esc(t("catSeen"))} ${esc(seen)}</span>` : ""}
       <!-- the buy bar: on phones it stays at the bottom of the screen while you scroll; on computers it sits here -->
-      <div class="itbar"><div class="itbp"><b>${ws ? esc(t("wsEach")(fmt(birrOne(p)))) : `${fmt(birrOne(p))} <small>${esc(t("birr"))}</small>`}</b>${+p.days > 0 ? `<span>${esc(t("arriveS")(+p.days))}</span>` : ""}</div>
-      <button type="button" class="${added ? "ghost" : "p"} go" id="itadd">${esc(t(ws ? (added ? "wsIn" : "wsBtn") : "catBtn2"))}</button></div>
+      <div class="itbar"><div class="itbp"><b>${ws ? esc(t("wsEach")(fmt(birrOne(p)))) : `${fmt(birrOne(p))} <small>${esc(t("birr"))}</small>`}</b>${+p.days > 0 ? `<span>${esc(t("arriveS")(+p.days) + fromTxt(p, " · "))}</span>` : ""}</div>
+      <button type="button" class="${added ? "ghost" : "p"} go" id="itadd">${esc(t(ws ? (added ? "wsIn" : "wsBtn") : "catBtn2"))}</button>${ws ? "" : `<a class="itbag hide" id="itbag" href="#estimate" aria-label="${esc(t("bagGo"))}"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><i id="itbagn"></i></a>`}</div>
       <a class="itst" href="#store/${esc(encodeURIComponent(p.storeSlug || "wiz"))}">
         <span class="small">${esc(t("itSold"))}</span>
         ${storeCard(p, prods().filter(x => x.storeSlug === p.storeSlug), true)}
@@ -294,6 +301,7 @@ function renderItem(){
   </section>
   ${mine.length ? `<section class="itmore"><h2>${esc(t("itMore"))}</h2><div class="rrow">${mine.slice(0, 10).map(x => `<a class="rc" href="#item/${esc(x.id)}"><img src="${esc(x.img || "")}" alt="" loading="lazy" width="140" height="140"><span class="pn">${esc(L(x.en || "", x.am || x.en || ""))}</span><b>${fmt(birrOne(x))} ${esc(t("birr"))}</b></a>`).join("")}</div></section>` : ""}`;
   drawItemReviews(p);
+  renderBar();
   if (r && +r.n && itemRvFor !== p.id) {
     itemRvFor = p.id; itemRv = [];
     W.productReviews(p.id).then(rs => { itemRv = rs || []; if (itemSel != null && String(itemSel) === String(p.id)) drawItemReviews(p); }).catch(e => console.error(e));
@@ -324,6 +332,7 @@ function renderInfo(){
   if (lines.length && S.bag_note) lines.push(`<span>${esc(S.bag_note)}</span>`);
   const wh = lines.length ? `<span class="ici"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><div><h3>${esc(t("whenT"))}</h3>${lines.join("")}</div>` : "";
   ["#bag", "#bag2"].forEach(id => { $(id).innerHTML = wh; $(id).classList.toggle("hide", !wh); });
+  bagWhen();
   // Real orders, delivered: photos and buyer words from config.js (PROOF)
   const proof = ((window.WIZ_CONFIG||{}).PROOF || []).filter(p => p && p.img);
   $("#prow").innerHTML = proof.map(p => `<figure><img src="${esc(p.img)}" alt="" loading="lazy" width="160" height="160"><figcaption>${esc(L(p.en||"", p.am||p.en||""))}</figcaption></figure>`).join("");
@@ -358,7 +367,11 @@ function renderBar(r){
   r = r || bagSum();
   $("#sbar").innerHTML = `<div><span class="small">${esc(t("tot"))}</span><b>${fmt(r.total)} ${esc(t("birr"))}</b></div><button type="button" class="p" data-go="estimate"><span>${esc(t("sgo3"))}</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>`;
   $("#sbar").classList.toggle("hide", !r.total || !onShop);
+  const ib = $("#itbag"); if (ib) { ib.classList.toggle("hide", !r.n); $("#itbagn").textContent = r.n > 99 ? "99+" : r.n; }
+  bagWhen();
 }
+// In the bag, the "when do items from abroad arrive" box shows only while the bag holds an item from abroad.
+function bagWhen(){ const b = $("#bag2"); b.classList.toggle("hide", !b.innerHTML || !items.some(it => abroad(it.market))); }
 $("#sbar").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 
 $("#f").addEventListener("submit", async e => {
@@ -496,33 +509,37 @@ function showTrack(d){
     $("#ttitle").textContent = t("trackT"); $("#tmeta").textContent = t("trackL"); return;
   }
   $("#tinfo").innerHTML = ""; $("#tbox").classList.remove("hide"); remember(d.code);
-  const st = W.STEPS[d.step], shops = [...new Set((d.items||[]).map(i => ALIAS[i.shop]||i.shop))].join(", "), times = d.step_times || {};
+  const local = !abroad(d.market), STP = W.stepsFor(local ? "et" : d.market), st = STP[d.step], shops = [...new Set((d.items||[]).map(i => ALIAS[i.shop]||i.shop))].join(", "), times = d.step_times || {};
   // 1. Big title and the line under it
-  $("#ttitle").textContent = D().titleS[d.step] || L(st.en[0], st.am[0]);
+  $("#ttitle").textContent = D()[local ? "titleL" : "titleS"][d.step] || L(st.en[0], st.am[0]);
   $("#tmeta").textContent = `${d.item_count || ""} ${t(d.item_count==1?"item1":"items")} · ${shops}${d.final_price ? ` · ${t("price")}: ${fmt(d.final_price)} ${t("birr")}` : ""}`;
   $("#tcode").textContent = d.code; $("#tcode").classList.remove("hide");
   // 2. Navy card: status, the plane between Bangkok and Addis, the bag date
   $("#tstatus").textContent = L(st.en[0], st.am[0]);
-  const p = d.step / (W.STEPS.length - 1), pos = `calc(${p} * (100% - 30px) + 15px)`;
+  $("#rfrom").innerHTML = local ? `<b>${esc(t("rShop"))}</b><span>${esc(shops)}</span>` : `<b>BKK</b><span>Bangkok</span>`;
+  $("#rto").innerHTML = local ? `<b>${esc(t("rYou"))}</b><span></span>` : `<b>ADD</b><span>Addis Ababa</span>`;
+  $("#tplane use").setAttribute("href", local ? "#i-box" : "#i-plane");
+  $("#tbagrow").classList.toggle("hide", local);
+  const p = d.step / (STP.length - 1), pos = `calc(${p} * (100% - 30px) + 15px)`;
   $("#tbar").style.width = pos; $("#tplane").style.left = pos;
   const bc = S.bag_close ? new Date(S.bag_close + "T23:59:59") : null, day = x => x.toLocaleDateString(lang==="am" ? "am-ET" : "en-GB", {weekday:"short", day:"numeric", month:"short"});
   if (d.step >= 3) { $("#tbagL").textContent = t("arrL"); $("#tbag").textContent = times[3] ? day(new Date(times[3])) : "✓"; }
   else { $("#tbagL").textContent = t("bagL"); $("#tbag").textContent = bc && bc >= new Date() ? day(bc) : t("bagTbc"); }
-  $("#tnext").textContent = t("nextS")[d.step] || "";
+  $("#tnext").textContent = t(local ? "nextL" : "nextS")[d.step] || "";
   $("#tupd").textContent = d.updated_at ? `${t("upd")}: ${when(d.updated_at)}` : "";
   $("#tnote").textContent = d.note || ""; $("#tnote").classList.toggle("hide", !d.note);
   $("#tpay").innerHTML = d.deposit_paid === false ? payBox(d.final_price, d.estimate, d.code, d.pay_ref) : d.deposit_paid ? `<p style="margin:0">${esc(t("payDone"))}</p>` : "";
   $("#tpay").classList.toggle("hide", d.deposit_paid == null);
   $("#tcopy").dataset.code = d.code;
-  const delivered = d.step === W.STEPS.length - 1;
+  const delivered = d.step === STP.length - 1;
   $("#trev").innerHTML = delivered ? revBox(d) : ""; $("#trev").classList.toggle("hide", !delivered);
   $("#tprev").innerHTML = ""; $("#tprev").classList.add("hide");
   if (delivered) loadOrderItems(d.code);
   // 3. Activity, newest first: the step now, then the done steps, and at the bottom where it ends (Ready in Addis)
-  const last = W.STEPS.length - 1, order = [d.step, ...Array.from({length: d.step}, (_, k) => d.step - 1 - k)];
+  const last = STP.length - 1, order = [d.step, ...Array.from({length: d.step}, (_, k) => d.step - 1 - k)];
   if (d.step < last) order.push(last);
   $("#steps").innerHTML = order.map(i => {
-    const s = W.STEPS[i], ps = d.photos.filter(p => p.step === i), cls = i < d.step ? "done" : i === d.step ? "now" : "up";
+    const s = STP[i], ps = d.photos.filter(p => p.step === i), cls = i < d.step ? "done" : i === d.step ? "now" : "up";
     const icon = cls === "done" ? "check" : cls === "now" ? "box" : "clock";
     const tm = i <= d.step && times[i] ? when(times[i]) : i === d.step + 1 ? t("next") : "";
     return `<li class="${cls}"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-${icon}"/></svg></span><div><h3>${esc(L(s.en[0], s.am[0]))}</h3><div class="when">${esc(tm)}</div><div class="small">${esc(L(s.en[1], s.am[1]))}</div>${ps.length ? `<div class="pics">${ps.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="" loading="lazy"></a>`).join("")}</div>` : i === d.step ? `<div class="when">${esc(t("noPhoto"))}</div>` : ""}</div></li>`;
@@ -848,7 +865,7 @@ function drawAcc(){
 function drawOrders(){
   if (!$("#accl")) return;
   const seen = new Set(), row = (c, line) => `<a class="acco" href="#${esc(c)}"><span class="ici"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><span><b>${esc(c)}</b><span class="small">${esc(line)}</span></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>`;
-  const rows = accOrders.map(o => { seen.add(o.code); const st = W.STEPS[o.step] || W.STEPS[0];
+  const rows = accOrders.map(o => { seen.add(o.code); const STP = W.stepsFor(o.market), st = STP[o.step] || STP[0];
     return row(o.code, [new Date(o.created_at).toLocaleDateString(lang === "am" ? "am-ET" : "en-GB", {day: "numeric", month: "short"}), L(st.en[0], st.am[0]), o.final_price ? fmt(o.final_price) + " " + t("birr") : ""].filter(Boolean).join(" · ")); })
     .concat(mine().filter(c => !seen.has(c)).map(c => row(c, t("tapTrack"))));
   // before sign-in the list is this phone's orders; after sign-in it is the account's orders on any phone, plus this phone's

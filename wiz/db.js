@@ -449,6 +449,15 @@ api.STEPS = [
   {en:["In Addis","Landed in Addis Ababa"], am:["አዲስ አበባ ደርሷል","አዲስ አበባ ገብቷል"]},
   {en:["Ready","Ready for pickup or delivery"], am:["ዝግጁ","ለመረከብ ወይም ለማድረስ ዝግጁ"]}
 ];
+// The same 5 steps for an order from shops in Ethiopia: nothing flies, so the middle steps say where the item is instead.
+api.STEPS_LOCAL = [
+  api.STEPS[0],
+  {en:["With the shop","The shop is getting your item ready"], am:["ሱቁ ጋር","ሱቁ እቃዎን እያዘጋጀ ነው"]},
+  {en:["Packed","The shop packed it for WIZ to collect"], am:["ታሽጓል","ሱቁ አሽጎታል፣ WIZ ይወስደዋል"]},
+  {en:["With WIZ","WIZ has your item"], am:["WIZ ጋር","እቃዎ WIZ ጋር ደርሷል"]},
+  api.STEPS[4]
+];
+api.stepsFor = market => market === "et" ? api.STEPS_LOCAL : api.STEPS;
 api.fmt = n => Math.round(n || 0).toLocaleString("en-US");
 api.esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 api.tg = C.TELEGRAM || "WIZ_MARKET";

@@ -90,7 +90,7 @@ function render(){
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.k; render(); } });
 
 function card(o){
-  const m = W.market(S, o.market), st = W.STEPS[o.step], d = new Date(o.created_at);
+  const m = W.market(S, o.market), STP = W.stepsFor(o.market), st = STP[o.step], d = new Date(o.created_at);
   const photos = o.photos.filter(p => p.step === o.step);
   return `<details class="panel ord" data-c="${esc(o.code)}" ${open.has(o.code)?"open":""}>
   <summary><div><b>${esc(o.code)}</b>${o.kind === "wholesale" ? ` <span class="pill ws">Wholesale</span>` : ""} · ${esc(o.name||"No name")} · ${esc(o.item_count)} item${o.item_count==1?"":"s"}<div class="small">${d.toLocaleDateString()} · estimate ${fmt(o.estimate)} birr${o.final_price?` · final ${fmt(o.final_price)}`:""}${o.deposit_paid?" · paid":o.pay_ref?" · <b>paid? check number</b>":""}</div></div>
@@ -107,13 +107,14 @@ function card(o){
     <div><label>Final price (birr)</label><input data-f="final_price" type="number" inputmode="numeric" value="${esc(o.final_price ?? "")}" placeholder="${esc(o.estimate)}"></div>
     <div><label>Note the buyer sees</label><input data-f="note" value="${esc(o.note||"")}" placeholder="e.g. Flying on Tuesday's bag"></div>
   </div>
+  ${o.final_price == null && !o.deposit_paid ? `<p class="small" style="margin:-4px 0 12px">Save a final price after you confirm it with the buyer. Only then can the buyer send their payment number on Track.</p>` : ""}
   ${o.pay_ref ? `<div class="kv"><div><span>Transaction no.</span><b style="overflow-wrap:anywhere">${esc(o.pay_ref)}</b></div></div>` : ""}
   ${o.pay_ref && !o.deposit_paid ? `<p class="small" style="margin:0 0 8px">The buyer says they paid. Find this number in your telebirr or bank app, check the amount, then press Mark paid.</p><div class="acts" style="margin:0 0 12px"><button type="button" class="p" data-a="paid">Mark paid</button></div>` : ""}
   <label class="chk"><input data-f="deposit_paid" type="checkbox" ${o.deposit_paid?"checked":""}> Payment received</label>
   <div class="acts" style="margin:8px 0 18px"><button type="button" data-a="save">Save</button><span class="small" data-ok></span></div>
   <div class="stepper"><button type="button" data-a="back" ${o.step===0?"disabled":""}>Back</button>
     <b>Step ${o.step+1} of 5: ${esc(st.en[0])}</b>
-    <button type="button" class="p" data-a="next" ${o.step===4?"disabled":""}>${o.step===4?"Finished":"Move to " + esc(W.STEPS[o.step+1].en[0])}</button></div>
+    <button type="button" class="p" data-a="next" ${o.step===4?"disabled":""}>${o.step===4?"Finished":"Move to " + esc(STP[o.step+1].en[0])}</button></div>
   <p class="small" style="margin:10px 0 0">Photos for ${esc(st.en[0])}</p>
   <div class="ph">${photos.map(p => `<figure><img src="${esc(p.url)}" alt=""><button type="button" data-a="delp" data-id="${esc(p.id)}">Remove</button></figure>`).join("") || `<span class="small">None yet. Buyers see a photo at each step, so add one before you move on.</span>`}</div>
   <div class="acts"><label class="btn" style="margin:0">Add photo<input type="file" accept="image/*" data-a="photo" class="hide" multiple></label>
@@ -122,7 +123,8 @@ function card(o){
 }
 
 function upd(o){
-  const st = W.STEPS[o.step], link = `${SITE}#${o.code}`;
+  // orders from shops in Ethiopia use the step names without the flight
+  const st = W.stepsFor(o.market)[o.step], link = `${SITE}#${o.code}`;
   return `WIZ ${o.code}: ${st.en[0]}. ${st.en[1]}.${o.final_price ? ` Price: ${fmt(o.final_price)} birr.` : ""}${o.note ? ` ${o.note}` : ""}\n` +
          `WIZ ${o.code}፦ ${st.am[0]}። ${st.am[1]}።${o.final_price ? ` ዋጋ፦ ${fmt(o.final_price)} ብር።` : ""}\n` +
          `Track / ይከታተሉ: ${link}`;
