@@ -92,7 +92,9 @@ function applyLang(){
   if (lastTrack !== null) showTrack(lastTrack);
   drawReviews(); drawAcc(); drawOrders();
 }
-$("#lang").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (!b || b.dataset.l === lang) return; lang = b.dataset.l; try { localStorage.setItem("wiz-lang", lang); } catch(e){} applyLang(); });
+$("#lang").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (!b || b.dataset.l === lang) return; lang = b.dataset.l; try { localStorage.setItem("wiz-lang", lang); } catch(e){}
+  document.querySelectorAll("p.err").forEach(p => { p.textContent = ""; });  // old messages were in the other language
+  applyLang(); });
 
 // The bag: the items the buyer picked in the shop, each with its seller's price in birr.
 function renderItems(){
@@ -897,7 +899,7 @@ $("#v-acc").addEventListener("submit", async e => {
   if (f.id === "pf") {
     if (v("#pph") && v("#pph").replace(/\D/g, "").length < 9) { err(t("needPhone")); return; }
     b.disabled = true;
-    try { await W.saveProfile({name: v("#pnm"), phone: v("#pph"), city: v("#pcity")}); prof = {name: v("#pnm"), phone: v("#pph"), city: v("#pcity")}; accMsg = L("Saved ✓", "ተቀምጧል ✓"); drawAcc(); accMsg = ""; }
+    try { await W.saveProfile({name: v("#pnm"), phone: v("#pph"), city: v("#pcity")}); prof = {name: v("#pnm"), phone: v("#pph"), city: v("#pcity")}; fillDetails(); accMsg = L("Saved ✓", "ተቀምጧል ✓"); drawAcc(); accMsg = ""; }
     catch(x) { err(accErr(x)); b.disabled = false; }
     return;
   }
