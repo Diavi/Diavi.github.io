@@ -50,7 +50,7 @@ let api;
 if (C.SUPABASE_URL && !LIVE) {
   // Settings are filled in but the database library didn't load (bad connection). Never fall back to demo here.
   const fail = async () => { throw new Error("Connection problem. Please try again."); };
-  api = {live:true, sendPayRef:fail, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail, submitReview:fail, reviews:async()=>[], allReviews:fail, updateReview:fail, deleteReview:fail, fetchProducts:async()=>null, isStaff:async()=>false, account:async()=>null, onAccount(){}, signUp:fail, signIn:fail, signOut:fail, resetPassword:fail, setPassword:fail, profile:async()=>null, saveProfile:fail, myOrders:async()=>[], sellerMe:fail, uploadSellerDoc:fail, sellerApply:fail, sellerProducts:fail, uploadSellerImg:fail, sellerSaveProduct:fail, sellerSetActive:fail, sellerOrders:fail, sellerMarkReady:fail, sellerApps:fail, docUrl:async()=>"", setSellerStatus:fail, waitingProducts:fail, reviewProduct:fail, allProducts:fail, saveProduct:fail, uploadProductImg:fail, sellers:fail, addStore:fail, productRatings:async()=>[], productReviews:async()=>[], orderProducts:fail, submitProductReview:fail, allProductReviews:fail, updateProductReview:fail, deleteProductReview:fail};
+  api = {live:true, sendPayRef:fail, uploadQr:fail, settings:fail, createOrder:fail, track:fail, login:fail, logout:fail, me:async()=>null, orders:fail, updateOrder:fail, addPhoto:fail, deletePhoto:fail, saveSettings:fail, submitReview:fail, reviews:async()=>[], allReviews:fail, updateReview:fail, deleteReview:fail, fetchProducts:async()=>null, isStaff:async()=>false, account:async()=>null, onAccount(){}, signUp:fail, signIn:fail, signOut:fail, resetPassword:fail, setPassword:fail, profile:async()=>null, saveProfile:fail, myOrders:async()=>[], sellerMe:fail, uploadSellerDoc:fail, sellerApply:fail, sellerProducts:fail, uploadSellerImg:fail, sellerSaveProduct:fail, sellerSetActive:fail, sellerOrders:fail, sellerMarkReady:fail, sellerApps:fail, docUrl:async()=>"", setSellerStatus:fail, waitingProducts:fail, reviewProduct:fail, allProducts:fail, saveProduct:fail, uploadProductImg:fail, sellers:fail, addStore:fail, productRatings:async()=>[], productReviews:async()=>[], orderProducts:fail, submitProductReview:fail, allProductReviews:fail, updateProductReview:fail, deleteProductReview:fail, orderThread:async()=>null, postMessage:fail, messageCounts:async()=>({})};
 } else if (LIVE) {
   const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
   const pub = p => sb.storage.from("photos").getPublicUrl(p).data.publicUrl;
@@ -117,7 +117,13 @@ if (C.SUPABASE_URL && !LIVE) {
     async productRatings(){ const r = await sb.rpc("product_ratings"); return r.error ? [] : (r.data || []); },
     async productReviews(id){ const r = await sb.rpc("product_reviews_of", {p_product: id}); return r.error ? [] : (r.data || []); },
     async orderProducts(code){ return ok(await sb.rpc("order_products", {p_code: code})) || []; },
-    async submitProductReview(code, id, stars, body, name){ ok(await sb.rpc("submit_product_review", {p_code: code, p_product: id, p_stars: stars, p_body: body, p_name: name})); },
+    async submitProductReview(code, id, stars, body, name, fit){ ok(await sb.rpc("submit_product_review", {p_code: code, p_product: id, p_stars: stars, p_body: body, p_name: name, p_fit: fit || null})); },
+    // ORDER MESSAGES. The database decides who is writing and who may read: the signed-in buyer who owns the order,
+    // the shop a message is with, or staff. orderThread says which of the three you are ("as"), or null if none.
+    async orderThread(code){ return ok(await sb.rpc("order_thread", {p_code: code})) || null; },
+    async postMessage(code, shop, body){ ok(await sb.rpc("post_order_message", {p_code: code, p_shop: shop || null, p_body: body})); },
+    // For the desk and the seller's order list: {code: {n: how many, wait: true when the buyer wrote last}}
+    async messageCounts(){ return ok(await sb.rpc("message_counts")) || {}; },
     async allProductReviews(){ return ok(await sb.from("product_reviews").select("*, products(en)").order("created_at",{ascending:false}).limit(300)); },
     async updateProductReview(id, patch){ ok(await sb.from("product_reviews").update(patch).eq("id", id)); },
     async deleteProductReview(id){ ok(await sb.from("product_reviews").delete().eq("id", id)); },
@@ -273,18 +279,20 @@ if (C.SUPABASE_URL && !LIVE) {
       const o = st.orders.find(x => x.code === code.trim().toUpperCase()); if (!o || o.step !== 4) return [];
       const pr = (st.previews || []);
       return api.products().filter(p => (o.items||[]).some(i => (i.pid && +i.pid === p.id) || (p.link && i.link === p.link)))
-        .map(p => { const r = pr.find(x => x.code === o.code && x.product_id === p.id); return {id:p.id, en:p.en, am:p.am, img:p.img, review: r ? {stars:r.stars, approved:r.approved} : null}; });
+        .map(p => { const r = pr.find(x => x.code === o.code && x.product_id === p.id); return {id:p.id, en:p.en, am:p.am, img:p.img, sizes:p.sizes || [], review: r ? {stars:r.stars, approved:r.approved, fit:r.fit || null} : null}; });
     },
-    async submitProductReview(code, id, stars, body, name){
+    async submitProductReview(code, id, stars, body, name, fit){
       if (!(await api.orderProducts(code)).some(p => p.id === id)) throw new Error("Not allowed");
+      if (fit && !["small", "true", "large"].includes(fit)) throw new Error("Bad size note");
       st.previews = st.previews || []; const old = st.previews.find(r => r.code === code && r.product_id === id);
       if (old && old.approved) throw new Error("Already published");
-      st.previews = st.previews.filter(r => r !== old).concat({id: old ? old.id : Date.now(), product_id:id, code, stars, body:String(body||"").slice(0,300), name:String(name||"").slice(0,40), approved:false, created_at:new Date().toISOString()});
+      st.previews = st.previews.filter(r => r !== old).concat({id: old ? old.id : Date.now(), product_id:id, code, stars, body:String(body||"").slice(0,300), name:String(name||"").slice(0,40), fit:fit || null, approved:false, created_at:new Date().toISOString()});
       save();
     },
     async productRatings(){
-      const m = {}; (st.previews||[]).filter(r => r.approved).forEach(r => { (m[r.product_id] = m[r.product_id] || []).push(r.stars); });
-      return Object.entries(m).map(([id, a]) => ({id:+id, n:a.length, avg:Math.round(a.reduce((x,y) => x+y, 0) / a.length * 10) / 10}));
+      const m = {}; (st.previews||[]).filter(r => r.approved).forEach(r => { (m[r.product_id] = m[r.product_id] || []).push(r); });
+      const fits = (a, f) => a.filter(r => r.fit === f).length;
+      return Object.entries(m).map(([id, a]) => ({id:+id, n:a.length, avg:Math.round(a.reduce((x,r) => x + r.stars, 0) / a.length * 10) / 10, small:fits(a, "small"), true:fits(a, "true"), large:fits(a, "large")}));
     },
     async productReviews(id){ return (st.previews||[]).filter(r => r.approved && r.product_id === id).slice().reverse().slice(0, 20); },
     async allProductReviews(){ const ps = api.products(); return (st.previews||[]).slice().reverse().map(r => ({...r, products: {en: (ps.find(p => p.id === r.product_id) || {}).en || ""}})); },
@@ -396,6 +404,31 @@ if (C.SUPABASE_URL && !LIVE) {
       const o = st.orders.find(x => x.code === String(code || "").trim().toUpperCase() && x.deposit_paid && (x.items || []).some(i => i.seller_id === s.id) && !(x.ready || {})[s.id]);
       if (!o) throw new Error("This order is not paid yet, or it is already marked ready");
       const now = new Date().toISOString(); o.ready = {...(o.ready || {}), [s.id]: now}; o.updated_at = now; save(); return now;
+    },
+    // Order messages in the demo: same rules as the database (buyer who owns the order, the shop a message is with, staff).
+    async orderThread(code){
+      const o = st.orders.find(x => x.code === String(code || "").trim().toUpperCase()); if (!o) return null;
+      const u = me2(), s = myShop(), ids = [...new Set((o.items || []).map(i => i.seller_id).filter(Boolean))];
+      const as = u && o.user_id === u.id ? "buyer" : user ? "staff" : s && ids.includes(s.id) ? "seller" : null;
+      if (!as) return {as:null, has_owner:!!o.user_id};
+      const ss = st.sellers || [], nm = id => (ss.find(x => x.id === id) || {}).name || null;
+      return {as, has_owner:!!o.user_id,
+        shops: ids.filter(id => as !== "seller" || id === s.id).map(id => ({id, name:nm(id) || "", house:(ss.find(x => x.id === id) || {}).kind === "house"})),
+        msgs: (st.msgs || []).filter(m => m.code === o.code && (as !== "seller" || m.seller_id === s.id)).map(m => ({id:m.id, from:m.from, shop:nm(m.seller_id), seller_id:m.seller_id, body:m.body, at:m.at}))};
+    },
+    async postMessage(code, shop, body){
+      if (!me2() && !user) throw new Error("Please sign in first");
+      const b = String(body || "").trim().slice(0, 500); if (!b) throw new Error("Please type a message");
+      const d = await api.orderThread(code); if (!d) throw new Error("Order not found"); if (!d.as) throw new Error("Not allowed");
+      let sid = d.as === "seller" ? myShop().id : shop || null;
+      if (sid && !d.shops.some(x => x.id === sid)) throw new Error("Not allowed");
+      if (d.as !== "seller" && sid && d.shops.find(x => x.id === sid).house) sid = null;
+      st.msgs = st.msgs || []; st.msgs.push({id:Date.now() + st.msgs.length, code:d.as && String(code).trim().toUpperCase(), seller_id:sid, from:d.as, body:b, at:new Date().toISOString()}); save();
+    },
+    async messageCounts(){
+      const s = myShop(), r = {};
+      (st.msgs || []).filter(m => user || (s && m.seller_id === s.id)).forEach(m => { const x = r[m.code] = r[m.code] || {n:0}; x.n++; x.wait = m.from === "buyer"; });
+      return r;
     },
     async sellerApps(){ return (await api.sellers()).filter(s => s.kind === "shop").map(s => ({id:s.id, name:s.name, slug:s.slug, status:s.status, about:s.about || "", city:s.city || "", created_at:s.created_at, seller_accounts:{phone:s.phone, sells:s.sells, doc_path:s.doc_path, staff_note:s.staff_note || ""}})).reverse(); },
     async docUrl(path){ return path || ""; },

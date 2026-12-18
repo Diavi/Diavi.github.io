@@ -23,7 +23,7 @@ const T = {
   wsEmpty:"የጥያቄ ዝርዝርዎ ባዶ ነው። ከሱቁ እቃ ይምረጡ።",
   wsUsual2:a=>`በሱቆቹ መደበኛ ዋጋ ${a} ብር ይሆናል። የጅምላ ዋጋዎ ከዚህ ያንሳል።`,
   wsMsg:"የጅምላ ጥያቄ", wsPieces:"እቃ", wsNoteL:"ማስታወሻ",
-  revT:"የገዢዎች አስተያየት", rvAsk:"እቃዎ ደርሷል። እንዴት ነበር?", rvStars:"ኮከቦች", rvBody:"አጭር አስተያየት (አማራጭ)", rvName:"ስምዎ (አማራጭ፣ የመጀመሪያ ስም ብቻ)", rvSend:"አስተያየት ላክ", rvPick:"እባክዎ ኮከብ ይምረጡ።", rvWait:"እናመሰግናለን! አስተያየትዎ ካየነው በኋላ ይታያል።", rvDone:"እናመሰግናለን! አስተያየትዎ በገጹ ላይ ይታያል።", rvEdit:"አስተያየቴን ልቀይር", rvAnon:"የWIZ ገዢ", termsL:"ደንቦችና ግላዊነት", termsL2:"ትዕዛዝ እንዴት እንደሚሰራ", proofT:"የደረሱ እውነተኛ ትዕዛዞች", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ተሽጧል`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ግምገማዎች`, catPhotos:"የገዢዎች ፎቶ አለው", catAddis:"አዲስ አበባ ሱቆች፦ ወደ", cAll:"ሁሉም", cDress:"ቀሚሶች", cSet:"ሙሉ ልብሶች", cSleep:"የመኝታ ልብስ", cBeauty:"ውበት", cBag:"ቦርሳዎች", cShoes:"ጫማዎች", cSport:"የስፖርት ልብስ", cBrands:"ብራንዶች", cBrandAll:"ሁሉም ብራንዶች", storeD:(b,s)=>`የ${b} ይፋዊ ሱቅ በ${s} ላይ። WIZ ከዚህ ሱቅ እቃዎችን መርጦ ወደ አዲስ አበባ ያመጣል። WIZ የ${b} አካል አይደለም።`, storeAll:"ሁሉም ሱቆች", stTabP:"እቃዎች", stTabR:n=>`አስተያየቶች (${n})`, stI:"እቃዎች", stS:s=>`የ${s} ደረጃ`, stW:"የWIZ አስተያየቶች", stNew:"እስካሁን የለም", stRvNone:"ለዚህ ሱቅ እስካሁን የWIZ ገዢዎች አስተያየት የለም። ገዢዎች እቃው ከደረሳቸው በኋላ አስተያየት መስጠት ይችላሉ።", stShopSum:(s,a,n)=>`በ${s} ላይ፦ ${a} ኮከብ ከ${n} ደረጃዎች። እያንዳንዱ የእቃ ገጽ ወደ አስተያየቶቹ ይወስዳል።`, stWizD:"WIZ እነዚህን እቃዎች በታይላንድ ካሉ የታመኑ ሱቆች ይመርጣል።", stQ:"በዚህ ሱቅ ውስጥ ይፈልጉ", itBack:"ተመለስ", itSold:"ሻጭ", arrive:n=>`በ${n} ${n===1 ? "ቀን" : "ቀናት"} ገደማ ይደርሳል`, arriveS:n=>`በ${n} ${n===1 ? "ቀን" : "ቀናት"} ይደርሳል`, fromM:m=>`ከ${m}`, bagGo:"ቦርሳዎን ይክፈቱ", itVisit:"ሱቁን ይጎብኙ", itMore:"ከዚህ ሱቅ ተጨማሪ", itNone:"ይህ እቃ አሁን በሱቁ ውስጥ የለም።", itShopRevT:s=>`የ${s} ገዢዎች አስተያየት`, itShopRevD:s=>`እነዚህ WIZ እቃውን ከሚገዛበት ከ${s} የመጡ ናቸው።`, itRead:s=>`አስተያየቶቹን በ${s} ላይ ያንብቡ`, itWiz:"WIZ Market", wizRev:(a,n)=>`${a} · ${n} የWIZ ገዢዎች አስተያየት`, pkrvT:"የWIZ ገዢዎች አስተያየት", pkrvNone:"እስካሁን የWIZ ገዢዎች አስተያየት የለም። ገዢዎች እቃው ከደረሳቸው በኋላ አስተያየት መስጠት ይችላሉ።", tprT:"እያንዳንዱን እቃ ይገምግሙ", tprD:"ኮከቦችዎ ሌሎች ገዢዎችን ይረዳሉ። WIZ ካየው በኋላ በእቃው ላይ ይታያሉ።", tprSend:"ላክ", brandOff:b=>`ይፋዊ የ${b} ሱቅ`, orig:"ኦሪጅናል", brandD:"ከብራንዱ ይፋዊ ሱቅ ብቻ። ኦሪጅናል ነው።", catSeen:"ዋጋ የታየው", catOpen:"በሱቁ ይመልከቱ",
+  revT:"የገዢዎች አስተያየት", rvAsk:"እቃዎ ደርሷል። እንዴት ነበር?", rvStars:"ኮከቦች", rvBody:"አጭር አስተያየት (አማራጭ)", rvName:"ስምዎ (አማራጭ፣ የመጀመሪያ ስም ብቻ)", rvSend:"አስተያየት ላክ", rvPick:"እባክዎ ኮከብ ይምረጡ።", rvWait:"እናመሰግናለን! አስተያየትዎ ካየነው በኋላ ይታያል።", rvDone:"እናመሰግናለን! አስተያየትዎ በገጹ ላይ ይታያል።", rvEdit:"አስተያየቴን ልቀይር", rvAnon:"የWIZ ገዢ", termsL:"ደንቦችና ግላዊነት", termsL2:"ትዕዛዝ እንዴት እንደሚሰራ", proofT:"የደረሱ እውነተኛ ትዕዛዞች", catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ተሽጧል`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} ግምገማዎች`, catPhotos:"የገዢዎች ፎቶ አለው", catAddis:"አዲስ አበባ ሱቆች፦ ወደ", cAll:"ሁሉም", cDress:"ቀሚሶች", cSet:"ሙሉ ልብሶች", cSleep:"የመኝታ ልብስ", cBeauty:"ውበት", cBag:"ቦርሳዎች", cShoes:"ጫማዎች", cSport:"የስፖርት ልብስ", cBrands:"ብራንዶች", cBrandAll:"ሁሉም ብራንዶች", storeD:(b,s)=>`የ${b} ይፋዊ ሱቅ በ${s} ላይ። WIZ ከዚህ ሱቅ እቃዎችን መርጦ ወደ አዲስ አበባ ያመጣል። WIZ የ${b} አካል አይደለም።`, storeAll:"ሁሉም ሱቆች", stTabP:"እቃዎች", stTabR:n=>`አስተያየቶች (${n})`, stI:"እቃዎች", stS:s=>`የ${s} ደረጃ`, stW:"የWIZ አስተያየቶች", stNew:"እስካሁን የለም", stRvNone:"ለዚህ ሱቅ እስካሁን የWIZ ገዢዎች አስተያየት የለም። ገዢዎች እቃው ከደረሳቸው በኋላ አስተያየት መስጠት ይችላሉ።", stShopSum:(s,a,n)=>`በ${s} ላይ፦ ${a} ኮከብ ከ${n} ደረጃዎች። እያንዳንዱ የእቃ ገጽ ወደ አስተያየቶቹ ይወስዳል።`, stWizD:"WIZ እነዚህን እቃዎች በታይላንድ ካሉ የታመኑ ሱቆች ይመርጣል።", stQ:"በዚህ ሱቅ ውስጥ ይፈልጉ", itBack:"ተመለስ", itSold:"ሻጭ", arrive:n=>`በ${n} ${n===1 ? "ቀን" : "ቀናት"} ገደማ ይደርሳል`, arriveS:n=>`በ${n} ${n===1 ? "ቀን" : "ቀናት"} ይደርሳል`, fromM:m=>`ከ${m}`, bagGo:"ቦርሳዎን ይክፈቱ", itVisit:"ሱቁን ይጎብኙ", itMore:"ከዚህ ሱቅ ተጨማሪ", itNone:"ይህ እቃ አሁን በሱቁ ውስጥ የለም።", itShopRevT:s=>`የ${s} ገዢዎች አስተያየት`, itShopRevD:s=>`እነዚህ WIZ እቃውን ከሚገዛበት ከ${s} የመጡ ናቸው።`, itRead:s=>`አስተያየቶቹን በ${s} ላይ ያንብቡ`, itWiz:"WIZ Market", wizRev:(a,n)=>`${a} · ${n} የWIZ ገዢዎች አስተያየት`, pkrvT:"የWIZ ገዢዎች አስተያየት", pkrvNone:"እስካሁን የWIZ ገዢዎች አስተያየት የለም። ገዢዎች እቃው ከደረሳቸው በኋላ አስተያየት መስጠት ይችላሉ።", tprT:"እያንዳንዱን እቃ ይገምግሙ", tprD:"ኮከቦችዎ ሌሎች ገዢዎችን ይረዳሉ። WIZ ካየው በኋላ በእቃው ላይ ይታያሉ።", tprSend:"ላክ", brandOff:b=>`ይፋዊ የ${b} ሱቅ`, orig:"ኦሪጅናል", brandD:"ከብራንዱ ይፋዊ ሱቅ ብቻ። ኦሪጅናል ነው።", catSeen:"ዋጋ የታየው", catOpen:"በሱቁ ይመልከቱ", msgT:"መልዕክቶች", msgEmpty:"ስለ መጠን፣ ስለ ማድረስ ወይም ስለ ሌላ ነገር ይጠይቁ። መልሱ እዚህ ይታያል።", msgYou:"እርስዎ", msgWiz:"የWIZ ቡድን", msgTo:"ለ", msgPh:"መልዕክት ይጻፉ", msgSend:"ላክ", msgHint:"ሱቅ የሚያየው ለሱ የተላከውን መልዕክት ብቻ ነው።", msgTg:c=>`ፈጣን መልስ ከፈለጉ በቴሌግራም @WIZ_MARKET ላይ ኮድዎን ${c} ይዘው ይጻፉ።`, msgSignIn:"ይህን ትዕዛዝ የሰጡት ገብተው ከሆነ፣ እዚህ ለሱቁ መልዕክት ለመጻፍ ይግቡ።", msgSignB:"ይግቡ", msgCheck:"መልስ ካለ ይመልከቱ", fitQ:"መጠኑ እንዴት ነው? (አማራጭ)", fitS:"ያንሳል", fitT:"ልክ ነው", fitL:"ይበልጣል", fitSum:(f,k,n)=>`መጠን፦ ከ${n} ገዢዎች ${k}ቱ «${f}» ይላሉ`,
   add:"+ በእጅ አንድ ይጨምሩ", remove:"ያስወግዱ", item:"እቃ",
   tot:"አዲስ አበባ ድረስ", birr:"ብር",
   est2:"እያንዳንዱ ሱቅ ዋጋውን ራሱ ያስቀምጣል። ከመክፈልዎ በፊት WIZ ትዕዛዝዎን ያረጋግጥልዎታል።", sTot:"ጠቅላላ", noItems2:"ቦርሳዎ ባዶ ነው። ከሱቁ እቃ ይምረጡ።", needItem:"ቦርሳዎ ባዶ ነው። መጀመሪያ ከሱቁ እቃ ይጨምሩ።", goneItem:"በቦርሳዎ ያለ አንድ እቃ ከሱቁ ተነስቷል። ያስወግዱትና እንደገና ይሞክሩ።",
@@ -64,7 +64,7 @@ const T = {
   open:"Open now",
   remove:"Remove", item:"Item", noItems2:"Your bag is empty. Pick items in the shop.", needItem:"Your bag is empty. Add an item from the shop first.", goneItem:"An item in your bag was taken off the shop. Remove it and try again.", less:"Less", more:"More", mineT:"Your orders:", upd:"Last updated",
   nextL:["Next: the shop gets your items ready.","Next: the shop packs your items for WIZ to collect.","Next: WIZ collects your items from the shop.","Next: we contact you to pick up or deliver.","Your order is ready. Message @WIZ_MARKET to pick it up or get it delivered."], rShop:"Shop", rYou:"You", nextS:["Next: we buy your items and they travel to WIZ in Bangkok.","Next: we check them and pack them to ship to Addis.","Next: your items are shipped to Addis Ababa.","Next: we contact you to pick up or deliver.","Your order is ready. Message @WIZ_MARKET to pick it up or get it delivered."], lQty:"Quantity",
-  catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} sold`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} reviews`, catPhotos:"Buyer photos in reviews", catAddis:"In Addis shops: about", cAll:"All", cDress:"Dresses", cSet:"Sets", cSleep:"Sleepwear", cBeauty:"Beauty", cBag:"Bags", cShoes:"Shoes", cSport:"Sportswear", cBrands:"Brands", cBrandAll:"All brands", storeD:(b,s)=>`${b}'s own official store on ${s}. WIZ picks items from it and brings them to Addis. WIZ is not part of ${b}.`, storeAll:"All stores", stTabP:"Products", stTabR:n=>`Reviews (${n})`, stI:"Items", stS:s=>`${s} rating`, stW:"WIZ reviews", stNew:"None yet", stRvNone:"No WIZ buyer reviews for this store yet. Buyers can review an item after it reaches them.", stShopSum:(s,a,n)=>`On ${s}: ${a} stars from ${n} ratings. Each product page links to its reviews there.`, stWizD:"WIZ picks these items from trusted shops in Thailand.", stQ:"Search in this store", itBack:"Back", itSold:"Sold by", arrive:n=>`Arrives in about ${n} ${n===1 ? "day" : "days"}`, arriveS:n=>`${n} ${n===1 ? "day" : "days"} to arrive`, fromM:m=>`from ${m}`, bagGo:"Open your bag", itVisit:"Visit store", itMore:"More from this store", itNone:"This item is no longer in the shop.", itShopRevT:s=>`${s} buyer reviews`, itShopRevD:s=>`These are from ${s}, where WIZ buys this item.`, itRead:s=>`Read the reviews on ${s}`, itWiz:"WIZ Market", wizRev:(a,n)=>`${a} · ${n} WIZ buyer review${n===1?"":"s"}`, pkrvT:"WIZ buyer reviews", pkrvNone:"No WIZ buyer reviews yet. Buyers can review an item after it reaches them.", tprT:"Rate each item", tprD:"Your stars help other buyers. They show on the item after WIZ checks them.", tprSend:"Send", brandOff:b=>`Official ${b} store`, orig:"Original", brandD:"Only from the brand's own official store, so it's original.", catSeen:"Price checked", catOpen:"See it in the shop",
+  catSold:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} sold`, catRev:n=>`${n>=1000 ? (Math.floor(n/100)/10)+"k" : n} reviews`, catPhotos:"Buyer photos in reviews", catAddis:"In Addis shops: about", cAll:"All", cDress:"Dresses", cSet:"Sets", cSleep:"Sleepwear", cBeauty:"Beauty", cBag:"Bags", cShoes:"Shoes", cSport:"Sportswear", cBrands:"Brands", cBrandAll:"All brands", storeD:(b,s)=>`${b}'s own official store on ${s}. WIZ picks items from it and brings them to Addis. WIZ is not part of ${b}.`, storeAll:"All stores", stTabP:"Products", stTabR:n=>`Reviews (${n})`, stI:"Items", stS:s=>`${s} rating`, stW:"WIZ reviews", stNew:"None yet", stRvNone:"No WIZ buyer reviews for this store yet. Buyers can review an item after it reaches them.", stShopSum:(s,a,n)=>`On ${s}: ${a} stars from ${n} ratings. Each product page links to its reviews there.`, stWizD:"WIZ picks these items from trusted shops in Thailand.", stQ:"Search in this store", itBack:"Back", itSold:"Sold by", arrive:n=>`Arrives in about ${n} ${n===1 ? "day" : "days"}`, arriveS:n=>`${n} ${n===1 ? "day" : "days"} to arrive`, fromM:m=>`from ${m}`, bagGo:"Open your bag", itVisit:"Visit store", itMore:"More from this store", itNone:"This item is no longer in the shop.", itShopRevT:s=>`${s} buyer reviews`, itShopRevD:s=>`These are from ${s}, where WIZ buys this item.`, itRead:s=>`Read the reviews on ${s}`, itWiz:"WIZ Market", wizRev:(a,n)=>`${a} · ${n} WIZ buyer review${n===1?"":"s"}`, pkrvT:"WIZ buyer reviews", pkrvNone:"No WIZ buyer reviews yet. Buyers can review an item after it reaches them.", tprT:"Rate each item", tprD:"Your stars help other buyers. They show on the item after WIZ checks them.", tprSend:"Send", brandOff:b=>`Official ${b} store`, orig:"Original", brandD:"Only from the brand's own official store, so it's original.", catSeen:"Price checked", catOpen:"See it in the shop", msgT:"Messages", msgEmpty:"Ask about sizes, delivery or anything else. Replies show here.", msgYou:"You", msgWiz:"WIZ team", msgTo:"To", msgPh:"Type a message", msgSend:"Send", msgHint:"A shop sees only the messages sent to it.", msgTg:c=>`Faster answer? Message @WIZ_MARKET on Telegram with your code ${c}.`, msgSignIn:"Placed this order while signed in? Sign in to message the shop here.", msgSignB:"Sign in", msgCheck:"Check for replies", fitQ:"How does the size fit? (optional)", fitS:"Runs small", fitT:"True to size", fitL:"Runs large", fitSum:(f,k,n)=>`Size: ${k} of ${n} buyers say "${f}"`,
   needPhone:"Add your full phone number.",
   notFound:"No order found with that code. Check it and try again.", done:"Done", now:"Now", next:"Next", noPhoto:"Photo coming",
   price:"Final price", copied:"Copied.", copyFail:"Select the text and copy it.", sending:"Sending…", fail:"Not sent. Please try again.",
@@ -146,6 +146,10 @@ const hit = (p, q) => !q || q.split(/\s+/).every(w => [p.en, p.am, p.brand, p.se
 let RT = {};
 async function loadRatings(){ try { RT = Object.fromEntries((await W.productRatings()).map(r => [r.id, r])); } catch(e) { console.error(e); } renderCat(); }
 const wizLine = p => { const r = RT[p.id]; return r && +r.n ? t("wizRev")((+r.avg).toFixed(1), +r.n) : ""; };
+// What most buyers said about the size, from the size notes on approved reviews ("Runs small" and so on)
+const FIT = {small:"fitS", true:"fitT", large:"fitL"};
+const fitLine = p => { const r = RT[p.id]; if (!r) return ""; const ks = Object.keys(FIT), n = ks.reduce((a, k) => a + (+r[k] || 0), 0); if (!n) return "";
+  const top = ks.reduce((a, k) => (+r[k] || 0) > (+r[a] || 0) ? k : a); return t("fitSum")(t(FIT[top]), +r[top], n); };
 // the "Original" badge on items from the brand's own official store
 const badge = () => `<span class="pbadge"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t("orig"))}</span>`;
 function renderCat(){
@@ -309,7 +313,8 @@ function renderItem(){
 }
 function drawItemReviews(p){
   if (itemRvFor !== p.id || !itemRv.length) return;
-  $("#itrvl").innerHTML = itemRv.map(r => `<figure class="rv"><div class="stars" aria-label="${r.stars} ${esc(t("rvStars"))}">${starLine(r.stars)}</div>${r.body ? `<p>${esc(r.body)}</p>` : ""}<figcaption>${esc(r.name || t("rvAnon"))}</figcaption></figure>`).join("");
+  const fl = fitLine(p);
+  $("#itrvl").innerHTML = (fl ? `<p class="small fitsum">${esc(fl)}</p>` : "") + itemRv.map(r => `<figure class="rv"><div class="stars" aria-label="${r.stars} ${esc(t("rvStars"))}">${starLine(r.stars)}</div>${FIT[r.fit] ? `<span class="fittag">${esc(t(FIT[r.fit]))}</span>` : ""}${r.body ? `<p>${esc(r.body)}</p>` : ""}<figcaption>${esc(r.name || t("rvAnon"))}${r.created_at ? " · " + esc(new Date(r.created_at).toLocaleDateString(lang === "am" ? "am-ET" : "en-GB", {day:"numeric", month:"short"})) : ""}</figcaption></figure>`).join("");
 }
 $("#itbox").addEventListener("click", e => {
   const b = e.target.closest("#itadd"); if (!b) return;
@@ -479,22 +484,65 @@ function drawOrderItems(code, edit){
   $("#tprev").innerHTML = tpItems.length ? `<h2>${esc(t("tprT"))}</h2><p class="small">${esc(t("tprD"))}</p>` + tpItems.map(p => {
     const r = p.review, nm = L(p.en || "", p.am || p.en || "");
     const top = `<div class="tpr-h"><img src="${esc(p.img || "")}" alt="" width="56" height="56" loading="lazy"><b>${esc(nm)}</b></div>`;
-    if (r && edit !== p.id) return `<div class="tpr">${top}<p style="margin:6px 0 0"><span class="stars" aria-label="${r.stars} ${esc(t("rvStars"))}">${starLine(r.stars)}</span> ${esc(t(r.approved ? "rvDone" : "rvWait"))}</p>${r.approved ? "" : `<button type="button" class="ghost" data-tpr-edit="${p.id}">${esc(t("rvEdit"))}</button>`}</div>`;
+    if (r && edit !== p.id) return `<div class="tpr">${top}<p style="margin:6px 0 0"><span class="stars" aria-label="${r.stars} ${esc(t("rvStars"))}">${starLine(r.stars)}</span>${FIT[r.fit] ? ` <span class="fittag">${esc(t(FIT[r.fit]))}</span>` : ""} ${esc(t(r.approved ? "rvDone" : "rvWait"))}</p>${r.approved ? "" : `<button type="button" class="ghost" data-tpr-edit="${p.id}">${esc(t("rvEdit"))}</button>`}</div>`;
     return `<form class="tpr" data-tpr="${p.id}" data-code="${esc(code)}">${top}
       <div class="starpick" role="radiogroup" aria-label="${esc(t("rvStars"))}">${[1,2,3,4,5].map(n => `<label><input type="radio" name="tps${p.id}" value="${n}"${r && r.stars === n ? " checked" : ""}><span aria-hidden="true">★</span><span class="vh">${n} ${esc(t("rvStars"))}</span></label>`).join("")}</div>
+      ${(p.sizes || []).length ? `<fieldset class="fitpick"><legend class="small">${esc(t("fitQ"))}</legend>${Object.keys(FIT).map(k => `<label><input type="radio" name="tpf${p.id}" value="${k}"${r && r.fit === k ? " checked" : ""}><span>${esc(t(FIT[k]))}</span></label>`).join("")}</fieldset>` : ""}
       <textarea maxlength="300" rows="2" aria-label="${esc(t("rvBody"))}" placeholder="${esc(t("rvBody"))}"></textarea>
       <p class="err"></p><button class="p" type="submit">${esc(t("tprSend"))}</button></form>`;
   }).join("") : "";
 }
 $("#tprev").addEventListener("submit", async e => {
   const f = e.target.closest("form[data-tpr]"); if (!f) return; e.preventDefault();
-  const id = +f.dataset.tpr, stars = +(f.querySelector("input[type=radio]:checked") || {}).value || 0, err = f.querySelector(".err"), b = f.querySelector("button[type=submit]");
+  const id = +f.dataset.tpr, stars = +(f.querySelector(`input[name="tps${id}"]:checked`) || {}).value || 0, fit = (f.querySelector(`input[name="tpf${id}"]:checked`) || {}).value || "", err = f.querySelector(".err"), b = f.querySelector("button[type=submit]");
   if (!stars) { err.textContent = t("rvPick"); return; }
   b.disabled = true; err.textContent = "";
-  try { await W.submitProductReview(f.dataset.code, id, stars, f.querySelector("textarea").value.trim(), ""); await loadOrderItems(f.dataset.code); }
+  try { await W.submitProductReview(f.dataset.code, id, stars, f.querySelector("textarea").value.trim(), "", fit); await loadOrderItems(f.dataset.code); }
   catch(x) { err.textContent = t("fail"); b.disabled = false; console.error(x); }
 });
 $("#tprev").addEventListener("click", e => { const b = e.target.closest("[data-tpr-edit]"); if (b && lastTrack) drawOrderItems(lastTrack.code, +b.dataset.tprEdit); });
+// Messages about an order, between the buyer, its shops and the WIZ team. The database decides who may read and write:
+// only the signed-in buyer who placed the order (plus the shop each message is with, and staff on the desk).
+// Everyone else gets the Telegram line, so nobody is left without a way to ask.
+let thread = null;
+async function loadThread(code){
+  let acc = null, d = null;
+  try { acc = await W.account(); if (acc) d = await W.orderThread(code); } catch(e) { console.error(e); }
+  if (!lastTrack || lastTrack.code !== code) return;
+  thread = d && d.as === "buyer" ? {...d, code} : null;
+  drawThread(code, acc);
+}
+const tgLine = code => `<p class="small mtg"><a href="https://t.me/${esc(W.tg)}" target="_blank" rel="noopener">${esc(t("msgTg")(code))}</a></p>`;
+function msgList(msgs, me, nameOf){
+  return msgs.length ? `<ol class="msgs">${msgs.map(m => `<li class="${m.from === me ? "me" : ""}"><span class="mwho">${esc(nameOf(m))} · ${esc(when(m.at))}</span><p>${esc(m.body)}</p></li>`).join("")}</ol>` : "";
+}
+function drawThread(code, acc){
+  const box = $("#tmsg"); box.classList.remove("hide");
+  if (!thread) {
+    box.innerHTML = `<h2>${esc(t("msgT"))}</h2>${tgLine(code)}${acc ? "" : `<p class="small">${esc(t("msgSignIn"))} <a href="#account">${esc(t("msgSignB"))}</a></p>`}`;
+    return;
+  }
+  const shops = (thread.shops || []).filter(x => !x.house);
+  const who = m => m.from === "buyer" ? t("msgYou") : m.from === "seller" ? (m.shop || "") : t("msgWiz");
+  box.innerHTML = `<div class="ch2"><h2>${esc(t("msgT"))}</h2><button type="button" class="ghost" id="mchk">${esc(t("msgCheck"))}</button></div>
+    ${msgList(thread.msgs || [], "buyer", who) || `<p class="small">${esc(t("msgEmpty"))}</p>`}
+    <form id="mform" class="mform">
+      ${shops.length ? `<label class="small">${esc(t("msgTo"))} <select id="mto"><option value="">${esc(t("msgWiz"))}</option>${shops.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select></label>` : ""}
+      <textarea id="mbody" maxlength="500" rows="2" aria-label="${esc(t("msgPh"))}" placeholder="${esc(t("msgPh"))}"></textarea>
+      <p class="err" id="merr"></p><button class="p" type="submit">${esc(t("msgSend"))}</button>
+      ${shops.length ? `<p class="small">${esc(t("msgHint"))}</p>` : ""}
+    </form>${tgLine(code)}`;
+  const l = box.querySelector(".msgs"); if (l) l.scrollTop = l.scrollHeight;
+}
+$("#tmsg").addEventListener("submit", async e => {
+  const f = e.target.closest("#mform"); if (!f || !thread) return; e.preventDefault();
+  const body = $("#mbody").value.trim(), b = f.querySelector("button[type=submit]"), to = $("#mto") ? $("#mto").value : "";
+  if (!body) { $("#mbody").focus(); return; }
+  b.disabled = true; $("#merr").textContent = "";
+  try { await W.postMessage(thread.code, to, body); await loadThread(thread.code); const s = $("#mto"); if (s) s.value = to; }
+  catch(x) { $("#merr").textContent = /Too many/.test(x && x.message) ? x.message : t("fail"); b.disabled = false; console.error(x); }
+});
+$("#tmsg").addEventListener("click", e => { if (e.target.closest("#mchk") && lastTrack) loadThread(lastTrack.code); });
 async function loadReviews(){ try { revList = await W.reviews(); } catch(e) { console.error(e); } drawReviews(); }
 function drawReviews(){
   const rs = revList || [];
@@ -534,6 +582,7 @@ function showTrack(d){
   $("#trev").innerHTML = delivered ? revBox(d) : ""; $("#trev").classList.toggle("hide", !delivered);
   $("#tprev").innerHTML = ""; $("#tprev").classList.add("hide");
   if (delivered) loadOrderItems(d.code);
+  loadThread(d.code);
   // 3. Activity, newest first: the step now, then the done steps, and at the bottom where it ends (Ready in Addis)
   const last = STP.length - 1, order = [d.step, ...Array.from({length: d.step}, (_, k) => d.step - 1 - k)];
   if (d.step < last) order.push(last);

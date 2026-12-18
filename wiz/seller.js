@@ -23,6 +23,9 @@ let edit = null;     // the item being added ({}) or changed, or null
 let docPath = "";    // the shop photo just uploaded
 let imgUrl = "";     // the item photo just uploaded
 let note = "";       // a short message to show once (saved, sent, error)
+let counts = {};     // messages per order: {code: {n, wait}} (wait = the buyer wrote last)
+let openMsg = "";    // the order whose messages are open
+let thread = null;   // that order's messages (only the ones with this shop)
 
 const CATS = [["dress", "Dresses", "ቀሚሶች"], ["set", "Sets", "ሙሉ ልብሶች"], ["sleep", "Sleepwear", "የእንቅልፍ ልብስ"], ["beauty", "Beauty", "ውበት"],
   ["bag", "Bags", "ቦርሳዎች"], ["shoes", "Shoes", "ጫማዎች"], ["sport", "Sport", "ስፖርት"], ["other", "Other", "ሌላ"]];
@@ -226,6 +229,7 @@ function itemForm(){
 // because WIZ collects the items and delivers them. WIZ staff mark an order paid on the desk;
 // after that the shop packs its items and presses "Mark ready" so WIZ knows to collect them.
 const when = d => new Date(d).toLocaleDateString(lang === "am" ? "am-ET" : "en-GB", {day: "numeric", month: "short"});
+const whenT = d => new Date(d).toLocaleString(lang === "am" ? "am-ET" : "en-GB", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
 function orderList(){
   const last = (W.STEPS || []).length - 1;
   const rows = orders.map(o => {
@@ -238,11 +242,26 @@ function orderList(){
     return `<div class="sco"><div class="sco-h"><b>${esc(o.code)}</b> <span class="small">${esc(when(o.created_at))}${o.kind === "wholesale" ? ` · ${esc(L("wholesale", "ጅምላ"))}` : ""}</span> <span class="tag ${k}">${esc(txt)}</span></div>
       <ul class="sco-l">${lines.map(l => `<li>${esc(l.name || L("Item", "እቃ"))}${[l.color, l.fit].filter(Boolean).length ? ` <span class="small">(${esc([l.color, l.fit].filter(Boolean).join(", "))})</span>` : ""} × ${esc(+l.qty || 1)} · <b>${fmt((+l.price || 0) * (+l.qty || 1))} ${esc(L("birr", "ብር"))}</b></li>`).join("")}</ul>
       <p class="small">${esc(L("Your items in this order:", "በዚህ ትዕዛዝ ያሉ የእርስዎ እቃዎች፦"))} <b>${fmt(total)} ${esc(L("birr", "ብር"))}</b></p>
-      ${act}</div>`; }).join("");
+      ${act}${msgPart(o.code)}</div>`; }).join("");
   return `<section class="card">${okMsg()}
     <p class="small">${esc(L("You see only your own items in each order. WIZ keeps the buyer's details and delivers to them.", "በእያንዳንዱ ትዕዛዝ የራስዎን እቃዎች ብቻ ያያሉ። የገዢውን መረጃ WIZ ይይዛል፣ ያደርስላቸዋልም።"))}</p>
     ${rows || `<p class="small">${esc(L("No orders yet. When a buyer orders your items, they show here.", "ገና ትዕዛዝ የለም። ገዢ እቃዎችዎን ሲያዝ እዚህ ይታያል።"))}</p>`}
   </section>`;
+}
+// Messages about one order between this shop, the buyer and WIZ. The shop sees only messages sent to it.
+function msgPart(code){
+  const c = counts[code] || {}, open = openMsg === code;
+  const btn = `<button type="button" class="ghost" data-msg="${esc(code)}" aria-expanded="${open}">${esc(L("Messages", "መልዕክቶች"))}${c.n ? ` (${c.n})` : ""}</button>${c.wait ? ` <span class="tag sc-wait">${esc(L("The buyer is waiting for your reply", "ገዢው መልስዎን እየጠበቀ ነው"))}</span>` : ""}`;
+  if (!open) return `<div class="acts">${btn}</div>`;
+  const ms = (thread && thread.msgs) || [], who = m => m.from === "seller" ? L("You", "እርስዎ") : m.from === "buyer" ? L("Buyer", "ገዢ") : L("WIZ team", "የWIZ ቡድን");
+  return `<div class="acts">${btn}</div>
+    ${ms.length ? `<ol class="msgs">${ms.map(m => `<li class="${m.from === "seller" ? "me" : ""}"><span class="mwho">${esc(who(m))} · ${esc(whenT(m.at))}</span><p>${esc(m.body)}</p></li>`).join("")}</ol>`
+      : `<p class="small">${esc(L("No messages yet. Write to the buyer about this order here.", "እስካሁን መልዕክት የለም። ስለዚህ ትዕዛዝ ለገዢው እዚህ ይጻፉ።"))}</p>`}
+    <form class="mform" data-msgf="${esc(code)}">
+      <textarea maxlength="500" rows="2" aria-label="${esc(L("Type a message", "መልዕክት ይጻፉ"))}" placeholder="${esc(L("Type a message", "መልዕክት ይጻፉ"))}"></textarea>
+      <p class="err"></p><button class="p" type="submit">${esc(L("Send", "ላክ"))}</button>
+      <p class="small">${esc(L("For your safety, please keep payments on WIZ. WIZ collects the payment and pays you.", "ለደህንነትዎ ክፍያ በWIZ በኩል ብቻ ይሁን። WIZ ክፍያውን ተቀብሎ ይከፍልዎታል።"))}</p>
+    </form>`;
 }
 function details(){
   const s = shop;
@@ -268,6 +287,7 @@ async function load(){
     if (shop && (shop.status === "approved" || shop.status === "paused")) {
       try { items = await W.sellerProducts(); } catch(e) { console.error(e); note = errText(e); }
       try { orders = await W.sellerOrders(); } catch(e) { console.error(e); note = errText(e); }
+      try { counts = await W.messageCounts(); } catch(e) { console.error(e); counts = {}; }
     }
   }
   draw();
@@ -284,6 +304,14 @@ $("#sc").addEventListener("click", async e => {
   if (ed) { edit = ed.dataset.edit === "new" ? {} : items.find(p => String(p.id) === ed.dataset.edit) || {}; imgUrl = ""; draw(); window.scrollTo(0, 0); return; }
   const sh = t.closest("[data-show]");
   if (sh) { sh.disabled = true; try { await W.sellerSetActive(+sh.dataset.show, sh.dataset.on === "1"); items = await W.sellerProducts(); draw(); } catch(x) { sh.disabled = false; note = errText(x); draw(); } return; }
+  const mb = t.closest("[data-msg]");
+  if (mb) {
+    const code = mb.dataset.msg;
+    if (openMsg === code) { openMsg = ""; thread = null; draw(); return; }
+    openMsg = code; thread = null;
+    try { thread = await W.orderThread(code); } catch(x) { note = errText(x); }
+    draw(); return;
+  }
   const rd = t.closest("[data-ready]");
   if (rd) { rd.disabled = true; try { await W.sellerMarkReady(rd.dataset.ready); note = L("Marked ready ✓ WIZ will collect it.", "ዝግጁ ተብሏል ✓ WIZ ይወስደዋል።"); }
     catch(x) { note = errText(x); } try { orders = await W.sellerOrders(); } catch(x) {} draw(); return; }
@@ -293,6 +321,16 @@ $("#sc").addEventListener("click", async e => {
   if (d.dataset.do === "noapply") { applying = false; docPath = ""; draw(); }
   if (d.dataset.do === "noedit") { edit = null; imgUrl = ""; draw(); }
 });
+
+// Send a message on an open order
+$("#sc").addEventListener("submit", async e => {
+  const f = e.target.closest("form[data-msgf]"); if (!f) return; e.preventDefault(); e.stopImmediatePropagation();
+  const body = f.querySelector("textarea").value.trim(), b = f.querySelector("button[type=submit]"), code = f.dataset.msgf;
+  if (!body) return;
+  b.disabled = true;
+  try { await W.postMessage(code, null, body); thread = await W.orderThread(code); counts = await W.messageCounts(); draw(); }
+  catch(x) { f.querySelector(".err").textContent = errText(x); b.disabled = false; }
+}, true);
 
 // Photos upload as soon as they are picked, so sending the form is quick.
 $("#sc").addEventListener("change", async e => {

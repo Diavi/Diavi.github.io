@@ -1,6 +1,7 @@
 {
 const W = window.WIZ, $ = s => document.querySelector(s), esc = W.esc, fmt = W.fmt;
 let orders = [], S = null, tab = "all", open = new Set();
+let mcounts = {}, threads = {};  // messages per order ({code: {n, wait}}) and the open message threads
 const SITE = location.href.split("#")[0].split("?")[0].replace(/admin\.html$/, "");
 // One line of an order on the desk: the item, which shop sells it, its birr price and the buyer's colour and size.
 // Older orders (before sellers set birr prices) show the shop price abroad with its currency and the link.
@@ -37,6 +38,8 @@ $("#out2").addEventListener("click", async () => { await W.logout(); start(); })
 
 async function load(){
   try { orders = await W.orders(); } catch(e) { $("#list").innerHTML = `<p class="err">Could not load orders. ${esc(e.message||"")}</p>`; return; }
+  try { mcounts = await W.messageCounts(); } catch(e) { console.error(e); mcounts = {}; }
+  for (const c of Object.keys(threads)) { try { threads[c] = await W.orderThread(c); } catch(e) { delete threads[c]; } }
   render();
 }
 $("#reload").addEventListener("click", () => { load(); loadProducts(); loadReviews(); loadSellers(); });
@@ -45,7 +48,7 @@ $("#reload").addEventListener("click", () => { load(); loadProducts(); loadRevie
 // Two kinds: order reviews (the whole order) and item reviews (one product, shown on that product).
 let reviews = [], previews = [];
 const rvRow = (r, kind) => `<div class="panel" style="margin-top:10px">
-    <div><b>${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</b>${kind === "p" ? ` · ${esc(r.products?.en || "Item " + r.product_id)}` : ` · ${esc(r.name || "No name")}`} · <a href="#" data-find="${esc(r.code)}">${esc(r.code)}</a> · ${esc(new Date(r.created_at).toLocaleDateString("en-GB"))}${r.approved ? ' · <span class="small">On the shop</span>' : ' · <b>Waiting</b>'}</div>
+    <div><b>${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</b>${kind === "p" ? ` · ${esc(r.products?.en || "Item " + r.product_id)}${r.fit ? ` · size: ${esc({small:"runs small", true:"true to size", large:"runs large"}[r.fit] || "")}` : ""}` : ` · ${esc(r.name || "No name")}`} · <a href="#" data-find="${esc(r.code)}">${esc(r.code)}</a> · ${esc(new Date(r.created_at).toLocaleDateString("en-GB"))}${r.approved ? ' · <span class="small">On the shop</span>' : ' · <b>Waiting</b>'}</div>
     ${r.body ? `<p style="margin:6px 0">${esc(r.body)}</p>` : ""}
     <div class="acts">${r.approved ? `<button type="button" data-rv="hide" data-kind="${kind}" data-id="${r.id}">Hide from shop</button>` : `<button type="button" class="p" data-rv="ok" data-kind="${kind}" data-id="${r.id}">Approve</button>`}<button type="button" data-rv="del" data-kind="${kind}" data-id="${r.id}">Delete</button></div>
   </div>`;
@@ -93,7 +96,7 @@ function card(o){
   const m = W.market(S, o.market), STP = W.stepsFor(o.market), st = STP[o.step], d = new Date(o.created_at);
   const photos = o.photos.filter(p => p.step === o.step);
   return `<details class="panel ord" data-c="${esc(o.code)}" ${open.has(o.code)?"open":""}>
-  <summary><div><b>${esc(o.code)}</b>${o.kind === "wholesale" ? ` <span class="pill ws">Wholesale</span>` : ""} · ${esc(o.name||"No name")} · ${esc(o.item_count)} item${o.item_count==1?"":"s"}<div class="small">${d.toLocaleDateString()} · estimate ${fmt(o.estimate)} birr${o.final_price?` · final ${fmt(o.final_price)}`:""}${o.deposit_paid?" · paid":o.pay_ref?" · <b>paid? check number</b>":""}</div></div>
+  <summary><div><b>${esc(o.code)}</b>${o.kind === "wholesale" ? ` <span class="pill ws">Wholesale</span>` : ""} · ${esc(o.name||"No name")} · ${esc(o.item_count)} item${o.item_count==1?"":"s"}<div class="small">${d.toLocaleDateString()} · estimate ${fmt(o.estimate)} birr${o.final_price?` · final ${fmt(o.final_price)}`:""}${o.deposit_paid?" · paid":o.pay_ref?" · <b>paid? check number</b>":""}${(mcounts[o.code] || {}).wait ? " · <b>new message</b>" : ""}</div></div>
   <span class="pill s${o.step}">${esc(st.en[0])}</span></summary>
   <div class="kv">
     <div><span>Phone</span><a href="tel:${esc(o.phone)}">${esc(o.phone||"-")}</a> ${esc(o.phone||"")}</div>
@@ -119,7 +122,24 @@ function card(o){
   <div class="ph">${photos.map(p => `<figure><img src="${esc(p.url)}" alt=""><button type="button" data-a="delp" data-id="${esc(p.id)}">Remove</button></figure>`).join("") || `<span class="small">None yet. Buyers see a photo at each step, so add one before you move on.</span>`}</div>
   <div class="acts"><label class="btn" style="margin:0">Add photo<input type="file" accept="image/*" data-a="photo" class="hide" multiple></label>
     <button type="button" data-a="msg">Copy update for the buyer</button><span class="small" data-ok2></span></div>
+  ${msgBox(o)}
 </details>`;
+}
+
+// Messages on an order. Only buyers who ordered while signed in can read them on Track.
+// A message to "the buyer only" stays between the buyer and WIZ; a message with a shop also shows to that shop.
+function msgBox(o){
+  if (!o.user_id) return `<p class="small" style="margin:14px 0 0">Messages: this buyer ordered without an account, so they can't read messages on the site. Reach them on Telegram or by phone.</p>`;
+  const c = mcounts[o.code] || {}, th = threads[o.code];
+  const head = `<div class="acts" style="margin-top:14px"><button type="button" data-a="msgs">${th ? "Hide messages" : "Messages"}${c.n ? ` (${c.n})` : ""}</button>${c.wait ? ' <b class="small">The buyer wrote last</b>' : ""}</div>`;
+  if (!th) return head;
+  const shops = (th.shops || []).filter(x => !x.house);
+  const who = m => m.from === "buyer" ? "Buyer" : m.from === "seller" ? (m.shop || "Shop") : "WIZ team";
+  const ms = th.msgs || [];
+  return head + (ms.length ? `<ol class="msgs">${ms.map(m => `<li class="${m.from === "staff" ? "me" : ""}"><span class="mwho">${esc(who(m))}${m.from !== "seller" && m.shop ? ` · with ${esc(m.shop)}` : ""} · ${esc(new Date(m.at).toLocaleString("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}))}</span><p>${esc(m.body)}</p></li>`).join("")}</ol>` : `<p class="small">No messages yet.</p>`) +
+    `<div class="mform">${shops.length ? `<label class="small">Send to <select data-mto><option value="">The buyer only</option>${shops.map(x => `<option value="${esc(x.id)}">The buyer and ${esc(x.name)}</option>`).join("")}</select></label>` : ""}
+      <textarea data-mbody maxlength="500" rows="2" placeholder="Type a message"></textarea>
+      <div class="acts"><button type="button" class="p" data-a="msend">Send</button></div></div>`;
 }
 
 function upd(o){
@@ -144,6 +164,16 @@ $("#list").addEventListener("click", async e => {
     if (a === "paid") { await W.updateOrder(code, {deposit_paid: true}); await load(); return; }
     if (a === "next" || a === "back") { await W.updateOrder(code, {step: o.step + (a === "next" ? 1 : -1)}); await load(); return; }
     if (a === "delp") { const p = o.photos.find(x => String(x.id) === b.dataset.id); if (p) await W.deletePhoto(p); await load(); return; }
+    if (a === "msgs") {
+      if (threads[code]) delete threads[code]; else threads[code] = await W.orderThread(code);
+      render(); return;
+    }
+    if (a === "msend") {
+      const body = box.querySelector("[data-mbody]").value.trim(); if (!body) { b.disabled = false; return; }
+      const to = box.querySelector("[data-mto]") ? box.querySelector("[data-mto]").value : "";
+      await W.postMessage(code, to || null, body);
+      threads[code] = await W.orderThread(code); mcounts = await W.messageCounts(); render(); return;
+    }
     if (a === "msg") {
       await navigator.clipboard.writeText(upd(o)).then(() => { box.querySelector("[data-ok2]").textContent = "Copied. Paste it to the buyer on Telegram."; },
         () => { box.querySelector("[data-ok2]").textContent = upd(o); });
