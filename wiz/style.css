@@ -382,11 +382,23 @@ nav.tabs a{font-size:12.5px}
 /* A product card, top to bottom: photo (same square for every item, nothing on top of it), badge, name (2 lines at most),
    price, small grey details, then the button with the shop link under it. .pb spreads the top part and the buttons apart,
    so every button in a row sits at the same height. */
-.app .pc{background:var(--pan);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.app .pc{position:relative;background:var(--pan);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.app .pc:active{transform:scale(.98)}
+/* the whole card opens the item: the name's link is stretched over the card; the buttons sit above it */
+.app .pc a.pn::after{content:"";position:absolute;inset:0;z-index:1}
+.app .pc button{position:relative;z-index:2}
+.app .pc .pim{position:relative}
+.app .pprow{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px}
+.app .pc button.pqa{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
+.app .pc button.pqa .ic{width:20px;height:20px}
+.app .pc .pmeta{display:flex;flex-direction:column;gap:1px}
+.app .pc .pst{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+.app .pc .pdy .ic,.app .pc .pwz .ic,.app .pc .prs .ic{width:13px;height:13px}
+.app .pc button.pwb{margin-top:6px}
+.app .pc.ws .pprow{flex-direction:column;align-items:flex-start;gap:2px}
 .app .pc .pim{display:block;aspect-ratio:1;background:var(--soft)}
 .app .pc img{display:block;width:100%;height:100%;object-fit:cover}
-.app .pb{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:10px}
-.app .ptop{display:flex;flex-direction:column;gap:4px;min-width:0}
+.app .pb{flex:1;display:flex;flex-direction:column;gap:4px;padding:10px}
 .app .pc .pbadge{align-self:flex-start}
 .app .pc .pmeta>*{overflow-wrap:anywhere}
 .app .pc .pn{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -395,9 +407,7 @@ nav.tabs a{font-size:12.5px}
 .app .pmeta{display:flex;flex-direction:column;gap:2px;margin-top:2px}
 .app .pc .pmeta>*{font-size:12.5px;line-height:1.35;font-weight:500;color:var(--mute)}
 .app .pc .pmeta .pof,.app .pc .pmeta .pph,.app .pc .pmeta .pwz{color:var(--acc2);font-weight:600;min-height:0;padding:0}
-.app .pact{display:flex;flex-direction:column;gap:2px}
 .app .pc button{width:100%;min-height:44px;margin:0;font-size:15px}
-.app .pc .pln{display:flex;align-items:center;justify-content:center;min-height:40px;font-size:13px;font-weight:600;color:var(--mute);text-decoration:underline}
 
 /* Products, phone first (Dec 16) */
 .app .crow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 8px;margin:0 0 14px}
@@ -546,7 +556,6 @@ body.noscroll{overflow:hidden}
 .app .pc a.pn{color:var(--ink);text-decoration:none;font-weight:700}
 .app .pc a.pn:hover,.app .pc a.pn:focus-visible{text-decoration:underline}
 .app a.pwz{text-decoration:none}
-#v-item{padding-bottom:90px}
 .itg{display:grid;gap:16px}
 @media (min-width:820px){.itg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:28px}}
 .itim{position:relative;border-radius:18px;overflow:hidden;background:var(--soft)}
@@ -557,6 +566,14 @@ body.noscroll{overflow:hidden}
 .itp .pp{font-size:24px;font-weight:800;display:block}
 .itp .pad,.itp .pws{display:block;font-size:13.5px;color:var(--mute)}
 .itb .go{margin:10px 0 4px;width:100%;min-height:50px}
+/* the buy bar on the item page: fixed above the tabs on phones, part of the page on computers */
+.itbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));width:min(100% - 24px,496px);z-index:45;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;background:var(--pan);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 30px -12px #0005}
+.itbar .itbp{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.itbar .itbp b{font-size:18px;font-weight:800;white-space:nowrap}
+.itbar .itbp span{font-size:12.5px;color:var(--mute)}
+.itbar .go{flex:1;margin:0;min-height:48px;justify-content:center}
+#v-item{padding-bottom:150px}
+@media(min-width:900px){.itbar{position:static;transform:none;width:auto;box-shadow:none;border:0;padding:0;background:transparent;margin:8px 0 4px}#v-item{padding-bottom:0}}
 .itst{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:4px}
 .itsn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px}
 .itst .small{margin:0}
